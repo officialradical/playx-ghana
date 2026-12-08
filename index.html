@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLAYX GHANA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1110;color:white;font-family:Arial,sans-serif}
+header{background:#111c18;padding:18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #26372e;position:sticky;top:0;z-index:5}
+.logo{font-size:25px;font-weight:900;color:#20d879}
+.logo span{color:white}
+button{cursor:pointer;border:0;border-radius:9px;padding:12px 16px;font-weight:bold}
+.green{background:#16c76a;color:#07140d}
+.darkbtn{background:#26352e;color:white}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px;background:#111a16}
+nav button{background:#203128;color:white;white-space:nowrap}
+nav button.active{background:#16c76a;color:#07140d}
+.container{max-width:850px;margin:auto;padding:16px}
+.hero{background:linear-gradient(130deg,#174a32,#10251c);padding:24px;border-radius:16px;margin:12px 0}
+.hero h1{font-size:30px;margin:0 0 8px}
+.muted{color:#a7b8ae;font-size:14px}
+.card{background:#151f1a;border:1px solid #293a30;border-radius:13px;padding:16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tile{background:#1c3025;padding:18px;border-radius:13px;text-align:center;cursor:pointer}
+.tile b{display:block;margin-top:8px}
+h2{margin-top:8px}
+.balance{font-size:25px;color:#29e484;font-weight:bold}
+input{width:100%;padding:13px;border:1px solid #405147;background:#0e1712;color:white;border-radius:9px;font-size:16px;margin:8px 0}
+button:disabled{opacity:.5}
+#bottleArea{background:linear-gradient(90deg,#38251a,#64412b,#38251a);border-radius:15px;padding:24px 12px;text-align:center}
+.wheel{width:230px;height:230px;border-radius:50%;margin:20px auto;background:conic-gradient(#54b900 0deg 120deg,#d58a18 120deg 240deg,#7253a9 240deg 360deg);border:9px solid #9b6538;display:flex;align-items:center;justify-content:center;position:relative}
+.wheel:after{content:"";position:absolute;width:12px;height:95px;background:#168c35;border:3px solid #07551b;border-radius:8px;transform-origin:50% 85%;transform:rotate(0deg);transition:transform 2.8s cubic-bezier(.1,.7,.1,1)}
+.wheel span{font-size:19px;font-weight:bold;line-height:2}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.choice{background:#25362c;color:white}
+.choice.selected{background:#16c76a;color:#07140d}
+.result{font-size:20px;font-weight:bold;color:#35e88a;min-height:30px;margin:12px}
+.hidden{display:none}
+footer{text-align:center;color:#82948a;padding:25px;font-size:12px}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr}.hero h1{font-size:25px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">PLAYX <span>GHANA</span></div>
+  <button class="darkbtn" onclick="showPage('wallet')">My Wallet</button>
+</header>
+
+<nav>
+  <button class="active" onclick="showPage('home',this)">Home</button>
+  <button onclick="showPage('sports',this)">Sports</button>
+  <button onclick="showPage('games',this)">Games</button>
+  <button onclick="showPage('spin',this)">Spin Da Bottle</button>
+  <button onclick="showPage('wallet',this)">Wallet</button>
+  <button onclick="showPage('account',this)">Account</button>
+</nav>
+
+<main class="container">
+<section id="home">
+  <div class="hero">
+    <p class="muted">WELCOME TO PLAYX GHANA</p>
+    <h1>PLAY. PREDICT. ENJOY.</h1>
+    <p>Sports, games and entertainment in one place.</p>
+    <button class="green" onclick="showPage('games')">Explore Games</button>
+  </div>
+  <div class="card">
+    <p class="muted">YOUR DEMO WALLET BALANCE</p>
+    <div class="balance" id="homeBalance">GH₵ 100.00</div>
+    <p class="muted">Demo credits only — no real money.</p>
+  </div>
+  <h2>Explore PlayX</h2>
+  <div class="grid">
+    <div class="tile" onclick="showPage('sports')">🏆<b>Sports</b><small>Match centre</small></div>
+    <div class="tile" onclick="showPage('games')">🎮<b>Games</b><small>Explore games</small></div>
+    <div class="tile" onclick="showPage('spin')">🍾<b>Spin Da Bottle</b><small>Featured game</small></div>
+    <div class="tile" onclick="showPage('wallet')">💰<b>My Wallet</b><small>Demo credits</small></div>
+  </div>
+</section>
+
+<section id="sports" class="hidden">
+  <h2>Sports Centre</h2>
+  <div class="card">
+    <h3>⚽ Football</h3>
+    <p class="muted">Sports listings will be added after an approved sports data provider is connected.</p>
+    <p>Live matches: Not connected</p>
+  </div>
+  <div class="card">
+    <h3>🏀 Basketball</h3>
+    <p class="muted">Match information coming soon.</p>
+  </div>
+</section>
+
+<section id="games" class="hidden">
+  <h2>Games</h2>
+  <div class="grid">
+    <div class="tile" onclick="showPage('spin')">🍾<b>Spin Da Bottle</b><small>Play demo</small></div>
+    <div class="tile">🎯<b>Coming Soon</b><small>More games</small></div>
+  </div>
+</section>
+
+<section id="spin" class="hidden">
+  <h2>🍾 Spin Da Bottle</h2>
+  <div class="card" id="bottleArea">
+    <p>UP • DOWN • MIDDLE</p>
+    <div class="wheel" id="wheel"><span>SPIN<br>THE<br>BOTTLE</span></div>
+    <p class="muted">Choose your prediction</p>
+    <div class="choices">
+      <button class="choice" onclick="choose('UP',this)">UP</button>
+      <button class="choice" onclick="choose('DOWN',this)">DOWN</button>
+      <button class="choice" onclick="choose('MIDDLE',this)">MIDDLE</button>
+    </div>
+    <label>Demo stake (GH₵)</label>
+    <input id="stake" type="number" min="1" max="100" value="5">
+    <button class="green" id="spinButton" onclick="spin()">SPIN NOW</button>
+    <div class="result" id="result">Choose your prediction to play.</div>
+    <p class="muted">Demo game only. Outcomes are simulated.</p>
+  </div>
+</section>
+
+<section id="wallet" class="hidden">
+  <h2>My Wallet</h2>
+  <div class="card">
+    <p class="muted">DEMO CREDIT BALANCE</p>
+    <div class="balance" id="walletBalance">GH₵ 100.00</div>
+    <p class="muted">This is not real money and cannot be withdrawn.</p>
+    <button class="darkbtn" onclick="resetDemo()">Reset demo credits</button>
+  </div>
+  <div class="card">
+    <h3>Transactions</h3>
+    <div id="transactions">No transactions yet.</div>
+  </div>
+</section>
+
+<section id="account" class="hidden">
+  <h2>My Account</h2>
+  <div class="card">
+    <p class="muted">Customer account features will be added in the next stage.</p>
+    <input id="customerName" placeholder="Your name">
+    <input id="customerEmail" type="email" placeholder="Your email">
+    <button class="green" onclick="saveDemoProfile()">Save demo profile</button>
+    <p id="profileMessage" class="muted"></p>
+  </div>
+</section>
+</main>
+
+<footer>
+PLAYX GHANA · Demo Version<br>
+No real-money deposits, withdrawals or betting are enabled.
+</footer>
+
+<script>
+let balance = Number(localStorage.getItem("playxDemoBalance"));
+if(!Number.isFinite(balance)) balance = 100;
+let selected = "";
+let busy = false;
+let transactions = JSON.parse(localStorage.getItem("playxTransactions") || "[]");
+
+function money(n){return "GH₵ "+n.toFixed(2)}
+function save(){
+ localStorage.setItem("playxDemoBalance",balance);
+ localStorage.setItem("playxTransactions",JSON.stringify(transactions));
+ updateWallet();
+}
+function updateWallet(){
+ document.getElementById("homeBalance").textContent=money(balance);
+ document.getElementById("walletBalance").textContent=money(balance);
+ document.getElementById("transactions").innerHTML=transactions.length
+ ? transactions.slice().reverse().map(t=>"<p>"+t+"</p>").join("")
+ : "No transactions yet.";
+}
+function showPage(id,button){
+ document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+}
+function choose(value,button){
+ if(busy)return;
+ selected=value;
+ document.querySelectorAll(".choice").forEach(b=>b.classList.remove("selected"));
+ button.classList.add("selected");
+ document.getElementById("result").textContent="Your prediction: "+value;
+}
+function spin(){
+ if(busy)return;
+ if(!selected){alert("Choose UP, DOWN or MIDDLE first.");return;}
+ const stake=Number(document.getElementById("stake").value);
+ if(!Number.isInteger(stake)||stake<1||stake>100){alert("Enter a whole demo stake from 1 to 100.");return;}
+ if(stake>balance){alert("Not enough demo credits.");return;}
+ busy=true;
+ document.getElementById("spinButton").disabled=true;
+ document.getElementById("result").textContent="Spinning...";
+ balance-=stake;
+ const outcomes=["UP","DOWN","MIDDLE"];
+ const result=outcomes[Math.floor(Math.random()*3)];
+ const angles={UP:0,DOWN:120,MIDDLE:240};
+ document.getElementById("wheel").style.setProperty("--unused","0");
+ document.getElementById("wheel").style.transform="rotate("+(1080+angles[result])+"deg)";
+ setTimeout(()=>{
+   if(selected===result){
+     const prize=stake*2;
+     balance+=prize;
+     transactions.push("Won "+money(prize)+" demo credits");
+     document.getElementById("result").textContent="Result: "+result+" — You won "+money(prize)+" demo credits!";
+   }else{
+     transactions.push("Used "+money(stake)+" demo credits");
+     document.getElementById("result").textContent="Result: "+result+" — Better luck next time!";
+   }
+   save();
+   busy=false;
+   document.getElementById("spinButton").disabled=false;
+   selected="";
+   document.querySelectorAll(".choice").forEach(b=>b.classList.remove("selected"));
+ },2900);
+}
+function resetDemo(){
+ if(!confirm("Reset your demo balance to GH₵100?"))return;
+ balance=100;transactions=[];save();
+}
+function saveDemoProfile(){
+ const name=document.getElementById("customerName").value.trim();
+ const email=document.getElementById("customerEmail").value.trim();
+ if(!name||!email){alert("Enter your name and email.");return;}
+ localStorage.setItem("playxDemoProfile",JSON.stringify({name,email}));
+ document.getElementById("profileMessage").textContent="Demo profile saved on this device.";
+}
+updateWallet();
+</script>
+</body>
+</html>
