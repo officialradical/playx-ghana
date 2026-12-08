@@ -151,7 +151,9 @@ No real-money deposits, withdrawals or betting are enabled.
 </footer>
 
 <script>
-let balance = Number(localStorage.getItem("playxDemoBalance"));
+
+  const savedBalance = localStorage.getItem("playxDemoBalance");
+let balance = savedBalance === null ? 100 : Number(savedBalance);
 if(!Number.isFinite(balance)) balance = 100;
 let selected = "";
 let busy = false;
