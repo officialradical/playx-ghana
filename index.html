@@ -374,15 +374,98 @@ body.spin-active .spin-note{padding:2px}
 </div>
 </section>
 
+<!-- UPDATED PRACTICE WALLET -->
+
 <section id="wallet" class="hidden">
 <h2>Practice Wallet</h2>
+
 <div class="card">
 <p class="muted">AVAILABLE PRACTICE CREDITS</p>
 <h2 class="green" id="walletBalance">GH₵100.00</h2>
-<p class="muted">Practice credits have no cash value. Deposits and withdrawals are disabled.</p>
-<button class="secondary" onclick="resetCredits()">Reset practice credits</button>
+
+<p class="muted">
+Practice credits have no cash value. Deposits and withdrawals are disabled.
+</p>
+
+<div class="grid">
+<button class="primary" onclick="showPage('deposit')">
+DEPOSIT / PAY
+</button>
+<button class="secondary" onclick="showPage('withdraw')">
+WITHDRAWAL INFO
+</button>
 </div>
-<div class="card"><h3>Activity History</h3><div id="history" class="muted">No activity yet.</div></div>
+
+<button class="secondary" onclick="resetCredits()">
+Reset practice credits
+</button>
+</div>
+
+<div class="card">
+<h3>Activity History</h3>
+<div id="history" class="muted">No activity yet.</div>
+</div>
+</section>
+
+<!-- PAYMENTS SECTION -->
+
+<section id="deposit" class="hidden">
+<h2>Payments</h2>
+
+<div class="notice">
+PLAYX GHANA is currently in practice mode. Payments made through Moolre will NOT add money or credits to your games wallet. Do not pay here for betting, game stakes, or a gaming balance.
+</div>
+
+<div class="card">
+<h3>Pay for a lawful non-gaming product or service</h3>
+
+<p class="muted">
+If you are purchasing a separate lawful product or service, you may use the payment link below. Check the seller and amount before confirming payment.
+</p>
+
+<a class="primary"
+style="display:block;text-align:center;text-decoration:none"
+href="https://pos.moolre.com/uHdayvFRc6SI9PpDEl0rWK1Ao7NO43"
+target="_blank"
+rel="noopener noreferrer">
+OPEN MOOLRE PAYMENT PAGE
+</a>
+
+<p class="muted">
+This payment link is not connected to your PLAYX practice wallet. A payment will not change your practice balance.
+</p>
+</div>
+
+<button class="secondary" onclick="showPage('wallet')">
+← Back to wallet
+</button>
+</section>
+
+<!-- WITHDRAWAL INFORMATION SECTION -->
+
+<section id="withdraw" class="hidden">
+<h2>Withdrawal Information</h2>
+
+<div class="notice">
+Real-money gaming withdrawals are not available. PLAYX GHANA is operating in practice mode and does not accept real-money betting deposits or withdrawal requests.
+</div>
+
+<div class="card">
+<h3>Minimum withdrawal information</h3>
+
+<p>
+Requested minimum:
+<strong class="green">GH₵200.00</strong>
+</p>
+
+<p class="muted">
+This is an informational threshold only. No withdrawal request can currently be submitted or paid. It does not represent a withdrawable balance.
+</p>
+</div>
+
+<button class="secondary" onclick="showPage('wallet')">
+← Back to wallet
+</button>
 </section>
 
 <section id="account" class="hidden">
@@ -806,7 +889,7 @@ document.addEventListener('visibilitychange',()=>{
  if(!document.hidden&&sportsPage&&!sportsPage.classList.contains('hidden'))loadSports();
 });
 
-/* SUPABASE PHONE ACCOUNT — duplicate declarations removed */
+/* SUPABASE PHONE ACCOUNT */
 const playxAuth=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 
 async function registerUser(){
