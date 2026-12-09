@@ -3,69 +3,84 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#24150e">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#e7192d">
 <title>PLAYX GHANA</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#09120d;color:white;font-family:Arial,sans-serif}
-header{position:sticky;top:0;z-index:10;background:#0d1912;padding:18px 15px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #294331}
-.logo{font-size:25px;font-weight:900;color:#28dc77}
-.logo span{color:white}
-.wallet-top{background:#1b3022;color:#39e784;border:1px solid #31583c;border-radius:10px;padding:12px;font-weight:bold}
-nav{display:flex;gap:7px;overflow-x:auto;padding:10px;background:#101b14}
-button{border:0;border-radius:9px;padding:12px 15px;font-weight:bold;cursor:pointer}
-nav button,.secondary{background:#26382c;color:white;white-space:nowrap}
-nav button.active,.primary{background:#24df7a;color:#06130b}
-.container{max-width:980px;margin:auto;padding:16px}
+body{margin:0;background:#171b25;color:#fff;font-family:Arial,sans-serif;padding-bottom:75px}
+button{border:0;cursor:pointer;font-weight:bold}
+header{background:#e7192d;padding:14px 15px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20}
+.logo{font-size:26px;font-weight:1000;font-style:italic}
+.logo small{display:block;text-align:right;font-size:9px;letter-spacing:4px}
+.header-buttons{display:flex;gap:6px;align-items:center}
+.header-buttons button{padding:10px;border-radius:6px;font-size:13px}
+.join{background:white;color:#d7192d}
+.login{background:transparent;border:1px solid white;color:white}
+.search{background:transparent;color:white;font-size:25px!important}
+.banner-row{display:flex;gap:10px;overflow-x:auto;padding:15px;background:#171b25}
+.banner{flex:0 0 130px;height:125px;border-radius:10px;background:linear-gradient(145deg,#394963,#12151d);display:flex;flex-direction:column;justify-content:space-between;padding:10px;box-shadow:inset 0 -50px 35px #0009}
+.banner span{font-size:34px}
+.banner b{font-size:14px}
+.category-row{display:flex;justify-content:space-around;background:#202530;padding:14px 3px}
+.category-row button{background:none;color:#eee;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:5px}
+.category-row span{font-size:26px}
+.tabs{display:flex;gap:4px;overflow-x:auto;background:#292e3a;padding:8px;position:sticky;top:68px;z-index:10}
+.tabs button{background:none;color:#eee;padding:12px;font-size:15px;white-space:nowrap}
+.tabs button.active{color:#2ce47e;border-bottom:3px solid #2ce47e}
+.container{padding:14px;max-width:900px;margin:auto}
 .hidden{display:none!important}
-.hero{padding:25px;border-radius:18px;background:linear-gradient(130deg,#28623e,#102219);border:1px solid #315b3e}
-.hero h1{font-size:clamp(28px,6vw,44px)}
-.eyebrow{color:#d3edce;font-size:12px;letter-spacing:2px;font-weight:bold}
-.muted,small{color:#a9b7ac}
-.panel{background:#142219;border:1px solid #2b4434;border-radius:15px;padding:17px;margin:13px 0}
-.balance{font-size:27px;font-weight:900;color:#24df7a}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.tile{background:linear-gradient(145deg,#1c3425,#122018);border:1px solid #2b4933;border-radius:14px;padding:17px;min-height:110px;cursor:pointer}
-.tile .emoji{font-size:27px}
-.tile b{display:block;margin:8px 0}
-.notice{border-left:3px solid #e99b38;padding:10px 12px;background:#292115;color:#f5d8ad;border-radius:6px;font-size:13px;line-height:1.5}
-.match{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:14px 0;border-bottom:1px solid #2b4434}
-.disabled-tag{font-size:11px;color:#f2c68f;border:1px solid #76532d;border-radius:20px;padding:5px}
-input{width:100%;background:#09140d;color:white;border:1px solid #38513e;border-radius:9px;padding:13px;font-size:16px;margin:7px 0}
-label{font-size:13px;color:#e0e8e1}
-.game-stage{background:#14241a;border:1px solid #34513b;border-radius:16px;padding:17px;text-align:center}
-.choice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
-.pick{background:#283a2d;color:white;border:1px solid #3d5945}
-.pick.selected{background:#24df7a;color:#06130b}
-.game-output{font-size:34px;font-weight:900;margin:18px 0;color:#24df7a;min-height:40px}
-.game-controls{max-width:450px;margin:12px auto}
-.result{min-height:28px;font-weight:bold;color:#24df7a;margin:12px 0}
-.footer{text-align:center;color:#9aab9e;padding:25px 15px;font-size:12px;line-height:1.7}
+h2{margin-top:8px}
+.card{background:#242a37;border:1px solid #3b4353;border-radius:12px;padding:15px;margin:12px 0}
+.hero{background:linear-gradient(135deg,#303d53,#202530);padding:22px;border-radius:13px}
+.hero h1{font-size:30px}
+.green{color:#2ce47e}
+.muted{color:#abb2c0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{background:#252c3a;border:1px solid #41495a;border-radius:12px;padding:16px;min-height:105px}
+.tile span{font-size:28px}
+.tile b{display:block;margin-top:8px}
+.primary{background:#21d977;color:#07150d;padding:14px;border-radius:9px}
+.secondary{background:#394354;color:white;padding:12px;border-radius:9px}
+.notice{background:#302c25;color:#f1d5ae;padding:12px;border-left:3px solid #e5a344;border-radius:5px;font-size:13px;line-height:1.5}
+input{width:100%;padding:12px;background:#111722;border:1px solid #485266;color:white;border-radius:8px;margin:7px 0;font-size:16px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#050608;display:flex;justify-content:space-around;padding:9px 3px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #303542}
+.bottom-nav button{background:none;color:#aeb3bf;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.bottom-nav span{font-size:22px}
+.bottom-nav button.active{color:#27df7c}
+.market{background:#222833;border:1px solid #414958;border-radius:10px;padding:14px;margin:12px 0}
+.market-top{display:flex;justify-content:space-between;color:#2ce47e;font-weight:bold;font-size:13px}
+.teams{display:flex;justify-content:space-between;align-items:center;text-align:center;padding:20px 0;gap:8px}
+.teams div{flex:1}
+.teams strong{display:block}
+.teams small{color:#aeb4c1}
+.odds{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.odds div{background:#373e4c;text-align:center;padding:12px 3px;color:#32df7a;font-weight:bold}
+.footer{text-align:center;color:#9ca6b5;font-size:12px;padding:25px 15px;line-height:1.7}
 
-/* SPIN DA BOTTLE */
-.spin-screen{margin:-16px;padding:15px 15px 0;min-height:100vh;color:white;background-color:#513321;background-image:repeating-linear-gradient(0deg,rgba(20,9,4,.24) 0 4px,transparent 4px 108px),linear-gradient(90deg,rgba(255,210,150,.06),transparent 30%,rgba(20,8,2,.08))}
-.spin-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.spin-head h2{font-size:25px;text-shadow:0 2px 4px #000;margin:0}
-.spin-balance{font-size:18px;font-weight:900;margin:17px 0 2px}
-.spin-add{color:#4afa35;background:none;padding:5px 0;font-size:17px}
-.spin-mission{background:#170f0b;border:1px solid #77502d;border-radius:12px;padding:11px;font-size:12px;color:#e2cbb8;text-align:center}
-.spin-orb{width:min(72vw,410px);aspect-ratio:1;margin:85px auto 17px;border-radius:50%;position:relative;border:12px solid #9a5c32;box-shadow:0 0 0 4px #422718,inset 0 0 18px #64370d,0 8px 15px #1b0d07;background:linear-gradient(to bottom,#55a900 0 49.3%,#f6d7a2 49.3% 50.7%,#e88a16 50.7% 100%)}
-.spin-orb:after{content:"";position:absolute;inset:3%;border:2px solid #fff9;border-radius:50%;pointer-events:none}
-.orb-label{position:absolute;left:0;width:100%;text-align:center;font-size:clamp(28px,7vw,48px);font-weight:900;color:white;text-shadow:0 2px 3px #643b13}
+/* SPIN GAME */
+.spin-screen{margin:-14px;padding:14px;background-color:#513321;background-image:repeating-linear-gradient(0deg,#25150b30 0 4px,transparent 4px 108px)}
+.spin-head{display:flex;justify-content:space-between;align-items:center}
+.spin-head h2{margin:0}
+.spin-balance{font-size:19px;font-weight:bold;margin:18px 0 5px}
+.spin-add{background:none;color:#4afa35;font-size:17px;padding:5px 0}
+.spin-mission{background:#170f0b;border:1px solid #77502d;border-radius:12px;padding:10px;font-size:12px;color:#e2cbb8;text-align:center}
+.spin-board{width:min(78vw,410px);aspect-ratio:1;margin:65px auto 16px;border-radius:50%;position:relative;border:12px solid #9a5c32;box-shadow:0 0 0 4px #422718,inset 0 0 18px #64370d,0 8px 15px #1b0d07;background:linear-gradient(to bottom,#55a900 0 49.3%,#f6d7a2 49.3% 50.7%,#e88a16 50.7% 100%)}
+.spin-board:after{content:"";position:absolute;inset:3%;border:2px solid #fff9;border-radius:50%;pointer-events:none}
+.orb-label{position:absolute;left:0;width:100%;text-align:center;font-size:clamp(28px,7vw,46px);font-weight:900;color:white;text-shadow:0 2px 3px #643b13}
 .orb-up{top:17%}
 .orb-down{bottom:17%}
-.spin-bottle{position:absolute;width:64%;height:12%;left:18%;top:44%;z-index:3;transform-origin:50% 50%;transition:transform 2.8s cubic-bezier(.12,.7,.15,1);filter:drop-shadow(0 5px 4px #251407)}
-.spin-bottle:before{content:"";position:absolute;left:0;top:8%;width:83%;height:82%;border-radius:22px 14px 14px 22px;background:linear-gradient(180deg,#75ed4b,#159b22 35%,#086013 78%,#3bcf35);border:2px solid #063c0e;box-shadow:inset 0 3px 4px #c5ff9c,inset 0 -4px 5px #03440b}
-.spin-bottle:after{content:"";position:absolute;right:4%;top:29%;width:18%;height:42%;background:linear-gradient(180deg,#50df35,#075c13);border:2px solid #073c0d;border-radius:0 5px 5px 0}
+.bottle{position:absolute;width:64%;height:12%;left:18%;top:44%;z-index:3;transform-origin:50% 50%;transition:transform 2.8s cubic-bezier(.12,.7,.15,1);filter:drop-shadow(0 5px 4px #251407)}
+.bottle:before{content:"";position:absolute;left:0;top:8%;width:83%;height:82%;border-radius:22px 14px 14px 22px;background:linear-gradient(180deg,#75ed4b,#159b22 35%,#086013 78%,#3bcf35);border:2px solid #063c0e;box-shadow:inset 0 3px 4px #c5ff9c,inset 0 -4px 5px #03440b}
+.bottle:after{content:"";position:absolute;right:4%;top:29%;width:18%;height:42%;background:linear-gradient(180deg,#50df35,#075c13);border:2px solid #073c0d;border-radius:0 5px 5px 0}
 .spin-caption{text-align:center;color:#e1c7b2;font-size:13px;font-weight:bold}
-.spin-betbox{margin:75px auto 12px;text-align:center}
-.spin-betamount{display:inline-flex;gap:12px;align-items:center;border:2px solid #d75a62;border-radius:4px;padding:8px 26px;font-size:21px;font-weight:900;background:#39251a}
-.spin-betamount strong{color:#ffb21e}
-.spin-range{display:flex;align-items:center;gap:10px;margin:18px 0;color:white;font-weight:bold}
-.spin-range input{margin:0;padding:0;accent-color:#37e92b}
-.spin-chips{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;background:#21150f;padding:12px 6px;margin:15px -3px}
-.chip{aspect-ratio:1;border-radius:50%;padding:0;border:4px dashed white;background:radial-gradient(circle,#fff 0 34%,#d94b5a 36% 68%,#8f202b 70%);color:#333;font-size:12px;font-weight:900;box-shadow:0 2px 4px #000}
+.bet-box{text-align:center;margin:65px auto 12px}
+.bet-amount{display:inline-block;border:2px solid #d75a62;border-radius:5px;padding:10px 25px;background:#39251a;font-size:22px;font-weight:bold}
+.bet-amount strong{color:#ffb21e}
+.spin-range{display:flex;align-items:center;gap:9px;font-weight:bold}
+.spin-range input{accent-color:#32e62c;margin:0;padding:0}
+.chips{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;background:#21150f;padding:10px 5px;margin:15px -3px}
+.chip{aspect-ratio:1;border-radius:50%;padding:0;background:radial-gradient(circle,#fff 0 34%,#d94b5a 36% 68%,#8f202b 70%);color:#333;font-size:11px;border:4px dashed white}
 .chip:nth-child(2){background:radial-gradient(circle,#fff 0 34%,#9345d4 36% 68%,#55258b 70%)}
 .chip:nth-child(3){background:radial-gradient(circle,#fff 0 34%,#22a9ac 36% 68%,#12686c 70%)}
 .chip:nth-child(4){background:radial-gradient(circle,#fff 0 34%,#71c6a5 36% 68%,#397d65 70%)}
@@ -73,30 +88,47 @@ label{font-size:13px;color:#e0e8e1}
 .chip:nth-child(6){background:radial-gradient(circle,#fff 0 34%,#df5790 36% 68%,#91315b 70%)}
 .chip:nth-child(7){background:radial-gradient(circle,#fff 0 34%,#b75acb 36% 68%,#6a317a 70%)}
 .chip:nth-child(8){background:radial-gradient(circle,#fff 0 34%,#c58a48 36% 68%,#785024 70%)}
-.spin-minmax{display:flex;justify-content:space-between;color:#d0b39b;font-size:12px;margin:8px 0}
-.spin-actions{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:65px -3px 0}
-.spin-actions button{border-radius:0;padding:25px 8px;background:#388d17;color:white;font-size:24px;min-height:115px}
+.minmax{display:flex;justify-content:space-between;color:#d0b39b;font-size:12px;margin:9px 0}
+.spin-actions{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:55px 0 0}
+.spin-actions button{border-radius:0;padding:22px 5px;background:#388d17;color:white;font-size:24px;min-height:105px}
 .spin-actions button+button{background:#d98524}
-.spin-actions button:disabled{opacity:.6}
 .spin-actions small{display:block;color:white;font-size:14px;margin-top:5px}
 .spin-result{font-size:16px;margin:14px 0;min-height:28px}
-.spin-note{font-size:12px;text-align:center;color:#f0d3bd;padding:12px}
-@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:420px){.spin-orb{margin-top:70px}.spin-betbox{margin-top:65px}.spin-actions{margin-top:55px}.spin-chips{gap:3px;padding:9px 3px}.chip{font-size:10px}}
+.spin-note{text-align:center;color:#f0d3bd;font-size:12px;padding:12px}
+@media(max-width:420px){.logo{font-size:22px}.header-buttons button{padding:9px 7px;font-size:12px}.banner{flex-basis:120px}.chips{gap:3px}.chip{font-size:9px;border-width:3px}}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">PLAYX <span>GHANA</span></div>
-<button class="wallet-top" onclick="showPage('wallet')">WALLET <span id="topBalance">GH₵ 100.00</span></button>
+<div class="logo">PLAYX GHANA<small>YOUR GAME ZONE</small></div>
+<div class="header-buttons">
+<button class="search" onclick="showPage('sports')">⌕</button>
+<button class="join" onclick="showPage('account')">Join Now</button>
+<button class="login" onclick="showPage('account')">Log in</button>
+</div>
 </header>
 
-<nav>
-<button class="active" data-page="home" onclick="showPage('home')">Home</button>
-<button data-page="sports" onclick="showPage('sports')">Sports</button>
+<div class="banner-row">
+<div class="banner" onclick="showPage('number')"><span>🔢</span><b>Lucky Numbers</b></div>
+<div class="banner" onclick="showPage('games')"><span>⚽</span><b>Virtual Games</b></div>
+<div class="banner" onclick="showPage('spin')"><span>🍾</span><b>Spin Da Bottle</b></div>
+<div class="banner" onclick="showPage('dice')"><span>🎲</span><b>Lucky Dice</b></div>
+<div class="banner" onclick="showPage('coin')"><span>🪙</span><b>Coin Toss</b></div>
+</div>
+
+<div class="category-row">
+<button onclick="showPage('sports')"><span>◎</span>All Sports</button>
+<button onclick="showPage('sports')"><span>▣</span>Live</button>
+<button onclick="showPage('games')"><span>♧</span>Games</button>
+<button onclick="showPage('games')"><span>✦</span>Virtuals</button>
+<button onclick="showPage('wallet')"><span>•••</span>More</button>
+</div>
+
+<nav class="tabs">
+<button class="active" data-page="home" onclick="showPage('home')">Hot</button>
+<button data-page="sports" onclick="showPage('sports')">Matches</button>
 <button data-page="games" onclick="showPage('games')">Games</button>
-<button data-page="spin" onclick="showPage('spin')">Spin Da Bottle</button>
 <button data-page="wallet" onclick="showPage('wallet')">Wallet</button>
 <button data-page="account" onclick="showPage('account')">Account</button>
 </nav>
@@ -105,73 +137,81 @@ label{font-size:13px;color:#e0e8e1}
 
 <section id="home">
 <div class="hero">
-<div class="eyebrow">WELCOME TO PLAYX GHANA</div>
+<div class="green">WELCOME TO PLAYX GHANA</div>
 <h1>PLAY YOUR NEXT MOVE.</h1>
 <p>Sports centre and fun games in one place.</p>
 <button class="primary" onclick="showPage('games')">Explore Games</button>
-<button class="secondary" onclick="showPage('sports')">Sports Centre</button>
 </div>
-<div class="panel">
-<div class="muted">PRACTICE CREDITS</div>
-<div class="balance" id="homeBalance">GH₵ 100.00</div>
-<small>Free practice credits only · No cash value</small>
+<div class="card">
+<div class="muted">PRACTICE WALLET BALANCE</div>
+<h2 class="green" id="homeBalance">GH₵100.00</h2>
+<small>Practice credits only · No cash value</small>
 </div>
-<h2>Explore PlayX</h2>
+<h2>Popular Games</h2>
 <div class="grid">
-<div class="tile" onclick="showPage('sports')"><div class="emoji">🏆</div><b>Sports Centre</b><small>Fixtures and match information</small></div>
-<div class="tile" onclick="showPage('games')"><div class="emoji">🎮</div><b>Games</b><small>Five practice games</small></div>
-<div class="tile" onclick="showPage('spin')"><div class="emoji">🍾</div><b>Spin Da Bottle</b><small>Featured game</small></div>
-<div class="tile" onclick="showPage('wallet')"><div class="emoji">🪙</div><b>Practice Wallet</b><small>Credits and activity</small></div>
+<div class="tile" onclick="showPage('spin')"><span>🍾</span><b>Spin Da Bottle</b></div>
+<div class="tile" onclick="showPage('dice')"><span>🎲</span><b>Lucky Dice</b></div>
+<div class="tile" onclick="showPage('coin')"><span>🪙</span><b>Coin Toss</b></div>
+<div class="tile" onclick="showPage('number')"><span>🔢</span><b>Lucky Number</b></div>
+<div class="tile" onclick="showPage('penalty')"><span>⚽</span><b>Penalty Shootout</b></div>
 </div>
 </section>
 
 <section id="sports" class="hidden">
 <h2>Sports Centre</h2>
-<div class="notice">Live fixtures, scores and odds are not connected yet. Verified match data will appear after an authorised sports-data provider is integrated. No sample matches or odds are being presented as live.</div>
-<div class="panel"><h3>⚽ Football</h3><div class="match"><div><b>Match centre</b><div class="muted">Fixtures and live scores</div></div><span class="disabled-tag">DATA NOT CONNECTED</span></div></div>
-<div class="panel"><h3>🏀 Basketball</h3><div class="match"><div><b>Match centre</b><div class="muted">Fixtures and live scores</div></div><span class="disabled-tag">DATA NOT CONNECTED</span></div></div>
-<div class="panel"><h3>🎾 Tennis</h3><div class="match"><div><b>Match centre</b><div class="muted">Fixtures and results</div></div><span class="disabled-tag">DATA NOT CONNECTED</span></div></div>
+<div class="notice">Sports data is not connected yet. Live fixtures, scores and odds are unavailable. No sample matches are being presented as real.</div>
+<div class="market">
+<div class="market-top"><span>FOOTBALL</span><span>DATA NOT CONNECTED</span></div>
+<div class="teams"><div><strong>Home Team</strong><small>Team 1</small></div><div class="muted">VS</div><div><strong>Away Team</strong><small>Team 2</small></div></div>
+<div class="odds"><div>1<br>—</div><div>X<br>—</div><div>2<br>—</div></div>
+</div>
+<div class="market">
+<div class="market-top"><span>BASKETBALL</span><span>DATA NOT CONNECTED</span></div>
+<p class="muted">Fixtures and scores will appear when a verified provider is connected.</p>
+</div>
+<div class="market">
+<div class="market-top"><span>TENNIS</span><span>DATA NOT CONNECTED</span></div>
+<p class="muted">Fixtures and results are not connected yet.</p>
+</div>
 </section>
 
 <section id="games" class="hidden">
-<h2>PlayX Games</h2>
-<p class="muted">Choose a game and play with free practice credits.</p>
+<h2>Games</h2>
+<p class="muted">Choose a game to play with free practice credits.</p>
 <div class="grid">
-<div class="tile" onclick="showPage('spin')"><div class="emoji">🍾</div><b>Spin Da Bottle</b><small>UP · DOWN</small></div>
-<div class="tile" onclick="showPage('dice')"><div class="emoji">🎲</div><b>Lucky Dice</b><small>Pick 1 to 6</small></div>
-<div class="tile" onclick="showPage('coin')"><div class="emoji">🪙</div><b>Coin Toss</b><small>Heads or tails</small></div>
-<div class="tile" onclick="showPage('number')"><div class="emoji">🔢</div><b>Lucky Number</b><small>Pick 1 to 10</small></div>
-<div class="tile" onclick="showPage('penalty')"><div class="emoji">⚽</div><b>Penalty Shootout</b><small>Choose your shot</small></div>
+<div class="tile" onclick="showPage('spin')"><span>🍾</span><b>Spin Da Bottle</b></div>
+<div class="tile" onclick="showPage('dice')"><span>🎲</span><b>Lucky Dice</b></div>
+<div class="tile" onclick="showPage('coin')"><span>🪙</span><b>Coin Toss</b></div>
+<div class="tile" onclick="showPage('number')"><span>🔢</span><b>Lucky Number</b></div>
+<div class="tile" onclick="showPage('penalty')"><span>⚽</span><b>Penalty Shootout</b></div>
 </div>
 </section>
 
 <section id="spin" class="hidden spin-screen">
-<div class="spin-head"><span style="font-size:27px">‹</span><h2>Spin da' Bottle</h2><span style="font-size:24px">☰</span></div>
-<div class="spin-balance">▱ <span id="spinBalance">GH₵ 100.00</span></div>
+<div class="spin-head"><span>‹</span><h2>Spin da' Bottle</h2><span>☰</span></div>
+<div class="spin-balance">▱ <span id="spinBalance">GH₵100.00</span></div>
 <button class="spin-add" disabled>+ Add Money</button>
 <div style="display:flex;justify-content:flex-end"><div class="spin-mission">Practice mode · No cash deposits</div></div>
 
-<div class="spin-orb" id="spinBoard">
+<div class="spin-board" id="spinBoard">
 <div class="orb-label orb-up">UP</div>
 <div class="orb-label orb-down">DOWN</div>
-<div class="spin-bottle" id="bottle"></div>
+<div class="bottle" id="bottle"></div>
 </div>
-
 <div class="spin-caption">PAYS 2X / Lose if bottle stops at MIDDLE</div>
 
-<div class="spin-betbox">
-<div class="spin-betamount">Bet 🟢 <strong id="betAmountLabel">5.00</strong></div>
+<div class="bet-box">
+<div class="bet-amount">Bet 🟢 <strong id="betAmountLabel">5.00</strong></div>
 </div>
 
 <div class="spin-range">
 <span>5</span>
 <input id="spinStakeRange" type="range" min="5" max="10000" step="5" value="5" oninput="syncSpinStake(this.value)">
-<span id="stakeMax">10000</span>
+<span>10000</span>
 </div>
-
 <input id="spinStake" type="number" min="5" max="10000" step="5" value="5" oninput="syncSpinStake(this.value)" style="display:none">
 
-<div class="spin-chips">
+<div class="chips">
 <button class="chip" onclick="setSpinStake(5)">5</button>
 <button class="chip" onclick="setSpinStake(10)">10</button>
 <button class="chip" onclick="setSpinStake(50)">50</button>
@@ -181,104 +221,93 @@ label{font-size:13px;color:#e0e8e1}
 <button class="chip" onclick="setSpinStake(5000)">5K</button>
 <button class="chip" onclick="setSpinStake(10000)">10K</button>
 </div>
-
-<div class="spin-minmax"><span>Min : 5</span><span id="maxLabel">Max : 10000</span></div>
+<div class="minmax"><span>Min : 5</span><span>Max : 10000</span></div>
 
 <div class="spin-actions">
-<button id="upButton" onclick="playSpin('UP',this)">UP<small>Pays 2x</small></button>
-<button id="downButton" onclick="playSpin('DOWN',this)">DOWN<small>Pays 2x</small></button>
+<button onclick="playSpin('UP',this)">UP<small>Pays 2x</small></button>
+<button onclick="playSpin('DOWN',this)">DOWN<small>Pays 2x</small></button>
 </div>
-
-<div class="spin-result" id="spinResult">Choose UP or DOWN to start spinning.</div>
+<div class="spin-result" id="spinResult">Tap UP or DOWN to spin.</div>
 <div class="spin-note">Practice game only · Simulated outcomes · No real-money betting or deposits</div>
 </section>
 
 <section id="dice" class="hidden">
 <h2>🎲 Lucky Dice</h2>
-<div class="game-stage">
-<p class="muted">Pick the number the dice will land on.</p>
+<div class="card">
+<p>Pick a number from 1 to 6.</p>
 <div class="game-output" id="diceOutput">⚄</div>
-<div class="choice-grid" id="diceChoices"></div>
-<div class="game-controls">
-<label>Practice stake (credits)</label>
-<input id="diceStake" type="number" min="1" max="100" value="5">
-<button class="primary" style="width:100%" onclick="playDice()">ROLL DICE</button>
-<div class="result" id="diceResult"></div>
-</div>
+<div class="grid" id="diceChoices"></div>
+<label>Practice stake</label>
+<input id="diceStake" type="number" min="5" value="5">
+<button class="primary" onclick="playDice()">Roll Dice</button>
+<div id="diceResult" class="green"></div>
 </div>
 </section>
 
 <section id="coin" class="hidden">
 <h2>🪙 Coin Toss</h2>
-<div class="game-stage">
-<p class="muted">Call heads or tails before the coin flips.</p>
+<div class="card">
 <div class="game-output" id="coinOutput">🪙</div>
-<div class="choice-grid">
-<button class="pick" onclick="setPick('coin','HEADS',this)">HEADS</button>
-<button class="pick" onclick="setPick('coin','TAILS',this)">TAILS</button>
+<div class="grid">
+<button class="secondary" onclick="setPick('coin','HEADS',this)">HEADS</button>
+<button class="secondary" onclick="setPick('coin','TAILS',this)">TAILS</button>
 </div>
-<div class="game-controls">
-<label>Practice stake (credits)</label>
-<input id="coinStake" type="number" min="1" max="100" value="5">
-<button class="primary" style="width:100%" onclick="playCoin()">FLIP COIN</button>
-<div class="result" id="coinResult"></div>
-</div>
+<label>Practice stake</label>
+<input id="coinStake" type="number" min="5" value="5">
+<button class="primary" onclick="playCoin()">Flip Coin</button>
+<div id="coinResult" class="green"></div>
 </div>
 </section>
 
 <section id="number" class="hidden">
 <h2>🔢 Lucky Number</h2>
-<div class="game-stage">
-<p class="muted">Pick one number from 1 to 10.</p>
+<div class="card">
+<p>Choose a number from 1 to 10.</p>
+<div class="grid" id="numberChoices"></div>
 <div class="game-output" id="numberOutput">?</div>
-<div class="choice-grid" id="numberChoices"></div>
-<div class="game-controls">
-<label>Practice stake (credits)</label>
-<input id="numberStake" type="number" min="1" max="100" value="5">
-<button class="primary" style="width:100%" onclick="playNumber()">TRY LUCKY NUMBER</button>
-<div class="result" id="numberResult"></div>
-</div>
+<label>Practice stake</label>
+<input id="numberStake" type="number" min="5" value="5">
+<button class="primary" onclick="playNumber()">Try Lucky Number</button>
+<div id="numberResult" class="green"></div>
 </div>
 </section>
 
 <section id="penalty" class="hidden">
 <h2>⚽ Penalty Shootout</h2>
-<div class="game-stage">
-<p class="muted">Choose where to shoot. The goalkeeper dives in one direction.</p>
+<div class="card">
+<p>Choose your shooting direction.</p>
+<div class="grid">
+<button class="secondary" onclick="setPick('penalty','LEFT',this)">LEFT</button>
+<button class="secondary" onclick="setPick('penalty','CENTRE',this)">CENTRE</button>
+<button class="secondary" onclick="setPick('penalty','RIGHT',this)">RIGHT</button>
+</div>
 <div class="game-output" id="penaltyOutput">🥅</div>
-<div class="choice-grid">
-<button class="pick" onclick="setPick('penalty','LEFT',this)">LEFT</button>
-<button class="pick" onclick="setPick('penalty','CENTRE',this)">CENTRE</button>
-<button class="pick" onclick="setPick('penalty','RIGHT',this)">RIGHT</button>
-</div>
-<div class="game-controls">
-<label>Practice stake (credits)</label>
-<input id="penaltyStake" type="number" min="1" max="100" value="5">
-<button class="primary" style="width:100%" onclick="playPenalty()">TAKE SHOT</button>
-<div class="result" id="penaltyResult"></div>
-</div>
+<label>Practice stake</label>
+<input id="penaltyStake" type="number" min="5" value="5">
+<button class="primary" onclick="playPenalty()">Take Shot</button>
+<div id="penaltyResult" class="green"></div>
 </div>
 </section>
 
 <section id="wallet" class="hidden">
 <h2>Practice Wallet</h2>
-<div class="panel">
-<div class="muted">AVAILABLE PRACTICE CREDITS</div>
-<div class="balance" id="walletBalance">GH₵ 100.00</div>
-<p class="muted">Credits have no cash value. Deposits and withdrawals are disabled.</p>
+<div class="card">
+<p class="muted">AVAILABLE PRACTICE CREDITS</p>
+<h2 class="green" id="walletBalance">GH₵100.00</h2>
+<p class="muted">Practice credits have no cash value. Deposits and withdrawals are disabled.</p>
 <button class="secondary" onclick="resetCredits()">Reset practice credits</button>
 </div>
-<div class="panel"><h3>Activity history</h3><div id="history" class="muted">No activity yet.</div></div>
+<div class="card"><h3>Activity History</h3><div id="history" class="muted">No activity yet.</div></div>
 </section>
 
 <section id="account" class="hidden">
 <h2>Account</h2>
-<div class="notice">Secure customer registration and login are not connected yet. A name saved here stays only in this browser on this device.</div>
-<div class="panel">
+<div class="notice">This demo saves your display name only on this device. Secure customer login is not connected.</div>
+<div class="card">
 <label>Display name</label>
-<input id="profileName" placeholder="Enter display name">
-<button class="primary" onclick="saveProfile()">Save on this device</button>
-<p id="profileMsg" class="muted"></p>
+<input id="profileName" placeholder="Enter your name">
+<button class="primary" onclick="saveProfile()">Save Name</button>
+<p id="profileMsg" class="green"></p>
 </div>
 </section>
 
@@ -290,229 +319,147 @@ All games use simulated outcomes and free practice credits only. No cash deposit
 Sports fixtures and odds are not live or connected.
 </footer>
 
+<div class="bottom-nav">
+<button class="active" data-bottom="home" onclick="showPage('home')"><span>⌂</span>Home</button>
+<button data-bottom="sports" onclick="showPage('sports')"><span>☰</span>Menu</button>
+<button data-bottom="games" onclick="showPage('games')"><span>🎮</span>Games</button>
+<button data-bottom="wallet" onclick="showPage('wallet')"><span>◉</span>Wallet</button>
+<button data-bottom="account" onclick="showPage('account')"><span>♙</span>Me</button>
+</div>
+
 <script>
 const $=id=>document.getElementById(id);
-
-let saved=localStorage.getItem('playxPracticeCredits');
-let credits=saved===null?100:Number(saved);
+let credits=Number(localStorage.getItem('playxPracticeCredits'));
 if(!Number.isFinite(credits)||credits<0)credits=100;
-
 let history=JSON.parse(localStorage.getItem('playxPracticeHistory')||'[]');
 let picks={};
 let spinning=false;
 
 function fmt(n){return 'GH₵ '+Number(n).toFixed(2)}
-
 function persist(){
-  localStorage.setItem('playxPracticeCredits',String(credits));
-  localStorage.setItem('playxPracticeHistory',JSON.stringify(history));
-  renderWallet();
+ localStorage.setItem('playxPracticeCredits',String(credits));
+ localStorage.setItem('playxPracticeHistory',JSON.stringify(history));
+ renderWallet();
 }
-
 function renderWallet(){
-  $('topBalance').textContent=fmt(credits);
-  $('homeBalance').textContent=fmt(credits);
-  $('walletBalance').textContent=fmt(credits);
-  $('spinBalance').textContent=fmt(credits);
-  $('history').innerHTML=history.length
-    ?history.slice().reverse().map(x=>'<p>'+x+'</p>').join('')
-    :'No activity yet.';
+ $('homeBalance').textContent=fmt(credits);
+ $('spinBalance').textContent=fmt(credits);
+ $('walletBalance').textContent=fmt(credits);
+ $('history').innerHTML=history.length?history.slice().reverse().map(x=>'<p>'+x+'</p>').join(''):'No activity yet.';
 }
-
 function showPage(id){
-  document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
-  $(id).classList.remove('hidden');
-  document.querySelectorAll('nav button').forEach(b=>{
-    b.classList.toggle('active',b.dataset.page===id);
-  });
-  window.scrollTo({top:0,behavior:'smooth'});
+ document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+ $(id).classList.remove('hidden');
+ document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ document.querySelectorAll('[data-bottom]').forEach(b=>b.classList.toggle('active',b.dataset.bottom===id));
+ window.scrollTo({top:0,behavior:'smooth'});
 }
-
 function setPick(game,value,btn){
-  picks[game]=value;
-  btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('selected'));
-  btn.classList.add('selected');
+ picks[game]=value;
+ btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
 }
-
 function stakeFor(id){
-  let n=Number($(id).value);
-  if(!Number.isFinite(n)||n<5||n>10000){
-    alert('Enter a practice stake from 5 to 10,000.');
-    return null;
-  }
-  if(n>credits){
-    alert('Not enough practice credits. Choose a smaller stake.');
-    return null;
-  }
-  return n;
+ let n=Number($(id).value);
+ if(!Number.isFinite(n)||n<5||n>10000){alert('Stake must be between GH₵5 and GH₵10,000.');return null}
+ if(n>credits){alert('Not enough practice credits. Choose a smaller stake.');return null}
+ return n;
 }
-
-function settle(game,id,stake,won,detail,mult=2){
-  credits-=stake;
-  let reward=won?stake*mult:0;
-  if(won)credits+=reward;
-
-  history.push(game+': '+(won?'Won ':'Used ')+fmt(won?reward:stake)+' practice credits · '+detail);
-  persist();
-
-  $(id).textContent=won
-    ?'YOU WIN! '+detail+' · +'+fmt(reward)
-    :'NOT THIS TIME · '+detail+' · -'+fmt(stake);
+function settle(game,id,stake,won,detail){
+ credits-=stake;
+ let reward=won?stake*2:0;
+ if(won)credits+=reward;
+ history.push(game+': '+(won?'Won ':'Used ')+fmt(won?reward:stake)+' practice credits · '+detail);
+ persist();
+ $(id).textContent=won?'YOU WIN! '+detail+' · +'+fmt(reward):'NOT THIS TIME · '+detail+' · -'+fmt(stake);
 }
 
 /* SPIN DA BOTTLE */
-
 function syncSpinStake(v){
-  let n=Number(v);
-  if(!Number.isFinite(n)||n<5||n>10000)return;
-
-  $('spinStake').value=n;
-  $('spinStakeRange').value=n;
-  $('betAmountLabel').textContent=n.toFixed(2);
+ let n=Number(v);
+ if(!Number.isFinite(n)||n<5||n>10000)return;
+ $('spinStake').value=n;
+ $('spinStakeRange').value=n;
+ $('betAmountLabel').textContent=n.toFixed(2);
 }
-
 function setSpinStake(n){
-  let amount=Math.min(n,10000,Math.max(5,credits));
-  syncSpinStake(amount);
+ syncSpinStake(Math.min(n,10000,Math.max(5,credits)));
 }
-
 function playSpin(value,btn){
-  if(spinning)return;
-
-  let s=stakeFor('spinStake');
-  if(s===null)return;
-
-  picks.spin=value;
-  spinning=true;
-
-  document.querySelectorAll('.spin-actions button').forEach(b=>{
-    b.style.outline='';
-    b.disabled=true;
-  });
-
-  btn.style.outline='3px solid white';
-  $('spinResult').textContent='Bottle spinning...';
-
-  let roll=Math.random();
-  let outcome=roll<0.475?'UP':roll<0.95?'DOWN':'MIDDLE';
-
-  let angle={UP:0,DOWN:180,MIDDLE:90}[outcome];
-
-  // Keep the board and its words still. Spin only the bottle.
-  $('bottle').style.transform='rotate('+(1080+angle)+'deg)';
-
-  setTimeout(()=>{
-    settle(
-      'Spin Da Bottle',
-      'spinResult',
-      s,
-      picks.spin===outcome,
-      'Bottle landed on '+outcome
-    );
-
-    picks.spin='';
-    document.querySelectorAll('.spin-actions button').forEach(b=>{
-      b.style.outline='';
-      b.disabled=false;
-    });
-
-    spinning=false;
-  },2850);
+ if(spinning)return;
+ let s=stakeFor('spinStake');
+ if(s===null)return;
+ spinning=true;
+ document.querySelectorAll('.spin-actions button').forEach(b=>{b.disabled=true;b.style.outline=''});
+ btn.style.outline='3px solid white';
+ $('spinResult').textContent='Bottle spinning...';
+ let roll=Math.random();
+ let outcome=roll<0.475?'UP':roll<0.95?'DOWN':'MIDDLE';
+ let angle={UP:0,DOWN:180,MIDDLE:90}[outcome];
+ $('bottle').style.transform='rotate('+(1080+angle)+'deg)';
+ setTimeout(()=>{
+  settle('Spin Da Bottle','spinResult',s,value===outcome,'Bottle landed on '+outcome);
+  document.querySelectorAll('.spin-actions button').forEach(b=>{b.disabled=false;b.style.outline=''});
+  spinning=false;
+ },2850);
 }
 
-/* DICE AND NUMBER CHOICES */
-
+/* GAME CHOICES */
 function makeChoices(id,count,game){
-  for(let i=1;i<=count;i++){
-    let b=document.createElement('button');
-    b.className='pick';
-    b.textContent=i;
-    b.onclick=()=>setPick(game,String(i),b);
-    $(id).appendChild(b);
-  }
+ for(let i=1;i<=count;i++){
+  let b=document.createElement('button');
+  b.className='secondary';
+  b.textContent=i;
+  b.onclick=()=>setPick(game,String(i),b);
+  $(id).appendChild(b);
+ }
 }
-
 makeChoices('diceChoices',6,'dice');
 makeChoices('numberChoices',10,'number');
 
-/* LUCKY DICE */
-
 function playDice(){
-  let s=stakeFor('diceStake');
-  if(s===null)return;
-  if(!picks.dice){alert('Pick a dice number first.');return;}
-
-  let n=1+Math.floor(Math.random()*6);
-  $('diceOutput').textContent=['⚀','⚁','⚂','⚃','⚄','⚅'][n-1];
-  settle('Lucky Dice','diceResult',s,picks.dice===String(n),'Dice landed on '+n);
-
-  picks.dice='';
-  document.querySelectorAll('#diceChoices button').forEach(b=>b.classList.remove('selected'));
+ let s=stakeFor('diceStake');if(s===null)return;
+ if(!picks.dice){alert('Choose a number first.');return}
+ let n=1+Math.floor(Math.random()*6);
+ $('diceOutput').textContent=['⚀','⚁','⚂','⚃','⚄','⚅'][n-1];
+ settle('Lucky Dice','diceResult',s,picks.dice===String(n),'Dice landed on '+n);
+ picks.dice='';
 }
-
-/* COIN TOSS */
-
 function playCoin(){
-  let s=stakeFor('coinStake');
-  if(s===null)return;
-  if(!picks.coin){alert('Choose heads or tails first.');return;}
-
-  let n=Math.random()<0.5?'HEADS':'TAILS';
-  $('coinOutput').textContent=n==='HEADS'?'🪙 HEADS':'🪙 TAILS';
-  settle('Coin Toss','coinResult',s,picks.coin===n,'Coin landed '+n);
-
-  picks.coin='';
-  document.querySelectorAll('#coin .pick').forEach(b=>b.classList.remove('selected'));
+ let s=stakeFor('coinStake');if(s===null)return;
+ if(!picks.coin){alert('Choose heads or tails first.');return}
+ let n=Math.random()<.5?'HEADS':'TAILS';
+ $('coinOutput').textContent=n==='HEADS'?'HEADS':'TAILS';
+ settle('Coin Toss','coinResult',s,picks.coin===n,'Coin landed '+n);
+ picks.coin='';
 }
-
-/* LUCKY NUMBER */
-
 function playNumber(){
-  let s=stakeFor('numberStake');
-  if(s===null)return;
-  if(!picks.number){alert('Pick a number first.');return;}
-
-  let n=1+Math.floor(Math.random()*10);
-  $('numberOutput').textContent=n;
-  settle('Lucky Number','numberResult',s,picks.number===String(n),'Lucky number was '+n);
-
-  picks.number='';
-  document.querySelectorAll('#numberChoices button').forEach(b=>b.classList.remove('selected'));
+ let s=stakeFor('numberStake');if(s===null)return;
+ if(!picks.number){alert('Choose a number first.');return}
+ let n=1+Math.floor(Math.random()*10);
+ $('numberOutput').textContent=n;
+ settle('Lucky Number','numberResult',s,picks.number===String(n),'Number was '+n);
+ picks.number='';
 }
-
-/* PENALTY SHOOTOUT */
-
 function playPenalty(){
-  let s=stakeFor('penaltyStake');
-  if(s===null)return;
-  if(!picks.penalty){alert('Choose left, centre or right first.');return;}
-
-  let keeper=['LEFT','CENTRE','RIGHT'][Math.floor(Math.random()*3)];
-  let won=picks.penalty!==keeper;
-  $('penaltyOutput').textContent=won?'⚽ GOAL!':'🧤 SAVED!';
-
-  settle('Penalty Shootout','penaltyResult',s,won,'Shot '+picks.penalty+' · keeper dived '+keeper);
-
-  picks.penalty='';
-  document.querySelectorAll('#penalty .pick').forEach(b=>b.classList.remove('selected'));
+ let s=stakeFor('penaltyStake');if(s===null)return;
+ if(!picks.penalty){alert('Choose a direction first.');return}
+ let keeper=['LEFT','CENTRE','RIGHT'][Math.floor(Math.random()*3)];
+ let won=picks.penalty!==keeper;
+ $('penaltyOutput').textContent=won?'⚽ GOAL!':'🧤 SAVED!';
+ settle('Penalty Shootout','penaltyResult',s,won,'Shot '+picks.penalty+' · keeper '+keeper);
+ picks.penalty='';
 }
-
-/* WALLET AND ACCOUNT */
-
 function resetCredits(){
-  if(!confirm('Reset practice credits to GH₵100 and clear activity?'))return;
-  credits=100;
-  history=[];
-  persist();
+ if(!confirm('Reset practice credits to GH₵100 and clear history?'))return;
+ credits=100;history=[];persist();
 }
-
 function saveProfile(){
-  let name=$('profileName').value.trim();
-  if(!name){alert('Enter a display name.');return;}
-  localStorage.setItem('playxPracticeName',name);
-  $('profileMsg').textContent='Display name saved on this device.';
+ let name=$('profileName').value.trim();
+ if(!name){alert('Enter a name first.');return}
+ localStorage.setItem('playxPracticeName',name);
+ $('profileMsg').textContent='Name saved on this device.';
 }
-
 renderWallet();
 $('profileName').value=localStorage.getItem('playxPracticeName')||'';
 </script>
