@@ -73,8 +73,9 @@ label{display:block;margin-top:10px}
  background-color:#513321;
  background-image:repeating-linear-gradient(0deg,#25150b30 0 4px,transparent 4px 108px);
 }
-.spin-head{text-align:center}
-.spin-head h2{margin:0}
+.spin-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.spin-head h2{margin:0;flex:1;text-align:center}
+.spin-back{background:#25170f;color:#fff;border:1px solid #d6a77b;border-radius:7px;padding:9px 12px;font-size:13px;white-space:nowrap}
 .spin-balance{font-size:19px;font-weight:bold;margin:12px 0 3px}
 .spin-add{background:none;color:#4afa35;font-size:17px;padding:5px 0}
 .spin-mission{background:#170f0b;border:1px solid #77502d;border-radius:12px;padding:9px;font-size:12px;color:#e2cbb8;text-align:center}
@@ -130,10 +131,9 @@ label{display:block;margin-top:10px}
 .chip{padding:10px 3px;border-radius:30px;background:#e6e6e6;color:#222;font-size:13px}
 .chip.selected{background:#21d977;color:#07150d;outline:2px solid white}
 .minmax{display:flex;justify-content:space-between;color:#d0b39b;font-size:11px;margin:6px 0}
-.spin-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:12px 0 0}
+.spin-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;margin:12px 0 0}
 .spin-actions button{padding:15px 3px;background:#388d17;color:white;font-size:20px;min-height:76px;border-radius:5px}
-.spin-actions button:nth-child(2){background:#397e9c}
-.spin-actions button:nth-child(3){background:#d98524}
+.spin-actions button:nth-child(2){background:#d98524}
 .spin-actions button:disabled{opacity:.55;cursor:not-allowed}
 .spin-actions small{display:block;font-size:11px;margin-top:4px}
 .spin-result{font-size:14px;margin:8px 0;min-height:24px;text-align:center;font-weight:bold}
@@ -277,7 +277,10 @@ body.spin-active .spin-note{padding:2px}
 </section>
 
 <section id="spin" class="hidden spin-screen">
-<div class="spin-head"><h2>Spin da' Bottle</h2></div>
+<div class="spin-head">
+<button class="spin-back" onclick="showPage('games')">← BACK</button>
+<h2>Spin da' Bottle</h2>
+</div>
 <div class="spin-balance">▱ <span id="spinBalance">GH₵100.00</span></div>
 <button class="spin-add" disabled>+ Add Money</button>
 <div style="display:flex;justify-content:flex-end"><div class="spin-mission">Practice mode · No cash deposits</div></div>
@@ -313,10 +316,9 @@ body.spin-active .spin-note{padding:2px}
 
 <div class="spin-actions">
 <button onclick="playSpin('UP')">UP<small>Practice play</small></button>
-<button onclick="playSpin('MIDDLE')">MIDDLE<small>Practice play</small></button>
 <button onclick="playSpin('DOWN')">DOWN<small>Practice play</small></button>
 </div>
-<div class="spin-result" id="spinResult">Choose UP, MIDDLE or DOWN to spin.</div>
+<div class="spin-result" id="spinResult">Choose UP or DOWN to spin.</div>
 <div class="spin-note">Practice game only · Simulated outcomes · No real-money betting or deposits</div>
 </section>
 
@@ -518,7 +520,7 @@ function playSpin(choice){
  if(spinning)return;
  let stake=stakeFor('spinStake');
  if(stake===null)return;
- if(!['UP','MIDDLE','DOWN'].includes(choice))return;
+ if(!['UP','DOWN'].includes(choice))return;
 
  spinning=true;
  document.querySelectorAll('.spin-actions button').forEach(b=>b.disabled=true);
@@ -807,6 +809,10 @@ document.addEventListener('visibilitychange',()=>{
 });
 
 /* SUPABASE PHONE ACCOUNT */
+const SUPABASE_URL='https://ubonlsxijphlbgdrqlqb.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_lWtk2VGIVtkRW192FgmO-A_szDW1AD2';
+const SPORTS_FUNCTION_URL=SUPABASE_URL+'/functions/v1/super-service';
+
 const playxAuth=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 async function registerUser(){
  const phone=$('authPhone').value.trim();
