@@ -596,15 +596,26 @@ function escapeHtml(v){
   '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
  }[c]));
 }
+
+/* CORRECTED WALLET DISPLAY */
 function renderWallet(){
  $('homeBalance').textContent=fmt(credits);
  $('spinBalance').textContent=fmt(credits);
  $('walletBalance').textContent=fmt(credits);
+
  $('history').innerHTML=history.length?
-  history.slice().reverse().map(x=>'<p>'+escapeHtml(x)+'</p>').join(''):
+  history.slice().reverse().map(x=>
+   '<p>'+escapeHtml(
+    String(x).replace(/practice credits/gi,'test credits')
+   )+'</p>'
+  ).join(''):
   'No activity yet.';
- if($('sportsAvailable'))$('sportsAvailable').textContent=fmt(credits);
+
+ if($('sportsAvailable')){
+  $('sportsAvailable').textContent=fmt(credits);
+ }
 }
+
 function persist(){
  localStorage.setItem('playxPracticeCredits',String(credits));
  localStorage.setItem('playxPracticeHistory',JSON.stringify(history));
