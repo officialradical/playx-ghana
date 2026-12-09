@@ -317,7 +317,6 @@ body.spin-active .spin-note{padding:2px}
 <div class="spin-balance">▱ <span id="spinBalance">GH₵100.00</span></div>
 <button class="spin-add" disabled>+ Add Money</button>
 
-
 <div class="spin-board">
 <div class="orb-label orb-up">UP</div>
 <div class="orb-label orb-down">DOWN</div>
@@ -421,7 +420,6 @@ Practice credits have no cash value. Deposits and withdrawals are disabled.
 <button class="primary" onclick="showPage('deposit')">DEPOSIT / PAY</button>
 <button class="secondary" onclick="showPage('withdraw')">WITHDRAWAL INFO</button>
 </div>
-
 </div>
 <div class="card">
 <h3>Activity History</h3>
@@ -430,20 +428,16 @@ Practice credits have no cash value. Deposits and withdrawals are disabled.
 </section>
 
 <!-- PAYMENTS SECTION -->
- <section id="deposit" class="hidden">
+<section id="deposit" class="hidden">
 <h2>Deposit & Add Funds</h2>
-
 <div class="notice">
 Deposit money using the payment link below. Check the payment details carefully before confirming.
 </div>
-
 <div class="card">
 <h3>How to Deposit (Payment)</h3>
-
 <p class="muted">
 Click the button below to open the Moolre payment page and follow the payment instructions.
 </p>
-
 <a class="primary"
 style="display:block;text-align:center;text-decoration:none"
 href="https://pos.moolre.com/uHdayvFRc6SI9PpDEl0rWK1Ao7NO43"
@@ -451,12 +445,10 @@ target="_blank"
 rel="noopener noreferrer">
 OPEN MOOLRE PAYMENT PAGE
 </a>
-
 <p class="muted">
 Payments through this link are not currently connected to your PLAYX wallet balance.
 </p>
 </div>
-
 <button class="secondary" onclick="showPage('wallet')">
 ← Back to wallet
 </button>
@@ -478,26 +470,27 @@ This is an informational threshold only. No withdrawal request can currently be 
 <button class="secondary" onclick="showPage('wallet')">← Back to wallet</button>
 </section>
 
+<!-- GMAIL ACCOUNT SECTION -->
 <section id="account" class="hidden">
 <h2>PLAYX GHANA ACCOUNT</h2>
 <div id="authPanel" class="card">
-<p class="muted">Create an account or log in with your phone number.</p>
-<label>Phone number</label>
-<input id="authPhone" type="tel" autocomplete="tel" placeholder="+233241234567">
+<p class="muted">Create an account or log in with your Gmail address.</p>
+
+<label>Gmail Address</label>
+<input id="authEmail" type="email" autocomplete="email" placeholder="Enter your Gmail address">
+
 <label>Password</label>
 <input id="authPassword" type="password" autocomplete="current-password" placeholder="At least 8 characters">
+
 <button class="primary" onclick="registerUser()">JOIN NOW / CREATE ACCOUNT</button>
 <button class="secondary" onclick="loginUser()">LOG IN</button>
+
 <p id="authMessage" class="green"></p>
-<div id="otpArea" class="hidden">
-<label>SMS verification code</label>
-<input id="authOtp" inputmode="numeric" autocomplete="one-time-code" placeholder="Enter SMS code">
-<button class="primary" onclick="verifyPhone()">VERIFY PHONE NUMBER</button>
 </div>
-</div>
+
 <div id="loggedPanel" class="card hidden">
 <h2>MY ACCOUNT</h2>
-<p id="loggedPhone"></p>
+<p id="loggedEmail"></p>
 <button class="secondary" onclick="logoutUser()">LOG OUT</button>
 </div>
 </section>
@@ -634,7 +627,6 @@ function playSpin(choice){
  if(stake===null)return;
  if(choice!=='UP'&&choice!=='DOWN')return;
 
- /* Make sure an old popup is closed before a new spin starts. */
  closeWinPopup();
 
  spinning=true;
@@ -644,7 +636,6 @@ function playSpin(choice){
  buttons.forEach(button=>button.disabled=true);
  $('spinResult').textContent='Bottle spinning...';
 
- /* Decide the result once and use that same result for the win check. */
  const random=Math.random();
  const outcome=random<1/3?'UP':random<2/3?'MIDDLE':'DOWN';
 
@@ -655,8 +646,6 @@ function playSpin(choice){
  bottle.dataset.rotation=String(nextRotation);
  bottle.style.transform='rotate('+nextRotation+'deg)';
 
- /* Wait for the actual bottle animation to finish.
-    The timeout is a fallback in case transitionend does not fire. */
  let finished=false;
  let fallbackTimer;
 
@@ -669,7 +658,6 @@ function playSpin(choice){
 
   const won=choice===outcome&&outcome!=='MIDDLE';
 
-  /* Update the result and practice wallet before showing the popup. */
   settle(
    'Spin Da Bottle',
    'spinResult',
@@ -681,7 +669,6 @@ function playSpin(choice){
   spinning=false;
   buttons.forEach(button=>button.disabled=false);
 
-  /* Show congratulations only after a confirmed win. */
   if(won){
    showWinPopup();
   }
@@ -694,8 +681,6 @@ function playSpin(choice){
  }
 
  bottle.addEventListener('transitionend',onBottleTransitionEnd);
-
- /* CSS bottle animation is 2.8 seconds; this is the safety fallback. */
  fallbackTimer=setTimeout(finishSpin,3300);
 }
 
@@ -966,55 +951,109 @@ document.addEventListener('visibilitychange',()=>{
  if(!document.hidden&&sportsPage&&!sportsPage.classList.contains('hidden'))loadSports();
 });
 
-/* SUPABASE PHONE ACCOUNT */
+/* SUPABASE GMAIL ACCOUNT */
 const playxAuth=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 
 async function registerUser(){
- const phone=$('authPhone').value.trim();
+ const email=$('authEmail').value.trim();
  const password=$('authPassword').value;
- if(!/^\+[1-9]\d{7,14}$/.test(phone)||password.length<8){
-  $('authMessage').textContent='Use international phone format, e.g. +233..., and a password of at least 8 characters.';
+
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+  $('authMessage').textContent='Enter a valid Gmail address.';
   return;
  }
- $('authMessage').textContent='Creating account...';
- const {error}=await playxAuth.auth.signUp({phone,password});
- $('authMessage').textContent=error?error.message:'Registration started. Enter the SMS code sent to your phone.';
- if(!error)$('otpArea').classList.remove('hidden');
+
+ if(password.length<8){
+  $('authMessage').textContent='Your password must contain at least 8 characters.';
+  return;
+ }
+
+ $('authMessage').textContent='Creating your account...';
+
+ try{
+  const {data,error}=await playxAuth.auth.signUp({
+   email,
+   password,
+   options:{
+    emailRedirectTo:window.location.origin
+   }
+  });
+
+  if(error){
+   $('authMessage').textContent=error.message;
+   return;
+  }
+
+  if(data.session&&data.user){
+   showLoggedUser(data.user);
+  }else{
+   $('authMessage').textContent='Account created! Check your Gmail inbox and click the verification link before logging in.';
+  }
+ }catch(error){
+  $('authMessage').textContent=error.message;
+ }
 }
-async function verifyPhone(){
- const phone=$('authPhone').value.trim();
- const token=$('authOtp').value.trim();
- if(!token){$('authMessage').textContent='Enter the SMS verification code.';return}
- const {data,error}=await playxAuth.auth.verifyOtp({phone,token,type:'sms'});
- $('authMessage').textContent=error?error.message:'Phone verified successfully.';
- if(!error&&data.user)showLoggedUser(data.user);
-}
+
 async function loginUser(){
- const phone=$('authPhone').value.trim();
+ const email=$('authEmail').value.trim();
  const password=$('authPassword').value;
- if(!phone||!password){$('authMessage').textContent='Enter your phone number and password.';return}
+
+ if(!email||!password){
+  $('authMessage').textContent='Enter your Gmail address and password.';
+  return;
+ }
+
  $('authMessage').textContent='Logging in...';
- const {data,error}=await playxAuth.auth.signInWithPassword({phone,password});
- $('authMessage').textContent=error?error.message:'Login successful.';
- if(!error&&data.user)showLoggedUser(data.user);
+
+ try{
+  const {data,error}=await playxAuth.auth.signInWithPassword({
+   email,
+   password
+  });
+
+  if(error){
+   $('authMessage').textContent=error.message;
+   return;
+  }
+
+  showLoggedUser(data.user);
+ }catch(error){
+  $('authMessage').textContent=error.message;
+ }
 }
+
 function showLoggedUser(user){
  $('authPanel').classList.add('hidden');
  $('loggedPanel').classList.remove('hidden');
- $('loggedPhone').textContent='Logged in as: '+user.phone;
+ $('loggedEmail').textContent='Logged in as: '+user.email;
 }
+
 async function logoutUser(){
  const {error}=await playxAuth.auth.signOut();
- if(error){$('authMessage').textContent=error.message;return}
+
+ if(error){
+  $('authMessage').textContent=error.message;
+  return;
+ }
+
  $('loggedPanel').classList.add('hidden');
  $('authPanel').classList.remove('hidden');
  $('authMessage').textContent='You have logged out.';
 }
-playxAuth.auth.getSession().then(({data})=>{
- if(data.session)showLoggedUser(data.session.user);
-});
+
 playxAuth.auth.onAuthStateChange((event,session)=>{
- if(session)showLoggedUser(session.user);
+ if(session&&session.user){
+  showLoggedUser(session.user);
+ }else{
+  $('loggedPanel').classList.add('hidden');
+  $('authPanel').classList.remove('hidden');
+ }
+});
+
+playxAuth.auth.getSession().then(({data,error})=>{
+ if(!error&&data.session){
+  showLoggedUser(data.session.user);
+ }
 });
 
 /* INITIAL DISPLAY */
