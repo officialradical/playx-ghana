@@ -462,6 +462,92 @@ function saveProfile(){
 }
 renderWallet();
 $('profileName').value=localStorage.getItem('playxPracticeName')||'';
+
+<div id="authPanel" class="card">
+  <h2>PLAYX GHANA ACCOUNT</h2>
+  <p class="muted">Register or log in with your phone number.</p>
+
+  <label>Phone number</label>
+  <input id="authPhone" type="tel" placeholder="+233241234567">
+
+  <label>Password</label>
+  <input id="authPassword" type="password" placeholder="Enter password">
+
+  <button class="primary" onclick="registerUser()">CREATE ACCOUNT</button>
+  <button class="secondary" onclick="loginUser()">LOG IN</button>
+
+  <p id="authMessage" class="green"></p>
+</div>
+
+<div id="loggedPanel" class="card hidden">
+  <h2>MY ACCOUNT</h2>
+  <p id="loggedPhone"></p>
+  <button class="secondary" onclick="logoutUser()">LOG OUT</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const playxAuth = window.supabase.createClient(
+  "https://ubonlsxijphlbgdrqlqb.supabase.co",
+  "PASTE_YOUR_PUBLISHABLE_KEY_HERE"
+);
+
+async function registerUser(){
+  const phone=document.getElementById('authPhone').value.trim();
+  const password=document.getElementById('authPassword').value;
+
+  if(!phone.startsWith('+') || password.length<8){
+    authMessage.textContent="Enter your phone number with country code and a password of at least 8 characters.";
+    return;
+  }
+
+  const {error}=await playxAuth.auth.signUp({
+    phone,
+    password
+  });
+
+  authMessage.textContent=error
+    ?error.message
+    :"Registration started. Check your phone for the SMS verification code.";
+}
+
+async function loginUser(){
+  const phone=document.getElementById('authPhone').value.trim();
+  const password=document.getElementById('authPassword').value;
+
+  const {data,error}=await playxAuth.auth.signInWithPassword({
+    phone,
+    password
+  });
+
+  authMessage.textContent=error?error.message:"Login successful.";
+
+  if(!error) showLoggedUser(data.user);
+}
+
+function showLoggedUser(user){
+  authPanel.classList.add('hidden');
+  loggedPanel.classList.remove('hidden');
+  loggedPhone.textContent="Phone: "+user.phone;
+}
+
+async function logoutUser(){
+  const {error}=await playxAuth.auth.signOut();
+  if(error){
+    authMessage.textContent=error.message;
+    return;
+  }
+  loggedPanel.classList.add('hidden');
+  authPanel.classList.remove('hidden');
+}
+
+playxAuth.auth.getSession().then(({data})=>{
+  if(data.session) showLoggedUser(data.session.user);
+});
+
+playxAuth.auth.onAuthStateChange((event,session)=>{
+  if(session) showLoggedUser(session.user);
+});
 </script>
 </body>
 </html>
