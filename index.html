@@ -39,6 +39,7 @@ h2{margin-top:8px}
 .tile{background:#252c3a;border:1px solid #41495a;border-radius:12px;padding:16px;min-height:105px;cursor:pointer}
 .tile span{font-size:28px}
 .tile b{display:block;margin-top:8px}
+.spin-game-logo{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;display:block;margin-bottom:8px}
 .primary{background:#21d977;color:#07150d;padding:14px;border-radius:9px;width:100%;margin:5px 0}
 .secondary{background:#394354;color:white;padding:12px;border-radius:9px;margin:4px 0}
 .notice{background:#302c25;color:#f1d5ae;padding:12px;border-left:3px solid #e5a344;border-radius:5px;font-size:13px;line-height:1.5}
@@ -147,7 +148,10 @@ label{display:block;margin-top:10px}
 </div>
 <h2>Popular Games</h2>
 <div class="grid">
-<div class="tile" onclick="showPage('spin')"><span>🍾</span><b>Spin Da Bottle</b></div>
+<div class="tile" onclick="showPage('spin')">
+<img src="spin-bottlel.jpg" class="spin-game-logo" alt="Spin Da Bottle">
+<b>Spin Da Bottle</b>
+</div>
 <div class="tile" onclick="showPage('dice')"><span>🎲</span><b>Lucky Dice</b></div>
 <div class="tile" onclick="showPage('coin')"><span>🪙</span><b>Coin Toss</b></div>
 <div class="tile" onclick="showPage('number')"><span>🔢</span><b>Lucky Number</b></div>
@@ -162,7 +166,6 @@ label{display:block;margin-top:10px}
 <div id="sportsUpdated" class="muted"></div>
 <div id="sportsMessage" class="notice">Open this page to load sports information.</div>
 <div id="sportsResults"></div>
-
 <div class="selection-slip" id="selectionSlip">
 <h3>🟢 MY SELECTIONS</h3>
 <div id="selectionList" class="selection-empty">No teams selected yet.</div>
@@ -172,7 +175,6 @@ label{display:block;margin-top:10px}
 <button class="primary" onclick="confirmSportsSelection()">CONFIRM PRACTICE SELECTION</button>
 <p id="sportsSlipMessage" class="green"></p>
 </div>
-
 <div class="card">
 <h3>MY SAVED SELECTIONS</h3>
 <div id="savedSportsSelections" class="muted">No saved selections yet.</div>
@@ -183,7 +185,10 @@ label{display:block;margin-top:10px}
 <h2>Games</h2>
 <p class="muted">Choose a game to play with practice credits.</p>
 <div class="grid">
-<div class="tile" onclick="showPage('spin')"><span>🍾</span><b>Spin Da Bottle</b></div>
+<div class="tile" onclick="showPage('spin')">
+<img src="spin-bottlel.jpg" class="spin-game-logo" alt="Spin Da Bottle">
+<b>Spin Da Bottle</b>
+</div>
 <div class="tile" onclick="showPage('dice')"><span>🎲</span><b>Lucky Dice</b></div>
 <div class="tile" onclick="showPage('coin')"><span>🪙</span><b>Coin Toss</b></div>
 <div class="tile" onclick="showPage('number')"><span>🔢</span><b>Lucky Number</b></div>
@@ -520,7 +525,7 @@ function eventStatus(event){
  return firstValue(event,['status','state','match_status','time_status'])||'Scheduled';
 }
 
-/* CORRECTED SCORE READER: SUPPORTS NESTED AND NORMAL SCORES */
+/* CORRECTED SCORE READER */
 function scoreValue(value){
  if(value===undefined||value===null||value==='')return '';
  if(typeof value==='object'){
@@ -597,7 +602,7 @@ function renderSportGroup(group){
  return html;
 }
 
-/* SELECT TEAM AND SHOW IT ON THE CUSTOMER'S SCREEN */
+/* SPORTS SELECTIONS */
 function selectMatchFromButton(button){
  const matchId=button.dataset.match;
  const team=button.dataset.team;
