@@ -519,17 +519,37 @@ function getTeamInfo(event,side){
 function eventStatus(event){
  return firstValue(event,['status','state','match_status','time_status'])||'Scheduled';
 }
+
+/* CORRECTED SCORE READER: SUPPORTS NESTED AND NORMAL SCORES */
+function scoreValue(value){
+ if(value===undefined||value===null||value==='')return '';
+ if(typeof value==='object'){
+  return firstValue(value,['current','display','score','value']);
+ }
+ return value;
+}
 function eventScore(event){
  const score=firstValue(event,['score','scores','result']);
- if(typeof score==='string'||typeof score==='number')return String(score);
- if(score&&typeof score==='object'){
-  const h=firstValue(score,['home','home_score','homeScore','team1']);
-  const a=firstValue(score,['away','away_score','awayScore','team2']);
-  if(h!==''||a!=='')return String(h??'-')+' - '+String(a??'-');
+
+ if(typeof score==='string'||typeof score==='number'){
+  if(String(score).trim())return String(score);
  }
- const h=firstValue(event,['home_score','homeScore','score_home']);
- const a=firstValue(event,['away_score','awayScore','score_away']);
- if(h!==''||a!=='')return String(h??'-')+' - '+String(a??'-');
+
+ if(score&&typeof score==='object'){
+  const h=scoreValue(firstValue(score,['home','home_score','homeScore','team1']));
+  const a=scoreValue(firstValue(score,['away','away_score','awayScore','team2']));
+  if(h!==''||a!==''){
+   return String(h||'-')+' - '+String(a||'-');
+  }
+ }
+
+ const h=scoreValue(firstValue(event,['home_score','homeScore','score_home']));
+ const a=scoreValue(firstValue(event,['away_score','awayScore','score_away']));
+
+ if(h!==''||a!==''){
+  return String(h||'-')+' - '+String(a||'-');
+ }
+
  return '';
 }
 function safeLogo(url){
@@ -601,12 +621,7 @@ function selectMatchFromButton(button){
  });
 
  renderSportsSlip();
-
- /* Move the customer's screen to MY SELECTIONS */
- $('selectionSlip').scrollIntoView({
-  behavior:'smooth',
-  block:'center'
- });
+ $('selectionSlip').scrollIntoView({behavior:'smooth',block:'center'});
 }
 
 function renderSportsSlip(){
@@ -630,8 +645,7 @@ function renderSportsSlip(){
   </div>
  `).join('');
 
- $('sportsSlipMessage').textContent=
-  'Your selection is ready. Enter your practice stake below.';
+ $('sportsSlipMessage').textContent='Your selection is ready. Enter your practice stake below.';
 }
 
 function removeSportsSelection(index){
@@ -759,6 +773,35 @@ async function loadSports(){
   $('refreshSports').disabled=false;
  }
 }
+
+/* AUTOMATIC SPORTS REFRESH EVERY 30 SECONDS */
+let sportsAutoRefresh=null;
+
+function startSportsAutoRefresh(){
+ if(sportsAutoRefresh)clearInterval(sportsAutoRefresh);
+
+ sportsAutoRefresh=setInterval(()=>{
+  const sportsPage=$('sports');
+
+  if(sportsPage&&
+     !sportsPage.classList.contains('hidden')&&
+     !document.hidden){
+   loadSports();
+  }
+ },30000);
+}
+
+startSportsAutoRefresh();
+
+document.addEventListener('visibilitychange',()=>{
+ const sportsPage=$('sports');
+
+ if(!document.hidden&&
+    sportsPage&&
+    !sportsPage.classList.contains('hidden')){
+  loadSports();
+ }
+});
 
 /* SUPABASE PHONE ACCOUNT */
 const playxAuth=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
