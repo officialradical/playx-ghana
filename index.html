@@ -50,7 +50,6 @@ label{display:block;margin-top:10px}
 .bottom-nav span{font-size:22px}
 .bottom-nav button.active{color:#27df7c}
 .market{background:#222833;border:1px solid #414958;border-radius:10px;padding:14px;margin:12px 0}
-.market-top{display:flex;justify-content:space-between;color:#2ce47e;font-weight:bold;font-size:13px}
 .footer{text-align:center;color:#9ca6b5;font-size:12px;padding:25px 15px;line-height:1.7}
 .event{background:#222833;border:1px solid #414958;border-radius:10px;padding:14px;margin:10px 0}
 .event small{color:#aeb7c5}
@@ -66,51 +65,125 @@ label{display:block;margin-top:10px}
 .selection-item{background:#111a26;border-radius:8px;padding:12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .selection-item button{background:#a83232;color:white;padding:8px;border-radius:6px}
 .selection-empty{color:#abb2c0;padding:12px 0}
-.spin-screen{margin:-14px;padding:14px;background-color:#513321;background-image:repeating-linear-gradient(0deg,#25150b30 0 4px,transparent 4px 108px)}
+
+/* SPIN DA BOTTLE */
+.spin-screen{
+ margin:-14px;
+ padding:12px 14px;
+ background-color:#513321;
+ background-image:repeating-linear-gradient(0deg,#25150b30 0 4px,transparent 4px 108px);
+}
 .spin-head{text-align:center}
 .spin-head h2{margin:0}
-.spin-balance{font-size:19px;font-weight:bold;margin:18px 0 5px}
+.spin-balance{font-size:19px;font-weight:bold;margin:12px 0 3px}
 .spin-add{background:none;color:#4afa35;font-size:17px;padding:5px 0}
-.spin-mission{background:#170f0b;border:1px solid #77502d;border-radius:12px;padding:10px;font-size:12px;color:#e2cbb8;text-align:center}
-.spin-board{width:min(78vw,410px);aspect-ratio:1;margin:55px auto 16px;border-radius:50%;position:relative;border:12px solid #9a5c32;box-shadow:0 0 0 4px #422718,inset 0 0 18px #64370d,0 8px 15px #1b0d07;background:linear-gradient(to bottom,#55a900 0 49.3%,#f6d7a2 49.3% 50.7%,#e88a16 50.7% 100%)}
+.spin-mission{background:#170f0b;border:1px solid #77502d;border-radius:12px;padding:9px;font-size:12px;color:#e2cbb8;text-align:center}
+.spin-board{
+ width:min(70vw,340px);
+ aspect-ratio:1;
+ margin:15px auto 8px;
+ border-radius:50%;
+ position:relative;
+ border:10px solid #9a5c32;
+ box-shadow:0 0 0 4px #422718,inset 0 0 18px #64370d,0 8px 15px #1b0d07;
+ background:linear-gradient(to bottom,#55a900 0 32.5%,#f6d7a2 32.5% 34%,#d58b20 34% 66%,#f6d7a2 66% 67.5%,#e88a16 67.5% 100%);
+}
 .spin-board:after{content:"";position:absolute;inset:3%;border:2px solid #fff9;border-radius:50%;pointer-events:none}
-.orb-label{position:absolute;left:0;width:100%;text-align:center;font-size:clamp(28px,7vw,46px);font-weight:900;color:white;text-shadow:0 2px 3px #643b13}
-.orb-up{top:17%}.orb-down{bottom:17%}
+.orb-label{
+ position:absolute;
+ left:0;
+ width:100%;
+ text-align:center;
+ font-size:clamp(21px,6vw,36px);
+ font-weight:900;
+ color:white;
+ text-shadow:0 2px 3px #643b13;
+ z-index:1;
+ pointer-events:none;
+}
+.orb-up{top:8%}
+.orb-middle{top:42%;font-size:clamp(16px,4.5vw,26px)}
+.orb-down{bottom:8%}
 .bottle{
-  position:absolute;
-  width:64%;
-  height:22%;
-  left:18%;
-  top:39%;
-  z-index:3;
-  background-image:url('./green-bottle.PNG');
-  background-position:center;
-  background-repeat:no-repeat;
-  background-size:contain;
-  transform-origin:50% 50%;
-  transition:transform 2.8s cubic-bezier(.12,.7,.15,1);
-  filter:drop-shadow(0 5px 4px #251407);
+ position:absolute;
+ width:64%;
+ height:22%;
+ left:18%;
+ top:39%;
+ z-index:3;
+ background-image:url('./green-bottle.PNG');
+ background-position:center;
+ background-repeat:no-repeat;
+ background-size:contain;
+ transform-origin:50% 50%;
+ transition:transform 2.8s cubic-bezier(.12,.7,.15,1);
+ filter:drop-shadow(0 5px 4px #251407);
 }
-.bottle:before,
-.bottle:after{
-  content:none;
-}
-.spin-caption{text-align:center;color:#e1c7b2;font-size:13px;font-weight:bold}
-.bet-box{text-align:center;margin:55px auto 12px}
-.bet-amount{display:inline-block;border:2px solid #d75a62;border-radius:5px;padding:10px 25px;background:#39251a;font-size:22px;font-weight:bold}
+.bottle:before,.bottle:after{content:none}
+.spin-caption{text-align:center;color:#e1c7b2;font-size:11px;font-weight:bold}
+.bet-box{text-align:center;margin:12px auto 8px}
+.bet-amount{display:inline-block;border:2px solid #d75a62;border-radius:5px;padding:8px 18px;background:#39251a;font-size:19px;font-weight:bold}
 .bet-amount strong{color:#ffb21e}
 .spin-range{display:flex;align-items:center;gap:9px;font-weight:bold}
 .spin-range input{accent-color:#32e62c;margin:0;padding:0}
-.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#21150f;padding:10px;margin:15px 0}
-.chip{padding:13px 4px;border-radius:30px;background:#e6e6e6;color:#222;font-size:14px}
-.minmax{display:flex;justify-content:space-between;color:#d0b39b;font-size:12px;margin:9px 0}
-.spin-actions{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:40px 0 0}
-.spin-actions button{padding:22px 5px;background:#388d17;color:white;font-size:24px;min-height:105px}
-.spin-actions button+button{background:#d98524}
-.spin-actions small{display:block;font-size:14px;margin-top:5px}
-.spin-result{font-size:16px;margin:14px 0;min-height:28px}
-.spin-note{text-align:center;color:#f0d3bd;font-size:12px;padding:12px}
-@media(max-width:420px){.logo{font-size:21px}.banner{flex-basis:120px}}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#21150f;padding:8px;margin:10px 0}
+.chip{padding:10px 3px;border-radius:30px;background:#e6e6e6;color:#222;font-size:13px}
+.chip.selected{background:#21d977;color:#07150d;outline:2px solid white}
+.minmax{display:flex;justify-content:space-between;color:#d0b39b;font-size:11px;margin:6px 0}
+.spin-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:12px 0 0}
+.spin-actions button{padding:15px 3px;background:#388d17;color:white;font-size:20px;min-height:76px;border-radius:5px}
+.spin-actions button:nth-child(2){background:#397e9c}
+.spin-actions button:nth-child(3){background:#d98524}
+.spin-actions button:disabled{opacity:.55;cursor:not-allowed}
+.spin-actions small{display:block;font-size:11px;margin-top:4px}
+.spin-result{font-size:14px;margin:8px 0;min-height:24px;text-align:center;font-weight:bold}
+.spin-note{text-align:center;color:#f0d3bd;font-size:10px;padding:5px}
+@media(max-width:420px){
+ .logo{font-size:21px}
+ .banner{flex-basis:120px}
+}
+
+/* Full-screen phone layout while Spin is open */
+body.spin-active{padding:0;overflow:hidden}
+body.spin-active>header,
+body.spin-active>.banner-row,
+body.spin-active>.category-row,
+body.spin-active>nav.tabs,
+body.spin-active>footer,
+body.spin-active>.bottom-nav{display:none!important}
+body.spin-active main.container{
+ position:fixed;
+ inset:0;
+ width:100%;
+ max-width:none;
+ height:100dvh;
+ overflow:hidden;
+ padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom);
+}
+body.spin-active .spin-screen{
+ height:100%;
+ width:100%;
+ margin:0;
+ padding:8px 12px;
+ overflow:hidden;
+ display:flex;
+ flex-direction:column;
+ justify-content:space-between;
+}
+body.spin-active .spin-board{width:min(64vw,34vh,310px);margin:5px auto}
+body.spin-active .bet-box{margin:5px auto}
+body.spin-active .chips{margin:5px 0;padding:6px}
+body.spin-active .chip{padding:8px 2px}
+body.spin-active .spin-actions{margin:5px 0 0}
+body.spin-active .spin-actions button{min-height:68px;padding:10px 2px}
+body.spin-active .spin-caption{font-size:10px}
+body.spin-active .spin-note{padding:2px}
+@media(max-height:700px){
+ body.spin-active .spin-board{width:min(48vw,29vh,245px)}
+ body.spin-active .spin-balance{margin:5px 0 0;font-size:16px}
+ body.spin-active .spin-mission{padding:5px}
+ body.spin-active .spin-actions button{min-height:55px;font-size:17px}
+}
 </style>
 </head>
 <body>
@@ -164,26 +237,11 @@ label{display:block;margin-top:10px}
 </div>
 <h2>Popular Games</h2>
 <div class="grid">
-<div class="tile" onclick="showPage('spin')">
-<img src="./spin-bottlel.jpg" class="game-logo" alt="Spin Da Bottle">
-<b>Spin Da Bottle</b>
-</div>
-<div class="tile" onclick="showPage('dice')">
-<img src="./lucky-dice.jpg" class="game-logo" alt="Lucky Dice">
-<b>Lucky Dice</b>
-</div>
-<div class="tile" onclick="showPage('coin')">
-<img src="./coin-toss.jpg" class="game-logo" alt="Coin Toss">
-<b>Coin Toss</b>
-</div>
-<div class="tile" onclick="showPage('number')">
-<img src="./lucky-number.jpg" class="game-logo" alt="Lucky Number">
-<b>Lucky Number</b>
-</div>
-<div class="tile" onclick="showPage('penalty')">
-<img src="./penalty-shootout.jpg" class="game-logo" alt="Penalty Shootout">
-<b>Penalty Shootout</b>
-</div>
+<div class="tile" onclick="showPage('spin')"><img src="./spin-bottlel.jpg" class="game-logo" alt="Spin Da Bottle"><b>Spin Da Bottle</b></div>
+<div class="tile" onclick="showPage('dice')"><img src="./lucky-dice.jpg" class="game-logo" alt="Lucky Dice"><b>Lucky Dice</b></div>
+<div class="tile" onclick="showPage('coin')"><img src="./coin-toss.jpg" class="game-logo" alt="Coin Toss"><b>Coin Toss</b></div>
+<div class="tile" onclick="showPage('number')"><img src="./lucky-number.jpg" class="game-logo" alt="Lucky Number"><b>Lucky Number</b></div>
+<div class="tile" onclick="showPage('penalty')"><img src="./penalty-shootout.jpg" class="game-logo" alt="Penalty Shootout"><b>Penalty Shootout</b></div>
 </div>
 </section>
 
@@ -203,36 +261,18 @@ label{display:block;margin-top:10px}
 <button class="primary" onclick="confirmSportsSelection()">CONFIRM PRACTICE SELECTION</button>
 <p id="sportsSlipMessage" class="green"></p>
 </div>
-<div class="card">
-<h3>MY SAVED SELECTIONS</h3>
-<div id="savedSportsSelections" class="muted">No saved selections yet.</div>
-</div>
+<div class="card"><h3>MY SAVED SELECTIONS</h3><div id="savedSportsSelections" class="muted">No saved selections yet.</div></div>
 </section>
 
 <section id="games" class="hidden">
 <h2>Games</h2>
 <p class="muted">Choose a game to play with practice credits.</p>
 <div class="grid">
-<div class="tile" onclick="showPage('spin')">
-<img src="./spin-bottlel.jpg" class="game-logo" alt="Spin Da Bottle">
-<b>Spin Da Bottle</b>
-</div>
-<div class="tile" onclick="showPage('dice')">
-<img src="./lucky-dice.jpg" class="game-logo" alt="Lucky Dice">
-<b>Lucky Dice</b>
-</div>
-<div class="tile" onclick="showPage('coin')">
-<img src="./coin-toss.jpg" class="game-logo" alt="Coin Toss">
-<b>Coin Toss</b>
-</div>
-<div class="tile" onclick="showPage('number')">
-<img src="./lucky-number.jpg" class="game-logo" alt="Lucky Number">
-<b>Lucky Number</b>
-</div>
-<div class="tile" onclick="showPage('penalty')">
-<img src="./penalty-shootout.jpg" class="game-logo" alt="Penalty Shootout">
-<b>Penalty Shootout</b>
-</div>
+<div class="tile" onclick="showPage('spin')"><img src="./spin-bottlel.jpg" class="game-logo" alt="Spin Da Bottle"><b>Spin Da Bottle</b></div>
+<div class="tile" onclick="showPage('dice')"><img src="./lucky-dice.jpg" class="game-logo" alt="Lucky Dice"><b>Lucky Dice</b></div>
+<div class="tile" onclick="showPage('coin')"><img src="./coin-toss.jpg" class="game-logo" alt="Coin Toss"><b>Coin Toss</b></div>
+<div class="tile" onclick="showPage('number')"><img src="./lucky-number.jpg" class="game-logo" alt="Lucky Number"><b>Lucky Number</b></div>
+<div class="tile" onclick="showPage('penalty')"><img src="./penalty-shootout.jpg" class="game-logo" alt="Penalty Shootout"><b>Penalty Shootout</b></div>
 </div>
 </section>
 
@@ -241,35 +281,42 @@ label{display:block;margin-top:10px}
 <div class="spin-balance">▱ <span id="spinBalance">GH₵100.00</span></div>
 <button class="spin-add" disabled>+ Add Money</button>
 <div style="display:flex;justify-content:flex-end"><div class="spin-mission">Practice mode · No cash deposits</div></div>
+
 <div class="spin-board">
 <div class="orb-label orb-up">UP</div>
+<div class="orb-label orb-middle">MIDDLE</div>
 <div class="orb-label orb-down">DOWN</div>
 <div class="bottle" id="bottle"></div>
 </div>
+
 <div class="spin-caption">PRACTICE GAME · SIMULATED RESULTS</div>
 <div class="bet-box"><div class="bet-amount">Practice stake <strong id="betAmountLabel">5.00</strong></div></div>
+
 <div class="spin-range">
 <span>5</span>
 <input id="spinStakeRange" type="range" min="5" max="10000" step="5" value="5" oninput="syncSpinStake(this.value)">
 <span>10000</span>
 </div>
 <input id="spinStake" type="number" min="5" max="10000" value="5" style="display:none">
+
 <div class="chips">
-<button class="chip" onclick="setSpinStake(5)">GH₵5</button>
-<button class="chip" onclick="setSpinStake(10)">GH₵10</button>
-<button class="chip" onclick="setSpinStake(50)">GH₵50</button>
-<button class="chip" onclick="setSpinStake(100)">GH₵100</button>
-<button class="chip" onclick="setSpinStake(500)">GH₵500</button>
-<button class="chip" onclick="setSpinStake(1000)">GH₵1K</button>
-<button class="chip" onclick="setSpinStake(5000)">GH₵5K</button>
-<button class="chip" onclick="setSpinStake(10000)">GH₵10K</button>
+<button class="chip selected" onclick="setSpinStake(5,this)">GH₵5</button>
+<button class="chip" onclick="setSpinStake(10,this)">GH₵10</button>
+<button class="chip" onclick="setSpinStake(50,this)">GH₵50</button>
+<button class="chip" onclick="setSpinStake(100,this)">GH₵100</button>
+<button class="chip" onclick="setSpinStake(500,this)">GH₵500</button>
+<button class="chip" onclick="setSpinStake(1000,this)">GH₵1K</button>
+<button class="chip" onclick="setSpinStake(5000,this)">GH₵5K</button>
+<button class="chip" onclick="setSpinStake(10000,this)">GH₵10K</button>
 </div>
 <div class="minmax"><span>Min: GH₵5</span><span>Max: GH₵10,000</span></div>
+
 <div class="spin-actions">
 <button onclick="playSpin('UP')">UP<small>Practice play</small></button>
+<button onclick="playSpin('MIDDLE')">MIDDLE<small>Practice play</small></button>
 <button onclick="playSpin('DOWN')">DOWN<small>Practice play</small></button>
 </div>
-<div class="spin-result" id="spinResult">Tap UP or DOWN to spin.</div>
+<div class="spin-result" id="spinResult">Choose UP, MIDDLE or DOWN to spin.</div>
 <div class="spin-note">Practice game only · Simulated outcomes · No real-money betting or deposits</div>
 </section>
 
@@ -387,10 +434,11 @@ function showPage(id){
  if(!page)return;
  document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
  page.classList.remove('hidden');
+ document.body.classList.toggle('spin-active',id==='spin');
  document.querySelectorAll('[data-bottom]').forEach(b=>{
   b.classList.toggle('active',b.dataset.bottom===id);
  });
- window.scrollTo({top:0,behavior:'smooth'});
+ if(id!=='spin')window.scrollTo({top:0,behavior:'smooth'});
  if(id==='sports')loadSports();
 }
 
@@ -447,30 +495,48 @@ function settle(game,id,stake,won,detail){
 /* SPIN GAME */
 function syncSpinStake(v){
  let n=Number(v);
- if(!Number.isFinite(n)||n<5||n>10000)return;
+ if(!Number.isFinite(n))return;
+ n=Math.max(5,Math.min(10000,n));
  $('spinStake').value=n;
  $('spinStakeRange').value=n;
  $('betAmountLabel').textContent=n.toFixed(2);
+ document.querySelectorAll('.chip').forEach(b=>{
+  const amount=Number(b.dataset.amount);
+  b.classList.toggle('selected',amount===n);
+ });
 }
-function setSpinStake(n){
- syncSpinStake(Math.min(n,10000,Math.max(5,credits)));
+function setSpinStake(n,button){
+ syncSpinStake(n);
+ document.querySelectorAll('.chip').forEach(b=>b.classList.remove('selected'));
+ if(button)button.classList.add('selected');
 }
+document.querySelectorAll('.chip').forEach(b=>{
+ const match=b.getAttribute('onclick')?.match(/setSpinStake\((\d+)/);
+ if(match)b.dataset.amount=match[1];
+});
 function playSpin(choice){
  if(spinning)return;
  let stake=stakeFor('spinStake');
  if(stake===null)return;
+ if(!['UP','MIDDLE','DOWN'].includes(choice))return;
+
  spinning=true;
  document.querySelectorAll('.spin-actions button').forEach(b=>b.disabled=true);
  $('spinResult').textContent='Bottle spinning...';
- let r=Math.random();
- let outcome=r<0.475?'UP':r<0.95?'DOWN':'MIDDLE';
- let angle={UP:0,DOWN:180,MIDDLE:90}[outcome];
- $('bottle').style.transform='rotate('+(1080+angle)+'deg)';
+
+ const r=Math.random();
+ const outcome=r<1/3?'UP':r<2/3?'MIDDLE':'DOWN';
+ const angle={UP:-90,MIDDLE:0,DOWN:90}[outcome];
+ const currentRotation=Number($('bottle').dataset.rotation||0);
+ const nextRotation=currentRotation+(1080+angle);
+ $('bottle').dataset.rotation=nextRotation;
+ $('bottle').style.transform='rotate('+nextRotation+'deg)';
+
  setTimeout(()=>{
   settle('Spin Da Bottle','spinResult',stake,choice===outcome,'Bottle landed on '+outcome);
   document.querySelectorAll('.spin-actions button').forEach(b=>b.disabled=false);
   spinning=false;
- },2850);
+ },2900);
 }
 
 /* OTHER PRACTICE GAMES */
@@ -564,13 +630,9 @@ function getTeamInfo(event,side){
 function eventStatus(event){
  return firstValue(event,['status','state','match_status','time_status'])||'Scheduled';
 }
-
-/* CORRECTED SCORE READER */
 function scoreValue(value){
  if(value===undefined||value===null||value==='')return '';
- if(typeof value==='object'){
-  return firstValue(value,['current','display','score','value']);
- }
+ if(typeof value==='object')return firstValue(value,['current','display','score','value']);
  return value;
 }
 function eventScore(event){
@@ -597,8 +659,7 @@ function safeLogo(url){
 function renderSportGroup(group){
  const sport=String(group.sport||group.name||'SPORT').toUpperCase();
  const events=Array.isArray(group.events)?group.events:[];
- let html='<div class="market"><div class="market-top"><span>'+
-  escapeHtml(sport)+'</span><span>'+events.length+' MATCHES</span></div>';
+ let html='<div class="market"><div class="market-top"><span>'+escapeHtml(sport)+'</span><span>'+events.length+' MATCHES</span></div>';
  if(!events.length){
   html+='<p class="muted">No matches are currently listed.</p>';
  }else{
@@ -637,18 +698,13 @@ function selectMatchFromButton(button){
  const team=button.dataset.team;
  const existing=pendingSportsSelections.findIndex(item=>item.matchId===matchId);
  if(existing!==-1){
-  if(pendingSportsSelections[existing].team===team){
-   pendingSportsSelections.splice(existing,1);
-  }else{
-   pendingSportsSelections[existing].team=team;
-  }
+  if(pendingSportsSelections[existing].team===team)pendingSportsSelections.splice(existing,1);
+  else pendingSportsSelections[existing].team=team;
  }else{
   pendingSportsSelections.push({matchId,team});
  }
  document.querySelectorAll('.pick-button').forEach(btn=>{
-  const selected=pendingSportsSelections.some(item=>
-   item.matchId===btn.dataset.match&&item.team===btn.dataset.team
-  );
+  const selected=pendingSportsSelections.some(item=>item.matchId===btn.dataset.match&&item.team===btn.dataset.team);
   btn.classList.toggle('selected',selected);
  });
  renderSportsSlip();
@@ -664,11 +720,7 @@ function renderSportsSlip(){
  }
  list.innerHTML=pendingSportsSelections.map((item,index)=>`
   <div class="selection-item">
-   <div>
-    <strong class="green">✓ ${escapeHtml(item.team)}</strong>
-    <br><small>Selected team</small>
-    <br><small>Match: ${escapeHtml(item.matchId)}</small>
-   </div>
+   <div><strong class="green">✓ ${escapeHtml(item.team)}</strong><br><small>Selected team</small><br><small>Match: ${escapeHtml(item.matchId)}</small></div>
    <button onclick="removeSportsSelection(${index})">Remove</button>
   </div>
  `).join('');
@@ -677,49 +729,25 @@ function renderSportsSlip(){
 function removeSportsSelection(index){
  pendingSportsSelections.splice(index,1);
  document.querySelectorAll('.pick-button').forEach(btn=>{
-  const selected=pendingSportsSelections.some(item=>
-   item.matchId===btn.dataset.match&&item.team===btn.dataset.team
-  );
+  const selected=pendingSportsSelections.some(item=>item.matchId===btn.dataset.match&&item.team===btn.dataset.team);
   btn.classList.toggle('selected',selected);
  });
  renderSportsSlip();
 }
 function confirmSportsSelection(){
  const stake=Number($('sportsStake').value);
- if(!pendingSportsSelections.length){
-  $('sportsSlipMessage').textContent='Please select a team first.';
-  return;
- }
- if(!Number.isFinite(stake)||stake<5||stake>10000){
-  $('sportsSlipMessage').textContent='Enter a practice stake between GH₵5 and GH₵10,000.';
-  return;
- }
- if(stake>credits){
-  $('sportsSlipMessage').textContent='Insufficient practice credits.';
-  return;
- }
- if(!confirm('Confirm '+pendingSportsSelections.length+
-  ' practice selection(s)?\nPractice stake: '+fmt(stake)+
-  '\nThese credits have no cash value.'))return;
+ if(!pendingSportsSelections.length){$('sportsSlipMessage').textContent='Please select a team first.';return}
+ if(!Number.isFinite(stake)||stake<5||stake>10000){$('sportsSlipMessage').textContent='Enter a practice stake between GH₵5 and GH₵10,000.';return}
+ if(stake>credits){$('sportsSlipMessage').textContent='Insufficient practice credits.';return}
+ if(!confirm('Confirm '+pendingSportsSelections.length+' practice selection(s)?\nPractice stake: '+fmt(stake)+'\nThese credits have no cash value.'))return;
  credits-=stake;
- const saved=pendingSportsSelections.map(item=>({
-  ...item,
-  stake:stake,
-  status:'Practice selection recorded',
-  date:new Date().toLocaleString()
- }));
+ const saved=pendingSportsSelections.map(item=>({...item,stake:stake,status:'Practice selection recorded',date:new Date().toLocaleString()}));
  selectedPracticePicks.push(...saved);
  localStorage.setItem('playxSportsPracticePicks',JSON.stringify(selectedPracticePicks));
- history.push(
-  'Sports practice selections: '+
-  pendingSportsSelections.map(x=>x.team).join(', ')+
-  ' · '+fmt(stake)
- );
+ history.push('Sports practice selections: '+pendingSportsSelections.map(x=>x.team).join(', ')+' · '+fmt(stake));
  persist();
  pendingSportsSelections=[];
- document.querySelectorAll('.pick-button').forEach(btn=>{
-  btn.classList.remove('selected');
- });
+ document.querySelectorAll('.pick-button').forEach(btn=>btn.classList.remove('selected'));
  renderSportsSlip();
  renderSavedSportsSelections();
  $('sportsSlipMessage').textContent='Practice selection saved successfully.';
@@ -727,19 +755,9 @@ function confirmSportsSelection(){
 function renderSavedSportsSelections(){
  const box=$('savedSportsSelections');
  if(!box)return;
- if(!selectedPracticePicks.length){
-  box.textContent='No saved selections yet.';
-  return;
- }
+ if(!selectedPracticePicks.length){box.textContent='No saved selections yet.';return}
  box.innerHTML=selectedPracticePicks.slice().reverse().map(item=>`
-  <div class="selection-item">
-   <div>
-    <strong>${escapeHtml(item.team)}</strong>
-    <br><small>${escapeHtml(item.status)}</small>
-    <br><small>Practice stake: ${fmt(item.stake)}</small>
-    <br><small>${escapeHtml(item.date||'')}</small>
-   </div>
-  </div>
+  <div class="selection-item"><div><strong>${escapeHtml(item.team)}</strong><br><small>${escapeHtml(item.status)}</small><br><small>Practice stake: ${fmt(item.stake)}</small><br><small>${escapeHtml(item.date||'')}</small></div></div>
  `).join('');
 }
 async function loadSports(){
@@ -751,10 +769,7 @@ async function loadSports(){
  try{
   const response=await fetch(SPORTS_FUNCTION_URL,{
    method:'GET',
-   headers:{
-    'apikey':SUPABASE_PUBLISHABLE_KEY,
-    'Authorization':'Bearer '+SUPABASE_PUBLISHABLE_KEY
-   }
+   headers:{'apikey':SUPABASE_PUBLISHABLE_KEY,'Authorization':'Bearer '+SUPABASE_PUBLISHABLE_KEY}
   });
   const data=await response.json();
   if(!response.ok)throw new Error(data.message||data.error||('Server returned '+response.status));
@@ -765,9 +780,7 @@ async function loadSports(){
   $('sportsMessage').textContent='Sports information loaded. Logos appear when supplied by the provider.';
   $('sportsUpdated').textContent='Last refreshed: '+new Date().toLocaleString();
   document.querySelectorAll('.pick-button').forEach(btn=>{
-   const selected=pendingSportsSelections.some(item=>
-    item.matchId===btn.dataset.match&&item.team===btn.dataset.team
-   );
+   const selected=pendingSportsSelections.some(item=>item.matchId===btn.dataset.match&&item.team===btn.dataset.team);
    btn.classList.toggle('selected',selected);
   });
  }catch(error){
@@ -784,21 +797,13 @@ function startSportsAutoRefresh(){
  if(sportsAutoRefresh)clearInterval(sportsAutoRefresh);
  sportsAutoRefresh=setInterval(()=>{
   const sportsPage=$('sports');
-  if(sportsPage&&
-     !sportsPage.classList.contains('hidden')&&
-     !document.hidden){
-   loadSports();
-  }
+  if(sportsPage&&!sportsPage.classList.contains('hidden')&&!document.hidden)loadSports();
  },30000);
 }
 startSportsAutoRefresh();
 document.addEventListener('visibilitychange',()=>{
  const sportsPage=$('sports');
- if(!document.hidden&&
-    sportsPage&&
-    !sportsPage.classList.contains('hidden')){
-  loadSports();
- }
+ if(!document.hidden&&sportsPage&&!sportsPage.classList.contains('hidden'))loadSports();
 });
 
 /* SUPABASE PHONE ACCOUNT */
