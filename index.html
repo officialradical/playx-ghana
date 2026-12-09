@@ -172,6 +172,37 @@ label{display:block;margin-top:10px}
  to{transform:scale(1);opacity:1}
 }
 
+/* PLAYX GHANA WINNER NOTIFICATION */
+.winner-toast{
+ position:fixed;
+ left:15px;
+ bottom:95px;
+ z-index:9998;
+ width:calc(100% - 30px);
+ max-width:340px;
+ background:linear-gradient(135deg,#183d27,#101b16);
+ border:1px solid #2ce47e;
+ border-radius:13px;
+ padding:14px;
+ box-shadow:0 8px 25px #0009;
+ display:flex;
+ align-items:center;
+ gap:12px;
+ opacity:0;
+ visibility:hidden;
+ transform:translateX(-120%);
+ transition:all .45s ease;
+ pointer-events:none;
+}
+.winner-toast.show{
+ opacity:1;
+ visibility:visible;
+ transform:translateX(0);
+}
+.winner-icon{font-size:35px}
+.winner-toast strong{color:#2ce47e;display:block}
+.winner-toast small{color:#c4d0c8;display:block;margin-top:4px}
+
 @media(max-width:420px){
  .logo{font-size:21px}
  .banner{flex-basis:120px}
@@ -499,9 +530,45 @@ Sports information is displayed for information only.
  </div>
 </div>
 
+<!-- WINNER NOTIFICATION -->
+<div id="winnerToast" class="winner-toast" role="status" aria-live="polite">
+ <div class="winner-icon">🏆</div>
+ <div>
+  <strong id="winnerName">Player</strong>
+  <small id="winnerGame">Won in game</small>
+  <strong id="winnerAmount"></strong>
+  <small>Practice credits won</small>
+ </div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const $=id=>document.getElementById(id);
+
+/* WINNER NOTIFICATIONS */
+let playxCurrentUser=null;
+let winnerToastTimer=null;
+
+function showWinnerNotification(game,amount){
+ const username=
+  playxCurrentUser?.user_metadata?.username ||
+  playxCurrentUser?.email?.split('@')[0] ||
+  'Guest Player';
+
+ $('winnerName').textContent=username;
+ $('winnerGame').textContent='Won in '+game;
+ $('winnerAmount').textContent='+'+fmt(amount);
+
+ const toast=$('winnerToast');
+ toast.classList.remove('show');
+ void toast.offsetWidth;
+ toast.classList.add('show');
+
+ clearTimeout(winnerToastTimer);
+ winnerToastTimer=setTimeout(()=>{
+  toast.classList.remove('show');
+ },5000);
+}
 
 function showPage(id){
  const page=$(id);
@@ -555,12 +622,25 @@ function stakeFor(id){
  }
  return n;
 }
+
+/* UPDATED SETTLE FUNCTION WITH WINNER NOTIFICATION */
 function settle(game,id,stake,won,detail){
  credits-=stake;
  let reward=won?stake*2:0;
- if(won)credits+=reward;
- history.push(game+': '+(won?'Won ':'Used ')+fmt(won?reward:stake)+' practice credits · '+detail);
+
+ if(won){
+  credits+=reward;
+  showWinnerNotification(game,reward);
+ }
+
+ history.push(
+  game+': '+(won?'Won ':'Used ')+
+  fmt(won?reward:stake)+
+  ' practice credits · '+detail
+ );
+
  persist();
+
  $(id).textContent=won?
   'YOU WIN! '+detail+' · +'+fmt(reward):
   'NOT THIS TIME · '+detail+' · -'+fmt(stake);
@@ -904,6 +984,9 @@ const playxAuth=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_K
 function showLoggedUser(user){
  if(!user)return;
 
+ /* Save the current logged-in player for winner notifications */
+ playxCurrentUser=user;
+
  const username=user.user_metadata?.username||user.email?.split('@')[0]||'Player';
 
  $('authPanel').classList.add('hidden');
@@ -920,6 +1003,9 @@ function showLoggedUser(user){
 }
 
 function showLoggedOut(){
+ /* Clear player information after logout */
+ playxCurrentUser=null;
+
  $('loggedPanel').classList.add('hidden');
  $('authPanel').classList.remove('hidden');
 
