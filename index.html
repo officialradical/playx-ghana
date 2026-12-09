@@ -137,6 +137,41 @@ label{display:block;margin-top:10px}
 .spin-actions small{display:block;font-size:11px;margin-top:4px}
 .spin-result{font-size:14px;margin:8px 0;min-height:24px;text-align:center;font-weight:bold}
 .spin-note{text-align:center;color:#f0d3bd;font-size:10px;padding:5px}
+
+/* WIN CONGRATULATIONS POPUP */
+.win-popup{
+ position:fixed;
+ inset:0;
+ background:rgba(0,0,0,.82);
+ display:none;
+ align-items:center;
+ justify-content:center;
+ z-index:9999;
+ padding:20px;
+}
+.win-popup.show{display:flex}
+.win-popup-box{
+ background:linear-gradient(145deg,#183d27,#102219);
+ border:3px solid #2ce47e;
+ border-radius:18px;
+ padding:30px 20px;
+ text-align:center;
+ width:100%;
+ max-width:340px;
+ box-shadow:0 0 30px #21d97766;
+ animation:winPop .35s ease-out;
+}
+.win-popup-box h2{
+ color:#2ce47e;
+ font-size:29px;
+ margin:10px 0;
+}
+.win-popup-box p{font-size:17px}
+@keyframes winPop{
+ from{transform:scale(.6);opacity:0}
+ to{transform:scale(1);opacity:1}
+}
+
 @media(max-width:420px){
  .logo{font-size:21px}
  .banner{flex-basis:120px}
@@ -282,7 +317,7 @@ body.spin-active .spin-note{padding:2px}
 </div>
 <div class="spin-balance">▱ <span id="spinBalance">GH₵100.00</span></div>
 <button class="spin-add" disabled>+ Add Money</button>
-<div style="display:flex;justify-content:flex-end"><div class="spin-mission">Practice mode · No cash deposits</div></div>
+<div style="display:flex;justify-content:flex-end"><div class="spin-mission">Demo game · No cash deposits</div></div>
 
 <div class="spin-board">
 <div class="orb-label orb-up">UP</div>
@@ -290,8 +325,8 @@ body.spin-active .spin-note{padding:2px}
 <div class="bottle" id="bottle"></div>
 </div>
 
-<div class="spin-caption">PRACTICE GAME · SIMULATED RESULTS</div>
-<div class="bet-box"><div class="bet-amount">Practice stake <strong id="betAmountLabel">5.00</strong></div></div>
+<div class="spin-caption">DEMO GAME · SIMULATED RESULTS</div>
+<div class="bet-box"><div class="bet-amount">Demo stake <strong id="betAmountLabel">5.00</strong></div></div>
 
 <div class="spin-range">
 <span>5</span>
@@ -313,11 +348,11 @@ body.spin-active .spin-note{padding:2px}
 <div class="minmax"><span>Min: GH₵5</span><span>Max: GH₵10,000</span></div>
 
 <div class="spin-actions">
-<button onclick="playSpin('UP')">UP<small>Practice play</small></button>
-<button onclick="playSpin('DOWN')">DOWN<small>Practice play</small></button>
+<button onclick="playSpin('UP')">UP<small>Demo play</small></button>
+<button onclick="playSpin('DOWN')">DOWN<small>Demo play</small></button>
 </div>
 <div class="spin-result" id="spinResult">Choose UP or DOWN to spin.</div>
-<div class="spin-note">Practice game only · Simulated outcomes · No real-money betting or deposits</div>
+<div class="spin-note">Demo game only · Simulated outcomes · No real-money betting or deposits</div>
 </section>
 
 <section id="dice" class="hidden">
@@ -476,6 +511,16 @@ Sports information is displayed for information only.
 <button data-bottom="account" onclick="showPage('account')"><span>♙</span>Me</button>
 </div>
 
+<!-- WIN POPUP -->
+<div class="win-popup" id="winPopup" role="dialog" aria-modal="true" aria-labelledby="winPopupTitle">
+ <div class="win-popup-box">
+  <div style="font-size:55px">🎊🏆🎊</div>
+  <h2 id="winPopupTitle">CONGRATULATIONS!</h2>
+  <p>You won! Great job!</p>
+  <button class="primary" onclick="closeWinPopup()">CONTINUE</button>
+ </div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -543,6 +588,14 @@ function settle(game,id,stake,won,detail){
   'NOT THIS TIME · '+detail+' · -'+fmt(stake);
 }
 
+/* WIN POPUP CONTROLS */
+function showWinPopup(){
+ $('winPopup').classList.add('show');
+}
+function closeWinPopup(){
+ $('winPopup').classList.remove('show');
+}
+
 /* SPIN GAME */
 function syncSpinStake(v){
  let n=Number(v);
@@ -599,6 +652,12 @@ function playSpin(choice){
    won,
    'You chose '+choice+' · Bottle landed on '+outcome
   );
+
+  /* SHOW CONGRATULATIONS ONLY WHEN THE PLAYER WINS */
+  if(won){
+   showWinPopup();
+  }
+
   document.querySelectorAll('.spin-actions button').forEach(b=>b.disabled=false);
   spinning=false;
  },2900);
