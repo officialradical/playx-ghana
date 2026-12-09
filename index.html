@@ -8,24 +8,23 @@
 <title>PLAYX GHANA</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#171b25;color:#fff;font-family:Arial,sans-serif;padding-bottom:75px}
+body{margin:0;background:#171b25;color:white;font-family:Arial,sans-serif;padding-bottom:80px}
 button{border:0;cursor:pointer;font-weight:bold}
-header{background:#e7192d;padding:14px 15px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20}
-.logo{font-size:26px;font-weight:1000;font-style:italic}
+header{background:#e7192d;padding:15px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20}
+.logo{font-size:24px;font-weight:1000;font-style:italic}
 .logo small{display:block;text-align:right;font-size:9px;letter-spacing:4px}
-.header-buttons{display:flex;gap:6px;align-items:center}
-.header-buttons button{padding:10px;border-radius:6px;font-size:13px}
+.header-buttons{display:flex;gap:6px}
+.header-buttons button{padding:10px 8px;border-radius:6px;font-size:12px}
 .join{background:white;color:#d7192d}
 .login{background:transparent;border:1px solid white;color:white}
-.search{background:transparent;color:white;font-size:25px!important}
-.banner-row{display:flex;gap:10px;overflow-x:auto;padding:15px;background:#171b25}
-.banner{flex:0 0 130px;height:125px;border-radius:10px;background:linear-gradient(145deg,#394963,#12151d);display:flex;flex-direction:column;justify-content:space-between;padding:10px;box-shadow:inset 0 -50px 35px #0009}
+.search{background:transparent;color:white;font-size:24px}
+.banner-row{display:flex;gap:10px;overflow-x:auto;padding:15px}
+.banner{flex:0 0 130px;height:125px;border-radius:10px;background:linear-gradient(145deg,#394963,#10131b);display:flex;flex-direction:column;justify-content:space-between;padding:10px;cursor:pointer}
 .banner span{font-size:34px}
-.banner b{font-size:14px}
 .category-row{display:flex;justify-content:space-around;background:#202530;padding:14px 3px}
 .category-row button{background:none;color:#eee;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:5px}
 .category-row span{font-size:26px}
-.tabs{display:flex;gap:4px;overflow-x:auto;background:#292e3a;padding:8px;position:sticky;top:68px;z-index:10}
+.tabs{display:flex;gap:4px;overflow-x:auto;background:#292e3a;padding:8px;position:sticky;top:65px;z-index:10}
 .tabs button{background:none;color:#eee;padding:12px;font-size:15px;white-space:nowrap}
 .tabs button.active{color:#2ce47e;border-bottom:3px solid #2ce47e}
 .container{padding:14px;max-width:900px;margin:auto}
@@ -37,65 +36,53 @@ h2{margin-top:8px}
 .green{color:#2ce47e}
 .muted{color:#abb2c0}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.tile{background:#252c3a;border:1px solid #41495a;border-radius:12px;padding:16px;min-height:105px}
+.tile{background:#252c3a;border:1px solid #41495a;border-radius:12px;padding:16px;min-height:105px;cursor:pointer}
 .tile span{font-size:28px}
 .tile b{display:block;margin-top:8px}
-.primary{background:#21d977;color:#07150d;padding:14px;border-radius:9px}
-.secondary{background:#394354;color:white;padding:12px;border-radius:9px}
+.primary{background:#21d977;color:#07150d;padding:14px;border-radius:9px;width:100%;margin:5px 0}
+.secondary{background:#394354;color:white;padding:12px;border-radius:9px;margin:4px 0}
 .notice{background:#302c25;color:#f1d5ae;padding:12px;border-left:3px solid #e5a344;border-radius:5px;font-size:13px;line-height:1.5}
 input{width:100%;padding:12px;background:#111722;border:1px solid #485266;color:white;border-radius:8px;margin:7px 0;font-size:16px}
+label{display:block;margin-top:10px}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#050608;display:flex;justify-content:space-around;padding:9px 3px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #303542}
-.bottom-nav button{background:none;color:#aeb3bf;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.bottom-nav button{background:none;color:#aeb3bf;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px}
 .bottom-nav span{font-size:22px}
 .bottom-nav button.active{color:#27df7c}
 .market{background:#222833;border:1px solid #414958;border-radius:10px;padding:14px;margin:12px 0}
 .market-top{display:flex;justify-content:space-between;color:#2ce47e;font-weight:bold;font-size:13px}
-.teams{display:flex;justify-content:space-between;align-items:center;text-align:center;padding:20px 0;gap:8px}
-.teams div{flex:1}
-.teams strong{display:block}
-.teams small{color:#aeb4c1}
-.odds{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.odds div{background:#373e4c;text-align:center;padding:12px 3px;color:#32df7a;font-weight:bold}
 .footer{text-align:center;color:#9ca6b5;font-size:12px;padding:25px 15px;line-height:1.7}
 
 /* SPIN GAME */
 .spin-screen{margin:-14px;padding:14px;background-color:#513321;background-image:repeating-linear-gradient(0deg,#25150b30 0 4px,transparent 4px 108px)}
-.spin-head{display:flex;justify-content:space-between;align-items:center}
+.spin-head{text-align:center}
 .spin-head h2{margin:0}
 .spin-balance{font-size:19px;font-weight:bold;margin:18px 0 5px}
 .spin-add{background:none;color:#4afa35;font-size:17px;padding:5px 0}
 .spin-mission{background:#170f0b;border:1px solid #77502d;border-radius:12px;padding:10px;font-size:12px;color:#e2cbb8;text-align:center}
-.spin-board{width:min(78vw,410px);aspect-ratio:1;margin:65px auto 16px;border-radius:50%;position:relative;border:12px solid #9a5c32;box-shadow:0 0 0 4px #422718,inset 0 0 18px #64370d,0 8px 15px #1b0d07;background:linear-gradient(to bottom,#55a900 0 49.3%,#f6d7a2 49.3% 50.7%,#e88a16 50.7% 100%)}
+.spin-board{width:min(78vw,410px);aspect-ratio:1;margin:55px auto 16px;border-radius:50%;position:relative;border:12px solid #9a5c32;box-shadow:0 0 0 4px #422718,inset 0 0 18px #64370d,0 8px 15px #1b0d07;background:linear-gradient(to bottom,#55a900 0 49.3%,#f6d7a2 49.3% 50.7%,#e88a16 50.7% 100%)}
 .spin-board:after{content:"";position:absolute;inset:3%;border:2px solid #fff9;border-radius:50%;pointer-events:none}
 .orb-label{position:absolute;left:0;width:100%;text-align:center;font-size:clamp(28px,7vw,46px);font-weight:900;color:white;text-shadow:0 2px 3px #643b13}
 .orb-up{top:17%}
 .orb-down{bottom:17%}
 .bottle{position:absolute;width:64%;height:12%;left:18%;top:44%;z-index:3;transform-origin:50% 50%;transition:transform 2.8s cubic-bezier(.12,.7,.15,1);filter:drop-shadow(0 5px 4px #251407)}
-.bottle:before{content:"";position:absolute;left:0;top:8%;width:83%;height:82%;border-radius:22px 14px 14px 22px;background:linear-gradient(180deg,#75ed4b,#159b22 35%,#086013 78%,#3bcf35);border:2px solid #063c0e;box-shadow:inset 0 3px 4px #c5ff9c,inset 0 -4px 5px #03440b}
+.bottle:before{content:"";position:absolute;left:0;top:8%;width:83%;height:82%;border-radius:22px 14px 14px 22px;background:linear-gradient(180deg,#75ed4b,#159b22 35%,#086013 78%,#3bcf35);border:2px solid #063c0e}
 .bottle:after{content:"";position:absolute;right:4%;top:29%;width:18%;height:42%;background:linear-gradient(180deg,#50df35,#075c13);border:2px solid #073c0d;border-radius:0 5px 5px 0}
 .spin-caption{text-align:center;color:#e1c7b2;font-size:13px;font-weight:bold}
-.bet-box{text-align:center;margin:65px auto 12px}
+.bet-box{text-align:center;margin:55px auto 12px}
 .bet-amount{display:inline-block;border:2px solid #d75a62;border-radius:5px;padding:10px 25px;background:#39251a;font-size:22px;font-weight:bold}
 .bet-amount strong{color:#ffb21e}
 .spin-range{display:flex;align-items:center;gap:9px;font-weight:bold}
 .spin-range input{accent-color:#32e62c;margin:0;padding:0}
-.chips{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;background:#21150f;padding:10px 5px;margin:15px -3px}
-.chip{aspect-ratio:1;border-radius:50%;padding:0;background:radial-gradient(circle,#fff 0 34%,#d94b5a 36% 68%,#8f202b 70%);color:#333;font-size:11px;border:4px dashed white}
-.chip:nth-child(2){background:radial-gradient(circle,#fff 0 34%,#9345d4 36% 68%,#55258b 70%)}
-.chip:nth-child(3){background:radial-gradient(circle,#fff 0 34%,#22a9ac 36% 68%,#12686c 70%)}
-.chip:nth-child(4){background:radial-gradient(circle,#fff 0 34%,#71c6a5 36% 68%,#397d65 70%)}
-.chip:nth-child(5){background:radial-gradient(circle,#fff 0 34%,#e98c37 36% 68%,#99531e 70%)}
-.chip:nth-child(6){background:radial-gradient(circle,#fff 0 34%,#df5790 36% 68%,#91315b 70%)}
-.chip:nth-child(7){background:radial-gradient(circle,#fff 0 34%,#b75acb 36% 68%,#6a317a 70%)}
-.chip:nth-child(8){background:radial-gradient(circle,#fff 0 34%,#c58a48 36% 68%,#785024 70%)}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#21150f;padding:10px;margin:15px 0}
+.chip{padding:13px 4px;border-radius:30px;background:#e6e6e6;color:#222;font-size:14px}
 .minmax{display:flex;justify-content:space-between;color:#d0b39b;font-size:12px;margin:9px 0}
-.spin-actions{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:55px 0 0}
-.spin-actions button{border-radius:0;padding:22px 5px;background:#388d17;color:white;font-size:24px;min-height:105px}
+.spin-actions{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:40px 0 0}
+.spin-actions button{padding:22px 5px;background:#388d17;color:white;font-size:24px;min-height:105px}
 .spin-actions button+button{background:#d98524}
-.spin-actions small{display:block;color:white;font-size:14px;margin-top:5px}
+.spin-actions small{display:block;font-size:14px;margin-top:5px}
 .spin-result{font-size:16px;margin:14px 0;min-height:28px}
 .spin-note{text-align:center;color:#f0d3bd;font-size:12px;padding:12px}
-@media(max-width:420px){.logo{font-size:22px}.header-buttons button{padding:9px 7px;font-size:12px}.banner{flex-basis:120px}.chips{gap:3px}.chip{font-size:9px;border-width:3px}}
+@media(max-width:420px){.logo{font-size:21px}.banner{flex-basis:120px}}
 </style>
 </head>
 <body>
@@ -126,11 +113,11 @@ input{width:100%;padding:12px;background:#111722;border:1px solid #485266;color:
 </div>
 
 <nav class="tabs">
-<button class="active" data-page="home" onclick="showPage('home')">Hot</button>
-<button data-page="sports" onclick="showPage('sports')">Matches</button>
-<button data-page="games" onclick="showPage('games')">Games</button>
-<button data-page="wallet" onclick="showPage('wallet')">Wallet</button>
-<button data-page="account" onclick="showPage('account')">Account</button>
+<button class="active" onclick="showPage('home')">Hot</button>
+<button onclick="showPage('sports')">Matches</button>
+<button onclick="showPage('games')">Games</button>
+<button onclick="showPage('wallet')">Wallet</button>
+<button onclick="showPage('account')">Account</button>
 </nav>
 
 <main class="container">
@@ -159,25 +146,15 @@ input{width:100%;padding:12px;background:#111722;border:1px solid #485266;color:
 
 <section id="sports" class="hidden">
 <h2>Sports Centre</h2>
-<div class="notice">Sports data is not connected yet. Live fixtures, scores and odds are unavailable. No sample matches are being presented as real.</div>
-<div class="market">
-<div class="market-top"><span>FOOTBALL</span><span>DATA NOT CONNECTED</span></div>
-<div class="teams"><div><strong>Home Team</strong><small>Team 1</small></div><div class="muted">VS</div><div><strong>Away Team</strong><small>Team 2</small></div></div>
-<div class="odds"><div>1<br>—</div><div>X<br>—</div><div>2<br>—</div></div>
-</div>
-<div class="market">
-<div class="market-top"><span>BASKETBALL</span><span>DATA NOT CONNECTED</span></div>
-<p class="muted">Fixtures and scores will appear when a verified provider is connected.</p>
-</div>
-<div class="market">
-<div class="market-top"><span>TENNIS</span><span>DATA NOT CONNECTED</span></div>
-<p class="muted">Fixtures and results are not connected yet.</p>
-</div>
+<div class="notice">Sports data provider is not connected. Live fixtures, scores and odds are not available yet.</div>
+<div class="market"><div class="market-top"><span>FOOTBALL</span><span>NOT CONNECTED</span></div><p class="muted">Verified fixtures will appear here after a sports data provider is connected.</p></div>
+<div class="market"><div class="market-top"><span>BASKETBALL</span><span>NOT CONNECTED</span></div></div>
+<div class="market"><div class="market-top"><span>TENNIS</span><span>NOT CONNECTED</span></div></div>
 </section>
 
 <section id="games" class="hidden">
 <h2>Games</h2>
-<p class="muted">Choose a game to play with free practice credits.</p>
+<p class="muted">Choose a game to play with practice credits.</p>
 <div class="grid">
 <div class="tile" onclick="showPage('spin')"><span>🍾</span><b>Spin Da Bottle</b></div>
 <div class="tile" onclick="showPage('dice')"><span>🎲</span><b>Lucky Dice</b></div>
@@ -188,41 +165,34 @@ input{width:100%;padding:12px;background:#111722;border:1px solid #485266;color:
 </section>
 
 <section id="spin" class="hidden spin-screen">
-<div class="spin-head"><span>‹</span><h2>Spin da' Bottle</h2><span>☰</span></div>
+<div class="spin-head"><h2>Spin da' Bottle</h2></div>
 <div class="spin-balance">▱ <span id="spinBalance">GH₵100.00</span></div>
 <button class="spin-add" disabled>+ Add Money</button>
 <div style="display:flex;justify-content:flex-end"><div class="spin-mission">Practice mode · No cash deposits</div></div>
-
-<div class="spin-board" id="spinBoard">
+<div class="spin-board">
 <div class="orb-label orb-up">UP</div>
 <div class="orb-label orb-down">DOWN</div>
 <div class="bottle" id="bottle"></div>
 </div>
 <div class="spin-caption">PAYS 2X / Lose if bottle stops at MIDDLE</div>
-
-<div class="bet-box">
-<div class="bet-amount">Bet 🟢 <strong id="betAmountLabel">5.00</strong></div>
-</div>
-
+<div class="bet-box"><div class="bet-amount">Bet 🟢 <strong id="betAmountLabel">5.00</strong></div></div>
 <div class="spin-range">
 <span>5</span>
 <input id="spinStakeRange" type="range" min="5" max="10000" step="5" value="5" oninput="syncSpinStake(this.value)">
 <span>10000</span>
 </div>
-<input id="spinStake" type="number" min="5" max="10000" step="5" value="5" oninput="syncSpinStake(this.value)" style="display:none">
-
+<input id="spinStake" type="number" min="5" max="10000" value="5" style="display:none">
 <div class="chips">
-<button class="chip" onclick="setSpinStake(5)">5</button>
-<button class="chip" onclick="setSpinStake(10)">10</button>
-<button class="chip" onclick="setSpinStake(50)">50</button>
-<button class="chip" onclick="setSpinStake(100)">100</button>
-<button class="chip" onclick="setSpinStake(500)">500</button>
-<button class="chip" onclick="setSpinStake(1000)">1K</button>
-<button class="chip" onclick="setSpinStake(5000)">5K</button>
-<button class="chip" onclick="setSpinStake(10000)">10K</button>
+<button class="chip" onclick="setSpinStake(5)">GH₵5</button>
+<button class="chip" onclick="setSpinStake(10)">GH₵10</button>
+<button class="chip" onclick="setSpinStake(50)">GH₵50</button>
+<button class="chip" onclick="setSpinStake(100)">GH₵100</button>
+<button class="chip" onclick="setSpinStake(500)">GH₵500</button>
+<button class="chip" onclick="setSpinStake(1000)">GH₵1K</button>
+<button class="chip" onclick="setSpinStake(5000)">GH₵5K</button>
+<button class="chip" onclick="setSpinStake(10000)">GH₵10K</button>
 </div>
-<div class="minmax"><span>Min : 5</span><span>Max : 10000</span></div>
-
+<div class="minmax"><span>Min: GH₵5</span><span>Max: GH₵10,000</span></div>
 <div class="spin-actions">
 <button onclick="playSpin('UP',this)">UP<small>Pays 2x</small></button>
 <button onclick="playSpin('DOWN',this)">DOWN<small>Pays 2x</small></button>
@@ -234,28 +204,26 @@ input{width:100%;padding:12px;background:#111722;border:1px solid #485266;color:
 <section id="dice" class="hidden">
 <h2>🎲 Lucky Dice</h2>
 <div class="card">
-<p>Pick a number from 1 to 6.</p>
-<div class="game-output" id="diceOutput">⚄</div>
+<p>Choose a number from 1 to 6.</p>
 <div class="grid" id="diceChoices"></div>
-<label>Practice stake</label>
-<input id="diceStake" type="number" min="5" value="5">
+<p id="diceOutput">🎲</p>
+<label>Practice stake</label><input id="diceStake" type="number" min="5" value="5">
 <button class="primary" onclick="playDice()">Roll Dice</button>
-<div id="diceResult" class="green"></div>
+<p id="diceResult" class="green"></p>
 </div>
 </section>
 
 <section id="coin" class="hidden">
 <h2>🪙 Coin Toss</h2>
 <div class="card">
-<div class="game-output" id="coinOutput">🪙</div>
 <div class="grid">
 <button class="secondary" onclick="setPick('coin','HEADS',this)">HEADS</button>
 <button class="secondary" onclick="setPick('coin','TAILS',this)">TAILS</button>
 </div>
-<label>Practice stake</label>
-<input id="coinStake" type="number" min="5" value="5">
+<p id="coinOutput">🪙</p>
+<label>Practice stake</label><input id="coinStake" type="number" min="5" value="5">
 <button class="primary" onclick="playCoin()">Flip Coin</button>
-<div id="coinResult" class="green"></div>
+<p id="coinResult" class="green"></p>
 </div>
 </section>
 
@@ -264,11 +232,10 @@ input{width:100%;padding:12px;background:#111722;border:1px solid #485266;color:
 <div class="card">
 <p>Choose a number from 1 to 10.</p>
 <div class="grid" id="numberChoices"></div>
-<div class="game-output" id="numberOutput">?</div>
-<label>Practice stake</label>
-<input id="numberStake" type="number" min="5" value="5">
+<p id="numberOutput">?</p>
+<label>Practice stake</label><input id="numberStake" type="number" min="5" value="5">
 <button class="primary" onclick="playNumber()">Try Lucky Number</button>
-<div id="numberResult" class="green"></div>
+<p id="numberResult" class="green"></p>
 </div>
 </section>
 
@@ -281,11 +248,10 @@ input{width:100%;padding:12px;background:#111722;border:1px solid #485266;color:
 <button class="secondary" onclick="setPick('penalty','CENTRE',this)">CENTRE</button>
 <button class="secondary" onclick="setPick('penalty','RIGHT',this)">RIGHT</button>
 </div>
-<div class="game-output" id="penaltyOutput">🥅</div>
-<label>Practice stake</label>
-<input id="penaltyStake" type="number" min="5" value="5">
+<p id="penaltyOutput">🥅</p>
+<label>Practice stake</label><input id="penaltyStake" type="number" min="5" value="5">
 <button class="primary" onclick="playPenalty()">Take Shot</button>
-<div id="penaltyResult" class="green"></div>
+<p id="penaltyResult" class="green"></p>
 </div>
 </section>
 
@@ -301,13 +267,26 @@ input{width:100%;padding:12px;background:#111722;border:1px solid #485266;color:
 </section>
 
 <section id="account" class="hidden">
-<h2>Account</h2>
-<div class="notice">This demo saves your display name only on this device. Secure customer login is not connected.</div>
-<div class="card">
-<label>Display name</label>
-<input id="profileName" placeholder="Enter your name">
-<button class="primary" onclick="saveProfile()">Save Name</button>
-<p id="profileMsg" class="green"></p>
+<h2>PLAYX GHANA ACCOUNT</h2>
+<div id="authPanel" class="card">
+<p class="muted">Create an account or log in with your phone number.</p>
+<label>Phone number</label>
+<input id="authPhone" type="tel" autocomplete="tel" placeholder="+233241234567">
+<label>Password</label>
+<input id="authPassword" type="password" autocomplete="current-password" placeholder="At least 8 characters">
+<button class="primary" onclick="registerUser()">JOIN NOW / CREATE ACCOUNT</button>
+<button class="secondary" onclick="loginUser()">LOG IN</button>
+<p id="authMessage" class="green"></p>
+<div id="otpArea" class="hidden">
+<label>SMS verification code</label>
+<input id="authOtp" inputmode="numeric" autocomplete="one-time-code" placeholder="Enter SMS code">
+<button class="primary" onclick="verifyPhone()">VERIFY PHONE NUMBER</button>
+</div>
+</div>
+<div id="loggedPanel" class="card hidden">
+<h2>MY ACCOUNT</h2>
+<p id="loggedPhone"></p>
+<button class="secondary" onclick="logoutUser()">LOG OUT</button>
 </div>
 </section>
 
@@ -315,8 +294,8 @@ input{width:100%;padding:12px;background:#111722;border:1px solid #485266;color:
 
 <footer class="footer">
 PLAYX GHANA · PRACTICE VERSION<br>
-All games use simulated outcomes and free practice credits only. No cash deposits, withdrawals or real-money betting are available.<br>
-Sports fixtures and odds are not live or connected.
+Games use simulated outcomes and practice credits only. No cash deposits, withdrawals or real-money betting are available.<br>
+Sports fixtures and scores are not connected yet.
 </footer>
 
 <div class="bottom-nav">
@@ -327,8 +306,21 @@ Sports fixtures and odds are not live or connected.
 <button data-bottom="account" onclick="showPage('account')"><span>♙</span>Me</button>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const $=id=>document.getElementById(id);
+
+function showPage(id){
+ const page=$(id);
+ if(!page)return;
+ document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+ page.classList.remove('hidden');
+ document.querySelectorAll('[data-bottom]').forEach(b=>{
+  b.classList.toggle('active',b.dataset.bottom===id);
+ });
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
 let credits=Number(localStorage.getItem('playxPracticeCredits'));
 if(!Number.isFinite(credits)||credits<0)credits=100;
 let history=JSON.parse(localStorage.getItem('playxPracticeHistory')||'[]');
@@ -336,33 +328,21 @@ let picks={};
 let spinning=false;
 
 function fmt(n){return 'GH₵ '+Number(n).toFixed(2)}
-function persist(){
- localStorage.setItem('playxPracticeCredits',String(credits));
- localStorage.setItem('playxPracticeHistory',JSON.stringify(history));
- renderWallet();
-}
 function renderWallet(){
  $('homeBalance').textContent=fmt(credits);
  $('spinBalance').textContent=fmt(credits);
  $('walletBalance').textContent=fmt(credits);
  $('history').innerHTML=history.length?history.slice().reverse().map(x=>'<p>'+x+'</p>').join(''):'No activity yet.';
 }
-function showPage(id){
- document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
- $(id).classList.remove('hidden');
- document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
- document.querySelectorAll('[data-bottom]').forEach(b=>b.classList.toggle('active',b.dataset.bottom===id));
- window.scrollTo({top:0,behavior:'smooth'});
-}
-function setPick(game,value,btn){
- picks[game]=value;
- btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
- btn.classList.add('active');
+function persist(){
+ localStorage.setItem('playxPracticeCredits',String(credits));
+ localStorage.setItem('playxPracticeHistory',JSON.stringify(history));
+ renderWallet();
 }
 function stakeFor(id){
  let n=Number($(id).value);
  if(!Number.isFinite(n)||n<5||n>10000){alert('Stake must be between GH₵5 and GH₵10,000.');return null}
- if(n>credits){alert('Not enough practice credits. Choose a smaller stake.');return null}
+ if(n>credits){alert('Not enough practice credits.');return null}
  return n;
 }
 function settle(game,id,stake,won,detail){
@@ -374,7 +354,7 @@ function settle(game,id,stake,won,detail){
  $(id).textContent=won?'YOU WIN! '+detail+' · +'+fmt(reward):'NOT THIS TIME · '+detail+' · -'+fmt(stake);
 }
 
-/* SPIN DA BOTTLE */
+/* SPIN */
 function syncSpinStake(v){
  let n=Number(v);
  if(!Number.isFinite(n)||n<5||n>10000)return;
@@ -385,26 +365,30 @@ function syncSpinStake(v){
 function setSpinStake(n){
  syncSpinStake(Math.min(n,10000,Math.max(5,credits)));
 }
-function playSpin(value,btn){
+function playSpin(choice,btn){
  if(spinning)return;
- let s=stakeFor('spinStake');
- if(s===null)return;
+ let stake=stakeFor('spinStake');
+ if(stake===null)return;
  spinning=true;
- document.querySelectorAll('.spin-actions button').forEach(b=>{b.disabled=true;b.style.outline=''});
- btn.style.outline='3px solid white';
+ document.querySelectorAll('.spin-actions button').forEach(b=>b.disabled=true);
  $('spinResult').textContent='Bottle spinning...';
- let roll=Math.random();
- let outcome=roll<0.475?'UP':roll<0.95?'DOWN':'MIDDLE';
+ let r=Math.random();
+ let outcome=r<0.475?'UP':r<0.95?'DOWN':'MIDDLE';
  let angle={UP:0,DOWN:180,MIDDLE:90}[outcome];
  $('bottle').style.transform='rotate('+(1080+angle)+'deg)';
  setTimeout(()=>{
-  settle('Spin Da Bottle','spinResult',s,value===outcome,'Bottle landed on '+outcome);
-  document.querySelectorAll('.spin-actions button').forEach(b=>{b.disabled=false;b.style.outline=''});
+  settle('Spin Da Bottle','spinResult',stake,choice===outcome,'Bottle landed on '+outcome);
+  document.querySelectorAll('.spin-actions button').forEach(b=>b.disabled=false);
   spinning=false;
  },2850);
 }
 
-/* GAME CHOICES */
+/* OTHER GAMES */
+function setPick(game,value,btn){
+ picks[game]=value;
+ btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+}
 function makeChoices(id,count,game){
  for(let i=1;i<=count;i++){
   let b=document.createElement('button');
@@ -421,7 +405,7 @@ function playDice(){
  let s=stakeFor('diceStake');if(s===null)return;
  if(!picks.dice){alert('Choose a number first.');return}
  let n=1+Math.floor(Math.random()*6);
- $('diceOutput').textContent=['⚀','⚁','⚂','⚃','⚄','⚅'][n-1];
+ $('diceOutput').textContent='Dice: '+n;
  settle('Lucky Dice','diceResult',s,picks.dice===String(n),'Dice landed on '+n);
  picks.dice='';
 }
@@ -429,7 +413,7 @@ function playCoin(){
  let s=stakeFor('coinStake');if(s===null)return;
  if(!picks.coin){alert('Choose heads or tails first.');return}
  let n=Math.random()<.5?'HEADS':'TAILS';
- $('coinOutput').textContent=n==='HEADS'?'HEADS':'TAILS';
+ $('coinOutput').textContent=n;
  settle('Coin Toss','coinResult',s,picks.coin===n,'Coin landed '+n);
  picks.coin='';
 }
@@ -437,7 +421,7 @@ function playNumber(){
  let s=stakeFor('numberStake');if(s===null)return;
  if(!picks.number){alert('Choose a number first.');return}
  let n=1+Math.floor(Math.random()*10);
- $('numberOutput').textContent=n;
+ $('numberOutput').textContent='Number: '+n;
  settle('Lucky Number','numberResult',s,picks.number===String(n),'Number was '+n);
  picks.number='';
 }
@@ -446,7 +430,7 @@ function playPenalty(){
  if(!picks.penalty){alert('Choose a direction first.');return}
  let keeper=['LEFT','CENTRE','RIGHT'][Math.floor(Math.random()*3)];
  let won=picks.penalty!==keeper;
- $('penaltyOutput').textContent=won?'⚽ GOAL!':'🧤 SAVED!';
+ $('penaltyOutput').textContent=won?'GOAL! ⚽':'SAVED! 🧤';
  settle('Penalty Shootout','penaltyResult',s,won,'Shot '+picks.penalty+' · keeper '+keeper);
  picks.penalty='';
 }
@@ -454,100 +438,61 @@ function resetCredits(){
  if(!confirm('Reset practice credits to GH₵100 and clear history?'))return;
  credits=100;history=[];persist();
 }
-function saveProfile(){
- let name=$('profileName').value.trim();
- if(!name){alert('Enter a name first.');return}
- localStorage.setItem('playxPracticeName',name);
- $('profileMsg').textContent='Name saved on this device.';
-}
-renderWallet();
-$('profileName').value=localStorage.getItem('playxPracticeName')||'';
 
-<div id="authPanel" class="card">
-  <h2>PLAYX GHANA ACCOUNT</h2>
-  <p class="muted">Register or log in with your phone number.</p>
-
-  <label>Phone number</label>
-  <input id="authPhone" type="tel" placeholder="+233241234567">
-
-  <label>Password</label>
-  <input id="authPassword" type="password" placeholder="Enter password">
-
-  <button class="primary" onclick="registerUser()">CREATE ACCOUNT</button>
-  <button class="secondary" onclick="loginUser()">LOG IN</button>
-
-  <p id="authMessage" class="green"></p>
-</div>
-
-<div id="loggedPanel" class="card hidden">
-  <h2>MY ACCOUNT</h2>
-  <p id="loggedPhone"></p>
-  <button class="secondary" onclick="logoutUser()">LOG OUT</button>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-const playxAuth = window.supabase.createClient(
-  "https://ubonlsxijphlbgdrqlqb.supabase.co",
-  "PASTE_YOUR_PUBLISHABLE_KEY_HERE"
-);
+/* SUPABASE PHONE AUTH */
+const SUPABASE_URL='https://ubonlsxijphlbgdrqlqb.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_lWtk2VGIVtkRW192FgmO-A_szDW1AD2';
+const playxAuth=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 
 async function registerUser(){
-  const phone=document.getElementById('authPhone').value.trim();
-  const password=document.getElementById('authPassword').value;
-
-  if(!phone.startsWith('+') || password.length<8){
-    authMessage.textContent="Enter your phone number with country code and a password of at least 8 characters.";
-    return;
-  }
-
-  const {error}=await playxAuth.auth.signUp({
-    phone,
-    password
-  });
-
-  authMessage.textContent=error
-    ?error.message
-    :"Registration started. Check your phone for the SMS verification code.";
+ const phone=$('authPhone').value.trim();
+ const password=$('authPassword').value;
+ if(!/^\+[1-9]\d{7,14}$/.test(phone)||password.length<8){
+  $('authMessage').textContent='Use international phone format, e.g. +233..., and a password of at least 8 characters.';
+  return;
+ }
+ $('authMessage').textContent='Creating account...';
+ const {error}=await playxAuth.auth.signUp({phone,password});
+ $('authMessage').textContent=error?error.message:'Registration started. Enter the SMS code sent to your phone.';
+ if(!error)$('otpArea').classList.remove('hidden');
 }
-
+async function verifyPhone(){
+ const phone=$('authPhone').value.trim();
+ const token=$('authOtp').value.trim();
+ if(!token){$('authMessage').textContent='Enter the SMS verification code.';return}
+ const {data,error}=await playxAuth.auth.verifyOtp({phone,token,type:'sms'});
+ $('authMessage').textContent=error?error.message:'Phone verified successfully.';
+ if(!error&&data.user)showLoggedUser(data.user);
+}
 async function loginUser(){
-  const phone=document.getElementById('authPhone').value.trim();
-  const password=document.getElementById('authPassword').value;
-
-  const {data,error}=await playxAuth.auth.signInWithPassword({
-    phone,
-    password
-  });
-
-  authMessage.textContent=error?error.message:"Login successful.";
-
-  if(!error) showLoggedUser(data.user);
+ const phone=$('authPhone').value.trim();
+ const password=$('authPassword').value;
+ if(!phone||!password){$('authMessage').textContent='Enter your phone number and password.';return}
+ $('authMessage').textContent='Logging in...';
+ const {data,error}=await playxAuth.auth.signInWithPassword({phone,password});
+ $('authMessage').textContent=error?error.message:'Login successful.';
+ if(!error&&data.user)showLoggedUser(data.user);
 }
-
 function showLoggedUser(user){
-  authPanel.classList.add('hidden');
-  loggedPanel.classList.remove('hidden');
-  loggedPhone.textContent="Phone: "+user.phone;
+ $('authPanel').classList.add('hidden');
+ $('loggedPanel').classList.remove('hidden');
+ $('loggedPhone').textContent='Logged in as: '+user.phone;
 }
-
 async function logoutUser(){
-  const {error}=await playxAuth.auth.signOut();
-  if(error){
-    authMessage.textContent=error.message;
-    return;
-  }
-  loggedPanel.classList.add('hidden');
-  authPanel.classList.remove('hidden');
+ const {error}=await playxAuth.auth.signOut();
+ if(error){$('authMessage').textContent=error.message;return}
+ $('loggedPanel').classList.add('hidden');
+ $('authPanel').classList.remove('hidden');
+ $('authMessage').textContent='You have logged out.';
 }
-
 playxAuth.auth.getSession().then(({data})=>{
-  if(data.session) showLoggedUser(data.session.user);
+ if(data.session)showLoggedUser(data.session.user);
+});
+playxAuth.auth.onAuthStateChange((event,session)=>{
+ if(session)showLoggedUser(session.user);
 });
 
-playxAuth.auth.onAuthStateChange((event,session)=>{
-  if(session) showLoggedUser(session.user);
-});
+renderWallet();
 </script>
 </body>
 </html>
