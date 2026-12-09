@@ -39,7 +39,7 @@ h2{margin-top:8px}
 .tile{background:#252c3a;border:1px solid #41495a;border-radius:12px;padding:16px;min-height:105px;cursor:pointer}
 .tile span{font-size:28px}
 .tile b{display:block;margin-top:8px}
-.spin-game-logo{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;display:block;margin-bottom:8px}
+.game-logo{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;display:block;margin-bottom:10px}
 .primary{background:#21d977;color:#07150d;padding:14px;border-radius:9px;width:100%;margin:5px 0}
 .secondary{background:#394354;color:white;padding:12px;border-radius:9px;margin:4px 0}
 .notice{background:#302c25;color:#f1d5ae;padding:12px;border-left:3px solid #e5a344;border-radius:5px;font-size:13px;line-height:1.5}
@@ -149,13 +149,25 @@ label{display:block;margin-top:10px}
 <h2>Popular Games</h2>
 <div class="grid">
 <div class="tile" onclick="showPage('spin')">
-<img src="spin-bottlel.jpg" class="spin-game-logo" alt="Spin Da Bottle">
+<img src="./spin-bottlel.jpg" class="game-logo" alt="Spin Da Bottle">
 <b>Spin Da Bottle</b>
 </div>
-<div class="tile" onclick="showPage('dice')"><span>🎲</span><b>Lucky Dice</b></div>
-<div class="tile" onclick="showPage('coin')"><span>🪙</span><b>Coin Toss</b></div>
-<div class="tile" onclick="showPage('number')"><span>🔢</span><b>Lucky Number</b></div>
-<div class="tile" onclick="showPage('penalty')"><span>⚽</span><b>Penalty Shootout</b></div>
+<div class="tile" onclick="showPage('dice')">
+<img src="./lucky-dice.jpg" class="game-logo" alt="Lucky Dice">
+<b>Lucky Dice</b>
+</div>
+<div class="tile" onclick="showPage('coin')">
+<img src="./coin-toss.jpg" class="game-logo" alt="Coin Toss">
+<b>Coin Toss</b>
+</div>
+<div class="tile" onclick="showPage('number')">
+<img src="./lucky-number.jpg" class="game-logo" alt="Lucky Number">
+<b>Lucky Number</b>
+</div>
+<div class="tile" onclick="showPage('penalty')">
+<img src="./penalty-shootout.jpg" class="game-logo" alt="Penalty Shootout">
+<b>Penalty Shootout</b>
+</div>
 </div>
 </section>
 
@@ -186,13 +198,25 @@ label{display:block;margin-top:10px}
 <p class="muted">Choose a game to play with practice credits.</p>
 <div class="grid">
 <div class="tile" onclick="showPage('spin')">
-<img src="spin-bottlel.jpg" class="spin-game-logo" alt="Spin Da Bottle">
+<img src="./spin-bottlel.jpg" class="game-logo" alt="Spin Da Bottle">
 <b>Spin Da Bottle</b>
 </div>
-<div class="tile" onclick="showPage('dice')"><span>🎲</span><b>Lucky Dice</b></div>
-<div class="tile" onclick="showPage('coin')"><span>🪙</span><b>Coin Toss</b></div>
-<div class="tile" onclick="showPage('number')"><span>🔢</span><b>Lucky Number</b></div>
-<div class="tile" onclick="showPage('penalty')"><span>⚽</span><b>Penalty Shootout</b></div>
+<div class="tile" onclick="showPage('dice')">
+<img src="./lucky-dice.jpg" class="game-logo" alt="Lucky Dice">
+<b>Lucky Dice</b>
+</div>
+<div class="tile" onclick="showPage('coin')">
+<img src="./coin-toss.jpg" class="game-logo" alt="Coin Toss">
+<b>Coin Toss</b>
+</div>
+<div class="tile" onclick="showPage('number')">
+<img src="./lucky-number.jpg" class="game-logo" alt="Lucky Number">
+<b>Lucky Number</b>
+</div>
+<div class="tile" onclick="showPage('penalty')">
+<img src="./penalty-shootout.jpg" class="game-logo" alt="Penalty Shootout">
+<b>Penalty Shootout</b>
+</div>
 </div>
 </section>
 
@@ -535,26 +559,17 @@ function scoreValue(value){
 }
 function eventScore(event){
  const score=firstValue(event,['score','scores','result']);
-
  if(typeof score==='string'||typeof score==='number'){
   if(String(score).trim())return String(score);
  }
-
  if(score&&typeof score==='object'){
   const h=scoreValue(firstValue(score,['home','home_score','homeScore','team1']));
   const a=scoreValue(firstValue(score,['away','away_score','awayScore','team2']));
-  if(h!==''||a!==''){
-   return String(h||'-')+' - '+String(a||'-');
-  }
+  if(h!==''||a!=='')return String(h||'-')+' - '+String(a||'-');
  }
-
  const h=scoreValue(firstValue(event,['home_score','homeScore','score_home']));
  const a=scoreValue(firstValue(event,['away_score','awayScore','score_away']));
-
- if(h!==''||a!==''){
-  return String(h||'-')+' - '+String(a||'-');
- }
-
+ if(h!==''||a!=='')return String(h||'-')+' - '+String(a||'-');
  return '';
 }
 function safeLogo(url){
@@ -568,7 +583,6 @@ function renderSportGroup(group){
  const events=Array.isArray(group.events)?group.events:[];
  let html='<div class="market"><div class="market-top"><span>'+
   escapeHtml(sport)+'</span><span>'+events.length+' MATCHES</span></div>';
-
  if(!events.length){
   html+='<p class="muted">No matches are currently listed.</p>';
  }else{
@@ -591,7 +605,6 @@ function renderSportGroup(group){
    html+='<span class="team-name">'+escapeHtml(away.name)+'</span></div></div>';
    if(score)html+='<div class="score">'+escapeHtml(score)+'</div>';
    if(date)html+='<small>'+escapeHtml(date)+'</small>';
-
    html+='<div class="practice-pick"><small>Choose your practice prediction</small><div class="grid">';
    html+='<button class="pick-button" data-match="'+escapeHtml(matchId)+'" data-team="'+escapeHtml(home.name)+'" onclick="selectMatchFromButton(this)">'+escapeHtml(home.name)+'</button>';
    html+='<button class="pick-button" data-match="'+escapeHtml(matchId)+'" data-team="'+escapeHtml(away.name)+'" onclick="selectMatchFromButton(this)">'+escapeHtml(away.name)+'</button>';
@@ -607,7 +620,6 @@ function selectMatchFromButton(button){
  const matchId=button.dataset.match;
  const team=button.dataset.team;
  const existing=pendingSportsSelections.findIndex(item=>item.matchId===matchId);
-
  if(existing!==-1){
   if(pendingSportsSelections[existing].team===team){
    pendingSportsSelections.splice(existing,1);
@@ -617,28 +629,23 @@ function selectMatchFromButton(button){
  }else{
   pendingSportsSelections.push({matchId,team});
  }
-
  document.querySelectorAll('.pick-button').forEach(btn=>{
   const selected=pendingSportsSelections.some(item=>
    item.matchId===btn.dataset.match&&item.team===btn.dataset.team
   );
   btn.classList.toggle('selected',selected);
  });
-
  renderSportsSlip();
  $('selectionSlip').scrollIntoView({behavior:'smooth',block:'center'});
 }
-
 function renderSportsSlip(){
  const list=$('selectionList');
  if(!list)return;
  $('sportsAvailable').textContent=fmt(credits);
-
  if(!pendingSportsSelections.length){
   list.innerHTML='No teams selected yet.';
   return;
  }
-
  list.innerHTML=pendingSportsSelections.map((item,index)=>`
   <div class="selection-item">
    <div>
@@ -649,26 +656,20 @@ function renderSportsSlip(){
    <button onclick="removeSportsSelection(${index})">Remove</button>
   </div>
  `).join('');
-
  $('sportsSlipMessage').textContent='Your selection is ready. Enter your practice stake below.';
 }
-
 function removeSportsSelection(index){
  pendingSportsSelections.splice(index,1);
-
  document.querySelectorAll('.pick-button').forEach(btn=>{
   const selected=pendingSportsSelections.some(item=>
    item.matchId===btn.dataset.match&&item.team===btn.dataset.team
   );
   btn.classList.toggle('selected',selected);
  });
-
  renderSportsSlip();
 }
-
 function confirmSportsSelection(){
  const stake=Number($('sportsStake').value);
-
  if(!pendingSportsSelections.length){
   $('sportsSlipMessage').textContent='Please select a team first.';
   return;
@@ -681,51 +682,39 @@ function confirmSportsSelection(){
   $('sportsSlipMessage').textContent='Insufficient practice credits.';
   return;
  }
-
  if(!confirm('Confirm '+pendingSportsSelections.length+
   ' practice selection(s)?\nPractice stake: '+fmt(stake)+
   '\nThese credits have no cash value.'))return;
-
  credits-=stake;
-
  const saved=pendingSportsSelections.map(item=>({
   ...item,
   stake:stake,
   status:'Practice selection recorded',
   date:new Date().toLocaleString()
  }));
-
  selectedPracticePicks.push(...saved);
  localStorage.setItem('playxSportsPracticePicks',JSON.stringify(selectedPracticePicks));
-
  history.push(
   'Sports practice selections: '+
   pendingSportsSelections.map(x=>x.team).join(', ')+
   ' · '+fmt(stake)
  );
-
  persist();
  pendingSportsSelections=[];
-
  document.querySelectorAll('.pick-button').forEach(btn=>{
   btn.classList.remove('selected');
  });
-
  renderSportsSlip();
  renderSavedSportsSelections();
-
  $('sportsSlipMessage').textContent='Practice selection saved successfully.';
 }
-
 function renderSavedSportsSelections(){
  const box=$('savedSportsSelections');
  if(!box)return;
-
  if(!selectedPracticePicks.length){
   box.textContent='No saved selections yet.';
   return;
  }
-
  box.innerHTML=selectedPracticePicks.slice().reverse().map(item=>`
   <div class="selection-item">
    <div>
@@ -737,14 +726,12 @@ function renderSavedSportsSelections(){
   </div>
  `).join('');
 }
-
 async function loadSports(){
  if(sportsLoading)return;
  sportsLoading=true;
  $('sportsMessage').textContent='Connecting to sports data service...';
  $('sportsResults').innerHTML='';
  $('refreshSports').disabled=true;
-
  try{
   const response=await fetch(SPORTS_FUNCTION_URL,{
    method:'GET',
@@ -753,18 +740,14 @@ async function loadSports(){
     'Authorization':'Bearer '+SUPABASE_PUBLISHABLE_KEY
    }
   });
-
   const data=await response.json();
   if(!response.ok)throw new Error(data.message||data.error||('Server returned '+response.status));
   if(data.success===false)throw new Error(data.message||'Sports service reported an error.');
-
   const groups=Array.isArray(data.results)?data.results:[];
   if(!groups.length)throw new Error('No sports match groups were returned.');
-
   $('sportsResults').innerHTML=groups.map(renderSportGroup).join('');
   $('sportsMessage').textContent='Sports information loaded. Logos appear when supplied by the provider.';
   $('sportsUpdated').textContent='Last refreshed: '+new Date().toLocaleString();
-
   document.querySelectorAll('.pick-button').forEach(btn=>{
    const selected=pendingSportsSelections.some(item=>
     item.matchId===btn.dataset.match&&item.team===btn.dataset.team
@@ -781,13 +764,10 @@ async function loadSports(){
 
 /* AUTOMATIC SPORTS REFRESH EVERY 30 SECONDS */
 let sportsAutoRefresh=null;
-
 function startSportsAutoRefresh(){
  if(sportsAutoRefresh)clearInterval(sportsAutoRefresh);
-
  sportsAutoRefresh=setInterval(()=>{
   const sportsPage=$('sports');
-
   if(sportsPage&&
      !sportsPage.classList.contains('hidden')&&
      !document.hidden){
@@ -795,12 +775,9 @@ function startSportsAutoRefresh(){
   }
  },30000);
 }
-
 startSportsAutoRefresh();
-
 document.addEventListener('visibilitychange',()=>{
  const sportsPage=$('sports');
-
  if(!document.hidden&&
     sportsPage&&
     !sportsPage.classList.contains('hidden')){
@@ -810,49 +787,40 @@ document.addEventListener('visibilitychange',()=>{
 
 /* SUPABASE PHONE ACCOUNT */
 const playxAuth=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-
 async function registerUser(){
  const phone=$('authPhone').value.trim();
  const password=$('authPassword').value;
-
  if(!/^\+[1-9]\d{7,14}$/.test(phone)||password.length<8){
   $('authMessage').textContent='Use international phone format, e.g. +233..., and a password of at least 8 characters.';
   return;
  }
-
  $('authMessage').textContent='Creating account...';
  const {error}=await playxAuth.auth.signUp({phone,password});
  $('authMessage').textContent=error?error.message:'Registration started. Enter the SMS code sent to your phone.';
  if(!error)$('otpArea').classList.remove('hidden');
 }
-
 async function verifyPhone(){
  const phone=$('authPhone').value.trim();
  const token=$('authOtp').value.trim();
  if(!token){$('authMessage').textContent='Enter the SMS verification code.';return}
-
  const {data,error}=await playxAuth.auth.verifyOtp({phone,token,type:'sms'});
  $('authMessage').textContent=error?error.message:'Phone verified successfully.';
  if(!error&&data.user)showLoggedUser(data.user);
 }
-
 async function loginUser(){
  const phone=$('authPhone').value.trim();
  const password=$('authPassword').value;
  if(!phone||!password){$('authMessage').textContent='Enter your phone number and password.';return}
-
  $('authMessage').textContent='Logging in...';
  const {data,error}=await playxAuth.auth.signInWithPassword({phone,password});
  $('authMessage').textContent=error?error.message:'Login successful.';
  if(!error&&data.user)showLoggedUser(data.user);
 }
-
 function showLoggedUser(user){
  $('authPanel').classList.add('hidden');
  $('loggedPanel').classList.remove('hidden');
  $('loggedPhone').textContent='Logged in as: '+user.phone;
 }
-
 async function logoutUser(){
  const {error}=await playxAuth.auth.signOut();
  if(error){$('authMessage').textContent=error.message;return}
@@ -860,7 +828,6 @@ async function logoutUser(){
  $('authPanel').classList.remove('hidden');
  $('authMessage').textContent='You have logged out.';
 }
-
 playxAuth.auth.getSession().then(({data})=>{
  if(data.session)showLoggedUser(data.session.user);
 });
