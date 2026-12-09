@@ -13,11 +13,12 @@ button{border:0;cursor:pointer;font-weight:bold}
 header{background:#e7192d;padding:15px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20}
 .logo{font-size:24px;font-weight:1000;font-style:italic}
 .logo small{display:block;text-align:right;font-size:9px;letter-spacing:4px}
-.header-buttons{display:flex;gap:6px}
+.header-buttons{display:flex;gap:6px;align-items:center}
 .header-buttons button{padding:10px 8px;border-radius:6px;font-size:12px}
 .join{background:white;color:#d7192d}
 .login{background:transparent;border:1px solid white;color:white}
 .search{background:transparent;color:white;font-size:24px}
+.header-user{background:white;color:#d7192d;padding:10px 12px;border-radius:7px;font-size:13px;font-weight:bold;max-width:125px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .banner-row{display:flex;gap:10px;overflow-x:auto;padding:15px}
 .banner{flex:0 0 130px;height:125px;border-radius:10px;background:linear-gradient(145deg,#394963,#10131b);display:flex;flex-direction:column;justify-content:space-between;padding:10px;cursor:pointer}
 .banner span{font-size:34px}
@@ -225,8 +226,9 @@ body.spin-active .spin-note{padding:2px}
 <div class="logo">PLAYX GHANA<small>YOUR GAME ZONE</small></div>
 <div class="header-buttons">
 <button class="search" onclick="showPage('sports')">⌕</button>
-<button class="join" onclick="showPage('account')">Join Now</button>
-<button class="login" onclick="showPage('account')">Log in</button>
+<button class="join" id="joinButton" onclick="showPage('account')">Join Now</button>
+<button class="login" id="loginButton" onclick="showPage('account')">Log in</button>
+<span class="header-user hidden" id="headerUsername"></span>
 </div>
 </header>
 
@@ -316,23 +318,19 @@ body.spin-active .spin-note{padding:2px}
 </div>
 <div class="spin-balance">▱ <span id="spinBalance">GH₵100.00</span></div>
 <button class="spin-add" disabled>+ Add Money</button>
-
 <div class="spin-board">
 <div class="orb-label orb-up">UP</div>
 <div class="orb-label orb-down">DOWN</div>
 <div class="bottle" id="bottle"></div>
 </div>
-
 <div class="spin-caption">DEMO GAME · SIMULATED RESULTS</div>
 <div class="bet-box"><div class="bet-amount">Demo stake <strong id="betAmountLabel">5.00</strong></div></div>
-
 <div class="spin-range">
 <span>5</span>
 <input id="spinStakeRange" type="range" min="5" max="10000" step="5" value="5" oninput="syncSpinStake(this.value)">
 <span>10000</span>
 </div>
 <input id="spinStake" type="number" min="5" max="10000" value="5" style="display:none">
-
 <div class="chips">
 <button class="chip selected" onclick="setSpinStake(5,this)">GH₵5</button>
 <button class="chip" onclick="setSpinStake(10,this)">GH₵10</button>
@@ -344,9 +342,8 @@ body.spin-active .spin-note{padding:2px}
 <button class="chip" onclick="setSpinStake(10000,this)">GH₵10K</button>
 </div>
 <div class="minmax"><span>Min: GH₵5</span><span>Max: GH₵10,000</span></div>
-
 <div class="spin-actions">
- <button onclick="playSpin('UP')">UP</button>
+<button onclick="playSpin('UP')">UP</button>
 <button onclick="playSpin('DOWN')">DOWN</button>
 </div>
 <div class="spin-result" id="spinResult">Choose UP or DOWN to spin.</div>
@@ -407,15 +404,12 @@ body.spin-active .spin-note{padding:2px}
 </div>
 </section>
 
-<!-- UPDATED PRACTICE WALLET -->
 <section id="wallet" class="hidden">
 <h2>Practice Wallet</h2>
 <div class="card">
 <p class="muted">AVAILABLE PRACTICE CREDITS</p>
 <h2 class="green" id="walletBalance">GH₵100.00</h2>
-<p class="muted">
-Practice credits have no cash value. Deposits and withdrawals are disabled.
-</p>
+<p class="muted">Practice credits have no cash value. Deposits and withdrawals are disabled.</p>
 <div class="grid">
 <button class="primary" onclick="showPage('deposit')">DEPOSIT / PAY</button>
 <button class="secondary" onclick="showPage('withdraw')">WITHDRAWAL INFO</button>
@@ -427,54 +421,38 @@ Practice credits have no cash value. Deposits and withdrawals are disabled.
 </div>
 </section>
 
-<!-- PAYMENTS SECTION -->
 <section id="deposit" class="hidden">
 <h2>Deposit & Add Funds</h2>
-<div class="notice">
-Deposit money using the payment link below. Check the payment details carefully before confirming.
-</div>
+<div class="notice">Deposit money using the payment link below. Check the payment details carefully before confirming.</div>
 <div class="card">
 <h3>How to Deposit (Payment)</h3>
-<p class="muted">
-Click the button below to open the Moolre payment page and follow the payment instructions.
-</p>
-<a class="primary"
-style="display:block;text-align:center;text-decoration:none"
-href="https://pos.moolre.com/uHdayvFRc6SI9PpDEl0rWK1Ao7NO43"
-target="_blank"
-rel="noopener noreferrer">
-OPEN MOOLRE PAYMENT PAGE
-</a>
-<p class="muted">
-Payments through this link are not currently connected to your PLAYX wallet balance.
-</p>
-</div>
-<button class="secondary" onclick="showPage('wallet')">
-← Back to wallet
-</button>
-</section>
-
-<!-- WITHDRAWAL INFORMATION SECTION -->
-<section id="withdraw" class="hidden">
-<h2>Withdrawal Information</h2>
-<div class="notice">
-Real-money gaming withdrawals are not available. PLAYX GHANA is operating in practice mode and does not accept real-money betting deposits or withdrawal requests.
-</div>
-<div class="card">
-<h3>Minimum withdrawal information</h3>
-<p>Requested minimum: <strong class="green">GH₵200.00</strong></p>
-<p class="muted">
-This is an informational threshold only. No withdrawal request can currently be submitted or paid. It does not represent a withdrawable balance.
-</p>
+<p class="muted">Click the button below to open the Moolre payment page and follow the payment instructions.</p>
+<a class="primary" style="display:block;text-align:center;text-decoration:none" href="https://pos.moolre.com/uHdayvFRc6SI9PpDEl0rWK1Ao7NO43" target="_blank" rel="noopener noreferrer">OPEN MOOLRE PAYMENT PAGE</a>
+<p class="muted">Payments through this link are not currently connected to your PLAYX wallet balance.</p>
 </div>
 <button class="secondary" onclick="showPage('wallet')">← Back to wallet</button>
 </section>
 
-<!-- GMAIL ACCOUNT SECTION -->
+<section id="withdraw" class="hidden">
+<h2>Withdrawal Information</h2>
+<div class="notice">Real-money gaming withdrawals are not available. PLAYX GHANA is operating in practice mode and does not accept real-money betting deposits or withdrawal requests.</div>
+<div class="card">
+<h3>Minimum withdrawal information</h3>
+<p>Requested minimum: <strong class="green">GH₵200.00</strong></p>
+<p class="muted">This is an informational threshold only. No withdrawal request can currently be submitted or paid. It does not represent a withdrawable balance.</p>
+</div>
+<button class="secondary" onclick="showPage('wallet')">← Back to wallet</button>
+</section>
+
+<!-- ACCOUNT: USERNAME + GMAIL + PASSWORD ONLY -->
 <section id="account" class="hidden">
 <h2>PLAYX GHANA ACCOUNT</h2>
+
 <div id="authPanel" class="card">
 <p class="muted">Create an account or log in with your Gmail address.</p>
+
+<label>Username</label>
+<input id="authUsername" type="text" autocomplete="username" placeholder="Choose your username" maxlength="20">
 
 <label>Gmail Address</label>
 <input id="authEmail" type="email" autocomplete="email" placeholder="Enter your Gmail address">
@@ -490,6 +468,7 @@ This is an informational threshold only. No withdrawal request can currently be 
 
 <div id="loggedPanel" class="card hidden">
 <h2>MY ACCOUNT</h2>
+<p>Username: <strong class="green" id="loggedUsername"></strong></p>
 <p id="loggedEmail"></p>
 <button class="secondary" onclick="logoutUser()">LOG OUT</button>
 </div>
@@ -511,7 +490,6 @@ Sports information is displayed for information only.
 <button data-bottom="account" onclick="showPage('account')"><span>♙</span>Me</button>
 </div>
 
-<!-- WIN POPUP -->
 <div class="win-popup" id="winPopup" role="dialog" aria-modal="true" aria-labelledby="winPopupTitle">
  <div class="win-popup-box">
   <div style="font-size:55px">🎊🏆🎊</div>
@@ -588,13 +566,9 @@ function settle(game,id,stake,won,detail){
   'NOT THIS TIME · '+detail+' · -'+fmt(stake);
 }
 
-/* WIN POPUP CONTROLS */
-function showWinPopup(){
- $('winPopup').classList.add('show');
-}
-function closeWinPopup(){
- $('winPopup').classList.remove('show');
-}
+/* WIN POPUP */
+function showWinPopup(){$('winPopup').classList.add('show')}
+function closeWinPopup(){$('winPopup').classList.remove('show')}
 
 /* SPIN GAME */
 function syncSpinStake(v){
@@ -619,67 +593,40 @@ document.querySelectorAll('.chip').forEach(b=>{
  if(match)b.dataset.amount=match[1];
 });
 
-/* UPDATED SPIN RESULT AND POPUP TIMING */
 function playSpin(choice){
  if(spinning)return;
-
  const stake=stakeFor('spinStake');
  if(stake===null)return;
  if(choice!=='UP'&&choice!=='DOWN')return;
-
  closeWinPopup();
-
  spinning=true;
  const bottle=$('bottle');
  const buttons=document.querySelectorAll('.spin-actions button');
-
  buttons.forEach(button=>button.disabled=true);
  $('spinResult').textContent='Bottle spinning...';
-
  const random=Math.random();
  const outcome=random<1/3?'UP':random<2/3?'MIDDLE':'DOWN';
-
  const angle={UP:-90,MIDDLE:0,DOWN:90}[outcome];
  const currentRotation=Number(bottle.dataset.rotation||0);
  const nextRotation=currentRotation+1080+angle;
-
  bottle.dataset.rotation=String(nextRotation);
  bottle.style.transform='rotate('+nextRotation+'deg)';
-
  let finished=false;
  let fallbackTimer;
-
  function finishSpin(){
   if(finished)return;
   finished=true;
-
   clearTimeout(fallbackTimer);
   bottle.removeEventListener('transitionend',onBottleTransitionEnd);
-
   const won=choice===outcome&&outcome!=='MIDDLE';
-
-  settle(
-   'Spin Da Bottle',
-   'spinResult',
-   stake,
-   won,
-   'You chose '+choice+' · Bottle landed on '+outcome
-  );
-
+  settle('Spin Da Bottle','spinResult',stake,won,'You chose '+choice+' · Bottle landed on '+outcome);
   spinning=false;
   buttons.forEach(button=>button.disabled=false);
-
-  if(won){
-   showWinPopup();
-  }
+  if(won)showWinPopup();
  }
-
  function onBottleTransitionEnd(event){
-  if(event.target===bottle&&event.propertyName==='transform'){
-   finishSpin();
-  }
+  if(event.target===bottle&&event.propertyName==='transform')finishSpin();
  }
-
  bottle.addEventListener('transitionend',onBottleTransitionEnd);
  fallbackTimer=setTimeout(finishSpin,3300);
 }
@@ -817,7 +764,6 @@ function renderSportGroup(group){
    const matchId=String(event.id||event.event_id||sport+'-'+index);
    const homeLogo=safeLogo(home.logo);
    const awayLogo=safeLogo(away.logo);
-
    html+='<div class="event"><small>'+escapeHtml(status)+'</small>';
    html+='<div class="team-row"><div class="team-info">';
    if(homeLogo)html+='<img class="team-logo" src="'+escapeHtml(homeLogo)+'" alt="" onerror="this.style.display=\'none\'">';
@@ -951,12 +897,53 @@ document.addEventListener('visibilitychange',()=>{
  if(!document.hidden&&sportsPage&&!sportsPage.classList.contains('hidden'))loadSports();
 });
 
-/* SUPABASE GMAIL ACCOUNT */
+/* SUPABASE USERNAME + GMAIL AUTHENTICATION */
+/* No phone number or SMS login is used. */
 const playxAuth=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 
+function showLoggedUser(user){
+ if(!user)return;
+
+ const username=user.user_metadata?.username||user.email?.split('@')[0]||'Player';
+
+ $('authPanel').classList.add('hidden');
+ $('loggedPanel').classList.remove('hidden');
+
+ $('loggedUsername').textContent=username;
+ $('loggedEmail').textContent='Logged in as: '+user.email;
+
+ $('joinButton').classList.add('hidden');
+ $('loginButton').classList.add('hidden');
+
+ $('headerUsername').textContent=username;
+ $('headerUsername').classList.remove('hidden');
+}
+
+function showLoggedOut(){
+ $('loggedPanel').classList.add('hidden');
+ $('authPanel').classList.remove('hidden');
+
+ $('joinButton').classList.remove('hidden');
+ $('loginButton').classList.remove('hidden');
+
+ $('headerUsername').classList.add('hidden');
+ $('headerUsername').textContent='';
+}
+
 async function registerUser(){
+ const username=$('authUsername').value.trim();
  const email=$('authEmail').value.trim();
  const password=$('authPassword').value;
+
+ if(username.length<3){
+  $('authMessage').textContent='Username must have at least 3 characters.';
+  return;
+ }
+
+ if(!/^[a-zA-Z0-9_]+$/.test(username)){
+  $('authMessage').textContent='Username can only contain letters, numbers and underscores.';
+  return;
+ }
 
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
   $('authMessage').textContent='Enter a valid Gmail address.';
@@ -975,6 +962,7 @@ async function registerUser(){
    email,
    password,
    options:{
+    data:{username:username},
     emailRedirectTo:window.location.origin
    }
   });
@@ -986,8 +974,9 @@ async function registerUser(){
 
   if(data.session&&data.user){
    showLoggedUser(data.user);
+   $('authMessage').textContent='Account created successfully!';
   }else{
-   $('authMessage').textContent='Account created! Check your Gmail inbox and click the verification link before logging in.';
+   $('authMessage').textContent='Account created! Check your Gmail inbox and verify your account. Then log in to see your username.';
   }
  }catch(error){
   $('authMessage').textContent=error.message;
@@ -1022,12 +1011,6 @@ async function loginUser(){
  }
 }
 
-function showLoggedUser(user){
- $('authPanel').classList.add('hidden');
- $('loggedPanel').classList.remove('hidden');
- $('loggedEmail').textContent='Logged in as: '+user.email;
-}
-
 async function logoutUser(){
  const {error}=await playxAuth.auth.signOut();
 
@@ -1036,8 +1019,7 @@ async function logoutUser(){
   return;
  }
 
- $('loggedPanel').classList.add('hidden');
- $('authPanel').classList.remove('hidden');
+ showLoggedOut();
  $('authMessage').textContent='You have logged out.';
 }
 
@@ -1045,14 +1027,15 @@ playxAuth.auth.onAuthStateChange((event,session)=>{
  if(session&&session.user){
   showLoggedUser(session.user);
  }else{
-  $('loggedPanel').classList.add('hidden');
-  $('authPanel').classList.remove('hidden');
+  showLoggedOut();
  }
 });
 
 playxAuth.auth.getSession().then(({data,error})=>{
  if(!error&&data.session){
   showLoggedUser(data.session.user);
+ }else{
+  showLoggedOut();
  }
 });
 
