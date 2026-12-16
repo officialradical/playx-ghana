@@ -1330,6 +1330,7 @@ function showLoggedUser(user){
  if(!user)return;
 
  playxCurrentUser=user;
+ loadWithdrawPhone();
 
  const username=user.user_metadata?.username||user.email?.split('@')[0]||'Player';
 
@@ -1349,6 +1350,48 @@ function showLoggedUser(user){
 
  renderWallet();
  loadPracticeBalance(user);
+}
+
+/* PRACTICE WITHDRAWAL FORM */
+
+function loadWithdrawPhone(){
+  const phone = playxCurrentUser?.user_metadata?.phone_number || '';
+  $('withdrawPhone').value = phone;
+}
+
+function setWithdrawAmount(amount){
+  $('withdrawAmount').value = amount;
+}
+
+function submitPracticeWithdrawal(){
+  const phone = $('withdrawPhone').value.trim();
+  const network = $('withdrawNetwork').value;
+  const amount = Number($('withdrawAmount').value);
+
+  if(!playxCurrentUser){
+    $('withdrawMessage').textContent = 'Please log in first.';
+    return;
+  }
+
+  if(!phone){
+    $('withdrawMessage').textContent = 'Your registered phone number was not found.';
+    return;
+  }
+
+  if(!network){
+    $('withdrawMessage').textContent = 'Please select your Mobile Money network.';
+    return;
+  }
+
+  if(!Number.isFinite(amount) || amount < 1 || amount > 10000){
+    $('withdrawMessage').textContent = 'Enter an amount between GH₵1 and GH₵10,000.';
+    return;
+  }
+
+  $('withdrawMessage').textContent =
+    'Practice request recorded locally. No money was transferred.';
+
+  $('withdrawAmount').value = '';
 }
 
 function showLoggedOut(){
