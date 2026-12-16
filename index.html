@@ -584,7 +584,7 @@ let activeSport='ALL';
 let pendingSportsSelections=[];
 
 let credits=Number(localStorage.getItem('playxPracticeCredits'));
-if(!Number.isFinite(credits)||credits<0)credits=100;
+if(!Number.isFinite(credits)||credits<0)credits=0;
 
 let selectedPracticePicks=JSON.parse(localStorage.getItem('playxSportsPracticePicks')||'[]');
 
