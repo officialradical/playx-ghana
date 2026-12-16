@@ -102,7 +102,22 @@ label{display:block;margin-top:10px}
 .orb-label{position:absolute;left:0;width:100%;text-align:center;font-size:clamp(21px,6vw,36px);font-weight:900;color:white;text-shadow:0 2px 3px #643b13;z-index:1;pointer-events:none}
 .orb-up{top:8%}
 .orb-down{bottom:8%}
-.bottle{position:absolute;width:64%;height:22%;left:18%;top:39%;z-index:3;background-image:url('./green-bottle.PNG');background-position:center;background-repeat:no-repeat;background-size:contain;transform-origin:50% 50%;transition:transform 2.8s cubic-bezier(.12,.7,.15,1);filter:drop-shadow(0 5px 4px #251407)}
+.bottle{
+ position:absolute;
+ width:22%;
+ height:64%;
+ left:39%;
+ top:18%;
+ z-index:3;
+ background-image:url('./green-bottle.PNG');
+ background-position:center;
+ background-repeat:no-repeat;
+ background-size:contain;
+ transform-origin:50% 50%;
+ transform:rotate(0deg);
+ transition:transform 3s cubic-bezier(.12,.7,.15,1);
+ filter:drop-shadow(0 5px 4px #251407);
+}
 .spin-caption{text-align:center;color:#e1c7b2;font-size:11px;font-weight:bold}
 .bet-box{text-align:center;margin:12px auto 8px}
 .bet-amount{display:inline-block;border:2px solid #d75a62;border-radius:5px;padding:8px 18px;background:#39251a;font-size:19px;font-weight:bold}
