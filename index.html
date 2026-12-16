@@ -696,15 +696,21 @@ function playSpin(choice){
 
  $('spinResult').textContent='Bottle spinning...';
 
- const random=Math.random();
- const outcome=random<1/3?'UP':random<2/3?'MIDDLE':'DOWN';
- const angle = {UP:0,MIDDLE:90,DOWN:180}[outcome];
+
+const random = Math.random();
+const outcome = random < 1/3 ? 'UP' : random < 2/3 ? 'MIDDLE' : 'DOWN';
+
+const angle = {UP: 0, MIDDLE: 90, DOWN: 180}[outcome];
 
 const currentRotation = Number(bottle.dataset.rotation || 0);
-const next = (Math.floor(currentRotation / 360) + 3) * 360 + angle;
+const currentAngle = ((currentRotation % 360) + 360) % 360;
+const extraTurns = 5 * 360;
+const adjustment = (angle - currentAngle + 360) % 360;
+const next = currentRotation + extraTurns + adjustment;
 
 bottle.dataset.rotation = String(next);
 bottle.style.transform = 'rotate(' + next + 'deg)';
+
 
  let finished=false;
  let fallbackTimer;
