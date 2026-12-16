@@ -542,9 +542,43 @@ function renderWallet(){
  }
 }
 
-function persist(){
+let serverBalance = null;
+let walletWriteQueue = Promise.resolve();
+
+async function persist(){
  localStorage.setItem('playxPracticeCredits',String(credits));
  renderWallet();
+
+ if(!playxCurrentUser || serverBalance === null) return;
+
+ const targetBalance = credits;
+
+ walletWriteQueue = walletWriteQueue.then(async()=>{
+  const delta = targetBalance - serverBalance;
+
+  if(Math.abs(delta) < 0.000001) return;
+
+  const {data,error} = await playxAuth.rpc(
+   'playx_adjust_practice_balance',
+   {p_delta:delta}
+  );
+
+  if(error){
+   console.error('Wallet save failed:',error.message);
+   credits = serverBalance;
+   localStorage.setItem('playxPracticeCredits',String(credits));
+   renderWallet();
+   alert('Your practice balance could not be saved. Please try again.');
+   return;
+  }
+
+  serverBalance = Number(data);
+  credits = serverBalance;
+  localStorage.setItem('playxPracticeCredits',String(credits));
+  renderWallet();
+ });
+
+ await walletWriteQueue;
 }
 
 /* NAVIGATION */
@@ -1195,26 +1229,32 @@ const playxAuth=window.supabase.createClient(
  SUPABASE_PUBLISHABLE_KEY
 );
 
-async function loadPracticeBalance(user){
- if(!user)return;
 
- const {data,error}=await playxAuth
-  .from('practice_wallets')
-  .select('balance')
-  .eq('user_id',user.id)
-  .maybeSingle();
+async function loadPracticeBalance(user){
+ if(!user) return;
+
+ const {data,error} = await playxAuth.rpc(
+  'playx_get_practice_balance'
+ );
 
  if(error){
-  console.error('Could not load practice wallet:',error.message);
+  console.error('Could not load practice balance:',error.message);
+  alert('Could not load your practice balance. Please try again.');
   return;
  }
 
- if(data && Number.isFinite(Number(data.balance))){
-  credits=Math.max(0,Number(data.balance));
-  localStorage.setItem('playxPracticeCredits',String(credits));
-  renderWallet();
+ serverBalance = Number(data);
+
+ if(!Number.isFinite(serverBalance)){
+  console.error('Invalid practice balance returned.');
+  return;
  }
+
+ credits = Math.max(0,serverBalance);
+ localStorage.setItem('playxPracticeCredits',String(credits));
+ renderWallet();
 }
+ 
 
 function showLoggedUser(user){
  if(!user)return;
@@ -1243,6 +1283,7 @@ function showLoggedUser(user){
 
 function showLoggedOut(){
  playxCurrentUser=null;
+ serverBalance = null;
 
  $('loggedPanel').classList.add('hidden');
  $('authPanel').classList.remove('hidden');
