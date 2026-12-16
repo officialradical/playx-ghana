@@ -14,14 +14,15 @@ button{border:0;cursor:pointer;font-weight:bold}
 header{background:#e7192d;padding:15px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20}
 .logo{font-size:24px;font-weight:1000;font-style:italic}
 .logo small{display:block;text-align:right;font-size:9px;letter-spacing:4px}
-.header-buttons{display:flex;gap:6px;align-items:center}
+.header-buttons{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 .header-buttons button{padding:10px 8px;border-radius:6px;font-size:12px}
 .join{background:white;color:#d7192d}
 .login{background:transparent;border:1px solid white;color:white}
 .search{background:transparent;color:white;font-size:24px}
-.header-user{background:white;color:#d7192d;padding:10px 12px;border-radius:7px;font-size:13px;font-weight:bold;max-width:125px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.header-user{background:white;color:#d7192d;padding:9px 10px;border-radius:7px;font-size:12px;font-weight:bold;max-width:105px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.header-balance{background:#111722;color:#2ce47e;border:1px solid #2ce47e;padding:9px 10px;border-radius:7px;font-size:12px;font-weight:bold;white-space:nowrap}
 .banner-row{display:flex;gap:10px;overflow-x:auto;padding:15px}
-.banner{flex:0 0 130px;height:125px;border-radius:10px;background:linear-gradient(145deg,#394963,#10131b);display:flex;flex-direction:column;justify-content:space-between;padding:10px;cursor:pointer}
+.banner{flex:0 0 130px;height:140px;border-radius:15px;background:linear-gradient(145deg,#394963,#10131b);display:flex;flex-direction:column;justify-content:space-between;padding:12px;cursor:pointer}
 .banner span{font-size:34px}
 .category-row{display:flex;justify-content:space-around;background:#202530;padding:14px 3px}
 .category-row button{background:none;color:#eee;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:5px}
@@ -39,7 +40,6 @@ h2{margin-top:8px}
 .muted{color:#abb2c0}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .tile{background:#252c3a;border:1px solid #41495a;border-radius:12px;padding:16px;min-height:105px;cursor:pointer}
-.tile span{font-size:28px}
 .tile b{display:block;margin-top:8px}
 .game-logo{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;display:block;margin-bottom:10px}
 .primary{background:#21d977;color:#07150d;padding:14px;border-radius:9px;width:100%;margin:5px 0}
@@ -51,69 +51,58 @@ label{display:block;margin-top:10px}
 .bottom-nav button{background:none;color:#aeb3bf;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px}
 .bottom-nav span{font-size:22px}
 .bottom-nav button.active{color:#27df7c}
-.market{background:#222833;border:1px solid #414958;border-radius:10px;padding:14px;margin:12px 0}
 .footer{text-align:center;color:#9ca6b5;font-size:12px;padding:25px 15px;line-height:1.7}
-.event{background:#222833;border:1px solid #414958;border-radius:10px;padding:14px;margin:10px 0}
-.event small{color:#aeb7c5}
-.event .score{color:#2ce47e;font-size:18px;font-weight:bold}
-.team-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0}
-.team-info{display:flex;align-items:center;gap:7px;min-width:0;flex:1}
-.team-logo{width:32px;height:32px;object-fit:contain;border-radius:50%;background:white;padding:3px;flex-shrink:0}
-.team-name{font-size:12px;font-weight:bold;overflow-wrap:anywhere}
-.practice-pick{background:#171f2c;padding:12px;border-radius:9px;margin-top:12px}
-.pick-button{background:#394354;color:white;padding:10px 5px;border-radius:7px;width:100%;font-size:12px;min-height:42px}
-.pick-button.selected{background:#21d977!important;color:#07150d!important;border:2px solid white}
+
+/* SPORTYBET STYLE SPORTS PAGE */
+.sport-navigation{display:flex;gap:0;overflow-x:auto;background:#292e38;padding:12px 0;margin:0 -14px}
+.sport-navigation button{flex:0 0 auto;background:none;color:#e5e8ee;padding:8px 16px;font-size:15px}
+.sport-navigation button.active{color:#21d977}
+.sport-subnavigation{display:flex;justify-content:space-around;background:#292e38;margin:0 -14px;padding:14px 0;border-bottom:1px solid #414958}
+.sport-subnavigation button{background:none;color:#eee;padding:10px;font-size:14px}
+.sport-subnavigation button.active{border-bottom:4px solid #21d977;color:white}
+.odds-navigation{display:flex;gap:18px;overflow-x:auto;background:#222833;margin:0 -14px;padding:15px;font-size:13px}
+.odds-navigation span{white-space:nowrap;color:#e4e7ed}
+.odds-navigation strong{color:#21d977}
+.sports-title{font-size:23px;margin:20px 0 8px}
+.sports-refresh{margin:12px 0}
+.market{background:#222833;border:0;border-radius:0;padding:0;margin:12px -14px}
+.market-top{display:flex;justify-content:space-between;padding:12px 14px;color:#e9edf4;font-size:14px;font-weight:bold;background:#292e38}
+.match-date{background:#343a46;padding:10px 14px;display:flex;justify-content:space-between;color:#c5cbd5;font-size:13px}
+.event{background:#292e38;border:0;border-bottom:1px solid #3b414d;border-radius:0;padding:13px 14px;margin:0}
+.match-info{display:flex;align-items:center;gap:8px;color:#aeb5c1;font-size:11px;margin-bottom:12px;flex-wrap:wrap}
+.match-info .match-time{color:white;font-weight:bold;font-size:13px}
+.best-odds{background:#21b653;color:white;font-weight:bold;padding:4px 8px;display:inline-block}
+.match-content{display:grid;grid-template-columns:minmax(0,1fr) 1.35fr;gap:5px;align-items:center}
+.match-teams{display:flex;flex-direction:column;gap:8px;min-width:0}
+.match-team{color:#f1f2f5;font-size:14px;overflow-wrap:anywhere}
+.match-odds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.odds-button{background:#363c48;color:#28d66f;font-size:15px;font-weight:bold;padding:14px 2px;min-height:48px;width:100%;border:1px solid #292e38;border-radius:0}
+.odds-button.selected{background:#21d977;color:#07150d;outline:2px solid white}
+.odds-button.unavailable{color:#858c98;cursor:not-allowed}
+.match-extra{color:#9da5b3;font-size:12px;margin-top:10px}
 .selection-slip{background:#202b39;border:2px solid #21d977;border-radius:12px;padding:15px;margin:18px 0}
 .selection-item{background:#111a26;border-radius:8px;padding:12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .selection-item button{background:#a83232;color:white;padding:8px;border-radius:6px}
 .selection-empty{color:#abb2c0;padding:12px 0}
 
 /* ACCOUNT WALLET */
-.account-wallet{
- background:linear-gradient(135deg,#303d53,#202530);
- border:1px solid #21d977;
- border-radius:13px;
- padding:18px;
- margin:18px 0;
-}
+.account-wallet{background:linear-gradient(135deg,#303d53,#202530);border:1px solid #21d977;border-radius:13px;padding:18px;margin:18px 0}
 .account-wallet h2{font-size:27px;margin:10px 0;color:#2ce47e}
 .account-wallet p{color:#abb2c0;margin:0}
 
 /* SPIN DA BOTTLE */
-.spin-screen{
- margin:-14px;
- padding:12px 14px;
- background-color:#513321;
- background-image:repeating-linear-gradient(0deg,#25150b30 0 4px,transparent 4px 108px);
-}
+.spin-screen{margin:-14px;padding:12px 14px;background-color:#513321;background-image:repeating-linear-gradient(0deg,#25150b30 0 4px,transparent 4px 108px)}
 .spin-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .spin-head h2{margin:0;flex:1;text-align:center}
 .spin-back{background:#25170f;color:#fff;border:1px solid #d6a77b;border-radius:7px;padding:9px 12px;font-size:13px;white-space:nowrap}
 .spin-balance{font-size:19px;font-weight:bold;margin:12px 0 3px}
 .spin-add{background:none;color:#4afa35;font-size:17px;padding:5px 0}
-.spin-board{
- width:min(70vw,340px);
- aspect-ratio:1;
- margin:15px auto 8px;
- border-radius:50%;
- position:relative;
- border:10px solid #9a5c32;
- box-shadow:0 0 0 4px #422718,inset 0 0 18px #64370d,0 8px 15px #1b0d07;
- background:linear-gradient(to bottom,#55a900 0 49.5%,#f6d7a2 49.5% 50.5%,#e88a16 50.5% 100%);
-}
+.spin-board{width:min(70vw,340px);aspect-ratio:1;margin:15px auto 8px;border-radius:50%;position:relative;border:10px solid #9a5c32;box-shadow:0 0 0 4px #422718,inset 0 0 18px #64370d,0 8px 15px #1b0d07;background:linear-gradient(to bottom,#55a900 0 49.5%,#f6d7a2 49.5% 50.5%,#e88a16 50.5% 100%)}
 .spin-board:after{content:"";position:absolute;inset:3%;border:2px solid #fff9;border-radius:50%;pointer-events:none}
 .orb-label{position:absolute;left:0;width:100%;text-align:center;font-size:clamp(21px,6vw,36px);font-weight:900;color:white;text-shadow:0 2px 3px #643b13;z-index:1;pointer-events:none}
 .orb-up{top:8%}
 .orb-down{bottom:8%}
-.bottle{
- position:absolute;width:64%;height:22%;left:18%;top:39%;z-index:3;
- background-image:url('./green-bottle.PNG');
- background-position:center;background-repeat:no-repeat;background-size:contain;
- transform-origin:50% 50%;
- transition:transform 2.8s cubic-bezier(.12,.7,.15,1);
- filter:drop-shadow(0 5px 4px #251407);
-}
-.bottle:before,.bottle:after{content:none}
+.bottle{position:absolute;width:64%;height:22%;left:18%;top:39%;z-index:3;background-image:url('./green-bottle.PNG');background-position:center;background-repeat:no-repeat;background-size:contain;transform-origin:50% 50%;transition:transform 2.8s cubic-bezier(.12,.7,.15,1);filter:drop-shadow(0 5px 4px #251407)}
 .spin-caption{text-align:center;color:#e1c7b2;font-size:11px;font-weight:bold}
 .bet-box{text-align:center;margin:12px auto 8px}
 .bet-amount{display:inline-block;border:2px solid #d75a62;border-radius:5px;padding:8px 18px;background:#39251a;font-size:19px;font-weight:bold}
@@ -131,15 +120,13 @@ label{display:block;margin-top:10px}
 .spin-result{font-size:14px;margin:8px 0;min-height:24px;text-align:center;font-weight:bold}
 .spin-note{text-align:center;color:#f0d3bd;font-size:10px;padding:5px}
 
-/* WIN POPUP */
+/* WIN POPUP AND TOAST */
 .win-popup{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;z-index:9999;padding:20px}
 .win-popup.show{display:flex}
 .win-popup-box{background:linear-gradient(145deg,#183d27,#102219);border:3px solid #2ce47e;border-radius:18px;padding:30px 20px;text-align:center;width:100%;max-width:340px;box-shadow:0 0 30px #21d97766;animation:winPop .35s ease-out}
 .win-popup-box h2{color:#2ce47e;font-size:29px;margin:10px 0}
 .win-popup-box p{font-size:17px}
 @keyframes winPop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
-
-/* WINNER NOTIFICATION */
 .winner-toast{position:fixed;left:15px;bottom:95px;z-index:9998;width:calc(100% - 30px);max-width:340px;background:linear-gradient(135deg,#183d27,#101b16);border:1px solid #2ce47e;border-radius:13px;padding:14px;box-shadow:0 8px 25px #0009;display:flex;align-items:center;gap:12px;opacity:0;visibility:hidden;transform:translateX(-120%);transition:all .45s ease;pointer-events:none}
 .winner-toast.show{opacity:1;visibility:visible;transform:translateX(0)}
 .winner-icon{font-size:35px}
@@ -150,15 +137,17 @@ label{display:block;margin-top:10px}
  .logo{font-size:21px}
  .banner{flex-basis:120px}
 }
+@media(max-width:380px){
+ .match-content{grid-template-columns:minmax(0,1fr) 1.2fr}
+ .match-team{font-size:12px}
+ .odds-button{font-size:13px;padding:12px 1px}
+ .header-user{max-width:75px}
+ .header-balance{font-size:10px;padding:8px 5px}
+}
 
 /* FULL SCREEN SPIN */
 body.spin-active{padding:0;overflow:hidden}
-body.spin-active>header,
-body.spin-active>.banner-row,
-body.spin-active>.category-row,
-body.spin-active>nav.tabs,
-body.spin-active>footer,
-body.spin-active>.bottom-nav{display:none!important}
+body.spin-active>header,body.spin-active>.banner-row,body.spin-active>.category-row,body.spin-active>nav.tabs,body.spin-active>footer,body.spin-active>.bottom-nav{display:none!important}
 body.spin-active main.container{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;overflow:hidden;padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom)}
 body.spin-active .spin-screen{height:100%;width:100%;margin:0;padding:8px 12px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
 body.spin-active .spin-board{width:min(64vw,34vh,310px);margin:5px auto}
@@ -186,6 +175,7 @@ body.spin-active .spin-note{padding:2px}
 <button class="join" id="joinButton" onclick="showPage('account')">Join Now</button>
 <button class="login" id="loginButton" onclick="showPage('account')">Log in</button>
 <span class="header-user hidden" id="headerUsername"></span>
+<span class="header-balance hidden" id="headerBalance">GH₵100.00</span>
 </div>
 </header>
 
@@ -205,7 +195,6 @@ body.spin-active .spin-note{padding:2px}
 <button onclick="showPage('wallet')"><span>•••</span>More</button>
 </div>
 
-<!-- TOP NAVIGATION: WALLET REMOVED -->
 <nav class="tabs">
 <button class="active" onclick="showPage('home')">Hot</button>
 <button onclick="showPage('sports')">Matches</button>
@@ -224,7 +213,7 @@ body.spin-active .spin-note{padding:2px}
 <button class="primary" onclick="showPage('games')">Explore Games</button>
 </div>
 
-<!-- NO WALLET BALANCE CARD ON HOME -->
+<!-- HOME WALLET BALANCE REMOVED -->
 
 <h2>Popular Games</h2>
 <div class="grid">
@@ -238,24 +227,52 @@ body.spin-active .spin-note{padding:2px}
 
 <!-- SPORTS -->
 <section id="sports" class="hidden">
-<h2>Sports Centre</h2>
+<h2 class="sports-title">Sports Centre</h2>
+
+<div class="sport-navigation">
+<button class="active" onclick="filterSport('ALL',this)">Sports</button>
+<button onclick="filterSport('FOOTBALL',this)">Football</button>
+<button onclick="filterSport('VFOOTBALL',this)">vFootball</button>
+<button onclick="filterSport('BASKETBALL',this)">Basketball</button>
+<button onclick="filterSport('TENNIS',this)">Tennis</button>
+<button onclick="filterSport('CRICKET',this)">Cricket</button>
+</div>
+
+<div class="sport-subnavigation">
+<button class="active">Highlights</button>
+<button onclick="sortSportsToday()">Today</button>
+<button onclick="sortSportsCountries()">Countries</button>
+</div>
+
+<div class="odds-navigation">
+<strong>1X2</strong>
+<span>O/U</span>
+<span>DC</span>
+<span>1st Half O/U</span>
+<span>Handicap</span>
+</div>
+
 <p class="muted">Football · Basketball · Tennis</p>
-<button class="primary" id="refreshSports" onclick="loadSports()">↻ Refresh Sports</button>
+<button class="primary sports-refresh" id="refreshSports" onclick="loadSports()">↻ Refresh Sports</button>
+
 <div id="sportsUpdated" class="muted"></div>
 <div id="sportsMessage" class="notice">Open this page to load sports information.</div>
 <div id="sportsResults"></div>
 
 <div class="selection-slip" id="selectionSlip">
 <h3>🟢 MY SELECTIONS</h3>
-<div id="selectionList" class="selection-empty">No teams selected yet.</div>
-<label>Stake (GH₵)</label>
+<div id="selectionList" class="selection-empty">No selections yet.</div>
+<label>Practice Stake (GH₵)</label>
 <input id="sportsStake" type="number" min="5" max="10000" value="5">
-<p>Available balance: <strong class="green" id="sportsAvailable">GH₵100.00</strong></p>
+<p>Available practice balance: <strong class="green" id="sportsAvailable">GH₵100.00</strong></p>
 <button class="primary" onclick="confirmSportsSelection()">CONFIRM SELECTION</button>
 <p id="sportsSlipMessage" class="green"></p>
 </div>
 
-<div class="card"><h3>MY SAVED SELECTIONS</h3><div id="savedSportsSelections" class="muted">No saved selections yet.</div></div>
+<div class="card">
+<h3>MY SAVED SELECTIONS</h3>
+<div id="savedSportsSelections" class="muted">No saved selections yet.</div>
+</div>
 </section>
 
 <!-- GAMES -->
@@ -271,33 +288,27 @@ body.spin-active .spin-note{padding:2px}
 </div>
 </section>
 
-<!-- SPIN DA BOTTLE -->
+<!-- SPIN -->
 <section id="spin" class="hidden spin-screen">
 <div class="spin-head">
 <button class="spin-back" onclick="showPage('games')">← BACK</button>
 <h2>Spin da' Bottle</h2>
 </div>
-
 <div class="spin-balance">▱ <span id="spinBalance">GH₵100.00</span></div>
 <button class="spin-add" disabled>+ Add Money</button>
-
 <div class="spin-board">
 <div class="orb-label orb-up">UP</div>
 <div class="orb-label orb-down">DOWN</div>
 <div class="bottle" id="bottle"></div>
 </div>
-
 <div class="spin-caption">SPIN GAME · SIMULATED RESULTS</div>
 <div class="bet-box"><div class="bet-amount">Stake <strong id="betAmountLabel">5.00</strong></div></div>
-
 <div class="spin-range">
 <span>5</span>
 <input id="spinStakeRange" type="range" min="5" max="10000" step="5" value="5" oninput="syncSpinStake(this.value)">
 <span>10000</span>
 </div>
-
 <input id="spinStake" type="number" min="5" max="10000" value="5" style="display:none">
-
 <div class="chips">
 <button class="chip selected" onclick="setSpinStake(5,this)">GH₵5</button>
 <button class="chip" onclick="setSpinStake(10,this)">GH₵10</button>
@@ -308,14 +319,11 @@ body.spin-active .spin-note{padding:2px}
 <button class="chip" onclick="setSpinStake(5000,this)">GH₵5K</button>
 <button class="chip" onclick="setSpinStake(10000,this)">GH₵10K</button>
 </div>
-
 <div class="minmax"><span>Min: GH₵5</span><span>Max: GH₵10,000</span></div>
-
 <div class="spin-actions">
 <button onclick="playSpin('UP')">UP</button>
 <button onclick="playSpin('DOWN')">DOWN</button>
 </div>
-
 <div class="spin-result" id="spinResult">Choose UP or DOWN to spin.</div>
 <div class="spin-note">Simulated outcomes · No real-money betting or deposits</div>
 </section>
@@ -333,7 +341,7 @@ body.spin-active .spin-note{padding:2px}
 </div>
 </section>
 
-<!-- COIN TOSS -->
+<!-- COIN -->
 <section id="coin" class="hidden">
 <h2>🪙 Coin Toss</h2>
 <div class="card">
@@ -382,7 +390,7 @@ body.spin-active .spin-note{padding:2px}
 <section id="wallet" class="hidden">
 <h2>Wallet</h2>
 <div class="card">
-<p class="muted">AVAILABLE BALANCE</p>
+<p class="muted">AVAILABLE PRACTICE BALANCE</p>
 <h2 class="green" id="walletBalance">GH₵100.00</h2>
 <p class="muted">Test credits have no cash value. Real deposits and withdrawals are not currently available.</p>
 <div class="grid">
@@ -390,7 +398,6 @@ body.spin-active .spin-note{padding:2px}
 <button class="secondary" onclick="showPage('withdraw')">WITHDRAWAL INFORMATION</button>
 </div>
 </div>
-<!-- ACTIVITY HISTORY REMOVED -->
 </section>
 
 <!-- DEPOSIT -->
@@ -406,7 +413,7 @@ body.spin-active .spin-note{padding:2px}
 <button class="secondary" onclick="showPage('wallet')">← Back to wallet</button>
 </section>
 
-<!-- WITHDRAWAL -->
+<!-- WITHDRAW -->
 <section id="withdraw" class="hidden">
 <h2>Withdrawal Information</h2>
 <div class="notice">Real-money gaming withdrawals are not currently available. No withdrawal request can currently be submitted or paid.</div>
@@ -439,14 +446,11 @@ body.spin-active .spin-note{padding:2px}
 
 <button class="primary" onclick="registerUser()">JOIN NOW / CREATE ACCOUNT</button>
 <button class="secondary" onclick="loginUser()">LOG IN</button>
-
 <p id="authMessage" class="green"></p>
 </div>
 
-<!-- LOGGED IN ACCOUNT WITH WALLET -->
 <div id="loggedPanel" class="card hidden">
 <h2>MY ACCOUNT</h2>
-
 <p>Username: <strong class="green" id="loggedUsername"></strong></p>
 <p id="loggedEmail"></p>
 <p>Phone: <strong class="green" id="loggedPhone"></strong></p>
@@ -469,7 +473,6 @@ Games use simulated outcomes and test credits only. Real-money deposits, withdra
 Sports information is displayed for information only.
 </footer>
 
-<!-- BOTTOM NAVIGATION: WALLET RETAINED -->
 <div class="bottom-nav">
 <button class="active" data-bottom="home" onclick="showPage('home')"><span>⌂</span>Home</button>
 <button data-bottom="sports" onclick="showPage('sports')"><span>☰</span>Menu</button>
@@ -478,7 +481,6 @@ Sports information is displayed for information only.
 <button data-bottom="account" onclick="showPage('account')"><span>♙</span>Me</button>
 </div>
 
-<!-- WIN POPUP -->
 <div class="win-popup" id="winPopup" role="dialog" aria-modal="true" aria-labelledby="winPopupTitle">
  <div class="win-popup-box">
   <div style="font-size:55px">🎊🏆🎊</div>
@@ -488,7 +490,6 @@ Sports information is displayed for information only.
  </div>
 </div>
 
-<!-- WINNER NOTIFICATION -->
 <div id="winnerToast" class="winner-toast" role="status" aria-live="polite">
  <div class="winner-icon">🏆</div>
  <div>
@@ -504,34 +505,49 @@ Sports information is displayed for information only.
 <script>
 const $=id=>document.getElementById(id);
 
-/* USER AND WINNER NOTIFICATIONS */
+const SUPABASE_URL='https://ubonlsxijphlbgdrqlqb.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_lWtk2VGIVtkRW192FgmO-A_szDW1AD2';
+const SPORTS_FUNCTION_URL=SUPABASE_URL+'/functions/v1/super-service';
+
 let playxCurrentUser=null;
 let winnerToastTimer=null;
+let sportsLoading=false;
+let spinning=false;
+let picks={};
+let activeSport='ALL';
+let pendingSportsSelections=[];
+
+let credits=Number(localStorage.getItem('playxPracticeCredits'));
+if(!Number.isFinite(credits)||credits<0)credits=100;
+
+let selectedPracticePicks=JSON.parse(localStorage.getItem('playxSportsPracticePicks')||'[]');
 
 function fmt(n){return 'GH₵ '+Number(n).toFixed(2)}
 
-function showWinnerNotification(game,amount){
- const username=
-  playxCurrentUser?.user_metadata?.username ||
-  playxCurrentUser?.email?.split('@')[0] ||
-  'Guest Player';
-
- $('winnerName').textContent=username;
- $('winnerGame').textContent='Won in '+game;
- $('winnerAmount').textContent='+'+fmt(amount);
-
- const toast=$('winnerToast');
- toast.classList.remove('show');
- void toast.offsetWidth;
- toast.classList.add('show');
-
- clearTimeout(winnerToastTimer);
- winnerToastTimer=setTimeout(()=>{
-  toast.classList.remove('show');
- },5000);
+function escapeHtml(v){
+ return String(v??'').replace(/[&<>"']/g,c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
 }
 
-/* PAGE NAVIGATION */
+/* WALLET DISPLAY */
+function renderWallet(){
+ $('spinBalance').textContent=fmt(credits);
+ $('walletBalance').textContent=fmt(credits);
+ $('accountWalletBalance').textContent=fmt(credits);
+ $('sportsAvailable').textContent=fmt(credits);
+
+ if($('headerBalance')){
+  $('headerBalance').textContent=fmt(credits);
+ }
+}
+
+function persist(){
+ localStorage.setItem('playxPracticeCredits',String(credits));
+ renderWallet();
+}
+
+/* NAVIGATION */
 function showPage(id){
  const page=$(id);
  if(!page)return;
@@ -550,61 +566,48 @@ function showPage(id){
  });
 
  if(id!=='spin')window.scrollTo({top:0,behavior:'smooth'});
- if(id==='sports')loadSports();
+ if(id==='sports'&&!$('sportsResults').innerHTML)loadSports();
 }
 
-/* WALLET STORAGE */
-let credits=Number(localStorage.getItem('playxPracticeCredits'));
-if(!Number.isFinite(credits)||credits<0)credits=100;
+/* WINNER NOTIFICATIONS */
+function showWinnerNotification(game,amount){
+ const username=playxCurrentUser?.user_metadata?.username||
+ playxCurrentUser?.email?.split('@')[0]||'Guest Player';
 
-let picks={};
-let spinning=false;
+ $('winnerName').textContent=username;
+ $('winnerGame').textContent='Won in '+game;
+ $('winnerAmount').textContent='+'+fmt(amount);
 
-function escapeHtml(v){
- return String(v??'').replace(/[&<>"']/g,c=>({
-  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
- }[c]));
+ const toast=$('winnerToast');
+ toast.classList.remove('show');
+ void toast.offsetWidth;
+ toast.classList.add('show');
+
+ clearTimeout(winnerToastTimer);
+ winnerToastTimer=setTimeout(()=>toast.classList.remove('show'),5000);
 }
 
-/* UPDATE ALL WALLET BALANCE LOCATIONS */
-function renderWallet(){
- $('spinBalance').textContent=fmt(credits);
- $('walletBalance').textContent=fmt(credits);
+function showWinPopup(){$('winPopup').classList.add('show')}
+function closeWinPopup(){$('winPopup').classList.remove('show')}
 
- if($('sportsAvailable')){
-  $('sportsAvailable').textContent=fmt(credits);
- }
-
- if($('accountWalletBalance')){
-  $('accountWalletBalance').textContent=fmt(credits);
- }
-}
-
-function persist(){
- localStorage.setItem('playxPracticeCredits',String(credits));
- renderWallet();
-}
-
+/* STAKES */
 function stakeFor(id){
  let n=Number($(id).value);
-
  if(!Number.isFinite(n)||n<5||n>10000){
   alert('Stake must be between GH₵5 and GH₵10,000.');
   return null;
  }
-
  if(n>credits){
   alert('Not enough balance.');
   return null;
  }
-
  return n;
 }
 
 /* GAME SETTLEMENT */
 function settle(game,id,stake,won,detail){
  credits-=stake;
- let reward=won?stake*2:0;
+ const reward=won?stake*2:0;
 
  if(won){
   credits+=reward;
@@ -618,10 +621,6 @@ function settle(game,id,stake,won,detail){
   'NOT THIS TIME · '+detail+' · -'+fmt(stake);
 }
 
-/* WIN POPUP */
-function showWinPopup(){$('winPopup').classList.add('show')}
-function closeWinPopup(){$('winPopup').classList.remove('show')}
-
 /* SPIN GAME */
 function syncSpinStake(v){
  let n=Number(v);
@@ -633,8 +632,7 @@ function syncSpinStake(v){
  $('betAmountLabel').textContent=n.toFixed(2);
 
  document.querySelectorAll('.chip').forEach(b=>{
-  const amount=Number(b.dataset.amount);
-  b.classList.toggle('selected',amount===n);
+  b.classList.toggle('selected',Number(b.dataset.amount)===n);
  });
 }
 
@@ -654,14 +652,13 @@ function playSpin(choice){
 
  const stake=stakeFor('spinStake');
  if(stake===null)return;
- if(choice!=='UP'&&choice!=='DOWN')return;
 
  closeWinPopup();
  spinning=true;
 
  const bottle=$('bottle');
  const buttons=document.querySelectorAll('.spin-actions button');
- buttons.forEach(button=>button.disabled=true);
+ buttons.forEach(b=>b.disabled=true);
 
  $('spinResult').textContent='Bottle spinning...';
 
@@ -669,11 +666,9 @@ function playSpin(choice){
  const outcome=random<1/3?'UP':random<2/3?'MIDDLE':'DOWN';
  const angle={UP:-90,MIDDLE:0,DOWN:90}[outcome];
 
- const currentRotation=Number(bottle.dataset.rotation||0);
- const nextRotation=currentRotation+1080+angle;
-
- bottle.dataset.rotation=String(nextRotation);
- bottle.style.transform='rotate('+nextRotation+'deg)';
+ const next=Number(bottle.dataset.rotation||0)+1080+angle;
+ bottle.dataset.rotation=String(next);
+ bottle.style.transform='rotate('+next+'deg)';
 
  let finished=false;
  let fallbackTimer;
@@ -681,26 +676,23 @@ function playSpin(choice){
  function finishSpin(){
   if(finished)return;
   finished=true;
-
   clearTimeout(fallbackTimer);
-  bottle.removeEventListener('transitionend',onBottleTransitionEnd);
+  bottle.removeEventListener('transitionend',onEnd);
 
   const won=choice===outcome&&outcome!=='MIDDLE';
-
   settle('Spin Da Bottle','spinResult',stake,won,
    'You chose '+choice+' · Bottle landed on '+outcome);
 
   spinning=false;
-  buttons.forEach(button=>button.disabled=false);
-
+  buttons.forEach(b=>b.disabled=false);
   if(won)showWinPopup();
  }
 
- function onBottleTransitionEnd(event){
-  if(event.target===bottle&&event.propertyName==='transform')finishSpin();
+ function onEnd(e){
+  if(e.target===bottle&&e.propertyName==='transform')finishSpin();
  }
 
- bottle.addEventListener('transitionend',onBottleTransitionEnd);
+ bottle.addEventListener('transitionend',onEnd);
  fallbackTimer=setTimeout(finishSpin,3300);
 }
 
@@ -720,77 +712,47 @@ function makeChoices(id,count,game){
   $(id).appendChild(b);
  }
 }
-
 makeChoices('diceChoices',6,'dice');
 makeChoices('numberChoices',10,'number');
 
 function playDice(){
- let s=stakeFor('diceStake');
- if(s===null)return;
+ let s=stakeFor('diceStake');if(s===null)return;
  if(!picks.dice){alert('Choose a number first.');return}
-
  let n=1+Math.floor(Math.random()*6);
  $('diceOutput').textContent='Dice: '+n;
-
  settle('Lucky Dice','diceResult',s,picks.dice===String(n),'Dice landed on '+n);
  picks.dice='';
 }
 
 function playCoin(){
- let s=stakeFor('coinStake');
- if(s===null)return;
+ let s=stakeFor('coinStake');if(s===null)return;
  if(!picks.coin){alert('Choose heads or tails first.');return}
-
  let n=Math.random()<.5?'HEADS':'TAILS';
  $('coinOutput').textContent=n;
-
  settle('Coin Toss','coinResult',s,picks.coin===n,'Coin landed '+n);
  picks.coin='';
 }
 
 function playNumber(){
- let s=stakeFor('numberStake');
- if(s===null)return;
+ let s=stakeFor('numberStake');if(s===null)return;
  if(!picks.number){alert('Choose a number first.');return}
-
  let n=1+Math.floor(Math.random()*10);
  $('numberOutput').textContent='Number: '+n;
-
  settle('Lucky Number','numberResult',s,picks.number===String(n),'Number was '+n);
  picks.number='';
 }
 
 function playPenalty(){
- let s=stakeFor('penaltyStake');
- if(s===null)return;
+ let s=stakeFor('penaltyStake');if(s===null)return;
  if(!picks.penalty){alert('Choose a direction first.');return}
-
  let keeper=['LEFT','CENTRE','RIGHT'][Math.floor(Math.random()*3)];
  let won=picks.penalty!==keeper;
-
  $('penaltyOutput').textContent=won?'GOAL! ⚽':'SAVED! 🧤';
-
- settle('Penalty Shootout','penaltyResult',s,won,
-  'Shot '+picks.penalty+' · keeper '+keeper);
-
+ settle('Penalty Shootout','penaltyResult',s,won,'Shot '+picks.penalty+' · keeper '+keeper);
  picks.penalty='';
 }
 
-function resetCredits(){
- if(!confirm('Reset test credits to GH₵100?'))return;
- credits=100;
- persist();
-}
-
-/* SUPABASE CONNECTION */
-const SUPABASE_URL='https://ubonlsxijphlbgdrqlqb.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY='sb_publishable_lWtk2VGIVtkRW192FgmO-A_szDW1AD2';
-const SPORTS_FUNCTION_URL=SUPABASE_URL+'/functions/v1/super-service';
-
-let sportsLoading=false;
-let pendingSportsSelections=[];
-let selectedPracticePicks=JSON.parse(localStorage.getItem('playxSportsPracticePicks')||'[]');
-
+/* SPORTS HELPERS */
 function firstValue(obj,keys){
  for(const key of keys){
   const value=obj?.[key];
@@ -805,15 +767,11 @@ function getTeamInfo(event,side){
   :['away_team','awayTeam','away','team2','participant2','competitor2'];
 
  let team=null;
-
  for(const key of keys){
   if(event?.[key]!==undefined){team=event[key];break}
  }
-
  if(!team&&Array.isArray(event?.teams))team=event.teams[side==='home'?0:1];
-
  if(typeof team==='string')return{name:team,logo:''};
-
  team=team||{};
 
  return{
@@ -826,31 +784,83 @@ function eventStatus(event){
  return firstValue(event,['status','state','match_status','time_status'])||'Scheduled';
 }
 
-function scoreValue(value){
- if(value===undefined||value===null||value==='')return '';
- if(typeof value==='object')return firstValue(value,['current','display','score','value']);
- return value;
-}
-
 function eventScore(event){
  const score=firstValue(event,['score','scores','result']);
-
- if(typeof score==='string'||typeof score==='number'){
-  if(String(score).trim())return String(score);
- }
+ if(typeof score==='string'||typeof score==='number')return String(score);
 
  if(score&&typeof score==='object'){
-  const h=scoreValue(firstValue(score,['home','home_score','homeScore','team1']));
-  const a=scoreValue(firstValue(score,['away','away_score','awayScore','team2']));
-  if(h!==''||a!=='')return String(h||'-')+' - '+String(a||'-');
+  const h=score.home??score.home_score??score.homeScore;
+  const a=score.away??score.away_score??score.awayScore;
+  if(h!==undefined||a!==undefined)return String(h??'-')+' - '+String(a??'-');
+ }
+ const h=firstValue(event,['home_score','homeScore','score_home']);
+ const a=firstValue(event,['away_score','awayScore','score_away']);
+ if(h!==''||a!=='')return String(h||'-')+' - '+String(a||'-');
+ return '';
+}
+
+/* READ AVAILABLE 1X2 ODDS */
+function normalizeOdd(value){
+ if(value&&typeof value==='object'){
+  value=value.price??value.odds??value.value??value.decimal;
+ }
+ if(value===undefined||value===null||value==='')return null;
+ const n=Number(value);
+ return Number.isFinite(n)&&n>1?n.toFixed(2):null;
+}
+
+function getMatchOdds(event){
+ const result={home:null,draw:null,away:null};
+
+ function scan(obj,depth=0){
+  if(!obj||depth>5)return;
+
+  if(Array.isArray(obj)){
+   obj.forEach(item=>scan(item,depth+1));
+   return;
+  }
+
+  if(typeof obj!=='object')return;
+
+  const data={};
+  Object.keys(obj).forEach(k=>{
+   data[k.toLowerCase().replace(/[^a-z0-9]/g,'')]=obj[k];
+  });
+
+  const h=normalizeOdd(data.home??data['1']??data.homewin??data.odds1);
+  const d=normalizeOdd(data.draw??data.x??data.oddsx);
+  const a=normalizeOdd(data.away??data['2']??data.awaywin??data.odds2);
+
+  if(h)result.home=h;
+  if(d)result.draw=d;
+  if(a)result.away=a;
+
+  if(Array.isArray(obj.outcomes)){
+   obj.outcomes.forEach(o=>{
+    const name=String(o.name||o.label||'').toLowerCase();
+    const price=normalizeOdd(o.price??o.odds);
+    if(!price)return;
+    if(name==='home'||name==='1')result.home=price;
+    if(name==='draw'||name==='x')result.draw=price;
+    if(name==='away'||name==='2')result.away=price;
+   });
+  }
+
+  Object.values(obj).forEach(v=>{
+   if(v&&typeof v==='object')scan(v,depth+1);
+  });
  }
 
- const h=scoreValue(firstValue(event,['home_score','homeScore','score_home']));
- const a=scoreValue(firstValue(event,['away_score','awayScore','score_away']));
+ scan(event.odds_1x2);
+ scan(event.odds);
+ scan(event.markets);
+ scan(event.bookmakers);
 
- if(h!==''||a!=='')return String(h||'-')+' - '+String(a||'-');
+ return result;
+}
 
- return '';
+function getEventSport(event,group){
+ return String(event.sport||event.sport_name||group.sport||group.name||'').toUpperCase();
 }
 
 function safeLogo(url){
@@ -860,71 +870,159 @@ function safeLogo(url){
  }catch(e){return ''}
 }
 
+function formatMatchTime(date,status){
+ if(!date)return status;
+ const d=new Date(date);
+ if(!Number.isNaN(d.getTime())){
+  return d.toLocaleTimeString([],{
+   hour:'2-digit',minute:'2-digit',hour12:false
+  });
+ }
+ return String(date).split('T').pop().slice(0,5);
+}
+
+function formatMatchDate(date){
+ if(!date)return '';
+ const d=new Date(date);
+ if(Number.isNaN(d.getTime()))return String(date);
+ return d.toLocaleDateString([],{
+  day:'2-digit',month:'2-digit',weekday:'short'
+ });
+}
+
+/* MATCH LIST RENDERING */
 function renderSportGroup(group){
  const sport=String(group.sport||group.name||'SPORT').toUpperCase();
- const events=Array.isArray(group.events)?group.events:[];
+ let events=Array.isArray(group.events)?group.events:[];
 
- let html='<div class="market"><div class="market-top"><span>'+escapeHtml(sport)+'</span><span>'+events.length+' MATCHES</span></div>';
-
- if(!events.length){
-  html+='<p class="muted">No matches are currently listed.</p>';
- }else{
-  events.forEach((event,index)=>{
-   const home=getTeamInfo(event,'home');
-   const away=getTeamInfo(event,'away');
-   const status=eventStatus(event);
-   const score=eventScore(event);
-   const date=firstValue(event,['start_time','startTime','commence_time','date','match_time','time']);
-   const matchId=String(event.id||event.event_id||sport+'-'+index);
-   const homeLogo=safeLogo(home.logo);
-   const awayLogo=safeLogo(away.logo);
-
-   html+='<div class="event"><small>'+escapeHtml(status)+'</small>';
-   html+='<div class="team-row"><div class="team-info">';
-
-   if(homeLogo)html+='<img class="team-logo" src="'+escapeHtml(homeLogo)+'" alt="" onerror="this.style.display=\'none\'">';
-
-   html+='<span class="team-name">'+escapeHtml(home.name)+'</span></div>';
-   html+='<span class="muted">VS</span><div class="team-info">';
-
-   if(awayLogo)html+='<img class="team-logo" src="'+escapeHtml(awayLogo)+'" alt="" onerror="this.style.display=\'none\'">';
-
-   html+='<span class="team-name">'+escapeHtml(away.name)+'</span></div></div>';
-
-   if(score)html+='<div class="score">'+escapeHtml(score)+'</div>';
-   if(date)html+='<small>'+escapeHtml(date)+'</small>';
-
-   html+='<div class="practice-pick"><small>Choose a prediction</small><div class="grid">';
-   html+='<button class="pick-button" data-match="'+escapeHtml(matchId)+'" data-team="'+escapeHtml(home.name)+'" onclick="selectMatchFromButton(this)">'+escapeHtml(home.name)+'</button>';
-   html+='<button class="pick-button" data-match="'+escapeHtml(matchId)+'" data-team="'+escapeHtml(away.name)+'" onclick="selectMatchFromButton(this)">'+escapeHtml(away.name)+'</button>';
-   html+='</div></div></div>';
+ if(activeSport!=='ALL'){
+  events=events.filter(e=>{
+   const name=getEventSport(e,group);
+   return name.includes(activeSport);
   });
  }
 
+ if(!events.length)return '';
+
+ let html='<div class="market">';
+ html+='<div class="market-top"><span>'+escapeHtml(sport)+'</span><span>'+events.length+' MATCHES</span></div>';
+
+ let lastDate='';
+
+ events.forEach((event,index)=>{
+  const home=getTeamInfo(event,'home');
+  const away=getTeamInfo(event,'away');
+  const odds=getMatchOdds(event);
+
+  const status=eventStatus(event);
+  const score=eventScore(event);
+  const date=firstValue(event,['start_time','startTime','commence_time','date','match_time','time']);
+  const matchId=String(event.id||event.event_id||sport+'-'+index);
+
+  const dateLabel=formatMatchDate(date);
+  if(dateLabel&&dateLabel!==lastDate){
+   html+='<div class="match-date"><span>'+escapeHtml(dateLabel)+'</span><span>1　　 X　　 2</span></div>';
+   lastDate=dateLabel;
+  }
+
+  const best=Boolean(event.best_odds||event.is_best_odds||event.boosted||event.featured_odds);
+
+  html+='<div class="event">';
+  html+='<div class="match-info">';
+  if(best)html+='<span class="best-odds">BEST ODDS</span>';
+  html+='<span class="match-time">'+escapeHtml(formatMatchTime(date,status))+'</span>';
+  html+='<span>ID '+escapeHtml(matchId)+'</span>';
+  html+='<span>'+escapeHtml(group.competition||group.league||sport)+'</span>';
+  html+='</div>';
+
+  html+='<div class="match-content">';
+  html+='<div class="match-teams">';
+  html+='<div class="match-team">'+escapeHtml(home.name)+'</div>';
+  html+='<div class="match-team">'+escapeHtml(away.name)+'</div>';
+  html+='</div>';
+
+  html+='<div class="match-odds">';
+
+  const options=[
+   {name:home.name,odd:odds.home,choice:'1'},
+   {name:'DRAW',odd:odds.draw,choice:'X'},
+   {name:away.name,odd:odds.away,choice:'2'}
+  ];
+
+  options.forEach(option=>{
+   if(option.odd){
+    html+='<button class="odds-button" data-match="'+escapeHtml(matchId)+'" data-team="'+escapeHtml(option.name)+'" data-odd="'+escapeHtml(option.odd)+'" data-choice="'+option.choice+'" onclick="selectMatchFromButton(this)">'+escapeHtml(option.odd)+'</button>';
+   }else{
+    html+='<button class="odds-button unavailable" disabled>—</button>';
+   }
+  });
+
+  html+='</div></div>';
+
+  if(score)html+='<div class="match-extra">Score: '+escapeHtml(score)+'</div>';
+  html+='<div class="match-extra">'+escapeHtml(status)+'</div>';
+  html+='</div>';
+ });
+
  html+='</div>';
  return html;
+}
+
+/* SPORTS FILTERS */
+function filterSport(sport,button){
+ activeSport=sport;
+ document.querySelectorAll('.sport-navigation button').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ renderSportsResults();
+}
+
+function sortSportsToday(){
+ $('sportsMessage').textContent='Showing the sports provider results for today where available.';
+}
+
+function sortSportsCountries(){
+ $('sportsMessage').textContent='Country and league information is shown in the match listings where supplied by the provider.';
+}
+
+let sportsGroups=[];
+
+function renderSportsResults(){
+ $('sportsResults').innerHTML=sportsGroups.map(renderSportGroup).join('');
+
+ if(!$('sportsResults').innerHTML){
+  $('sportsResults').innerHTML='<div class="notice">No matches available for this sport.</div>';
+ }
+
+ document.querySelectorAll('.odds-button[data-match]').forEach(btn=>{
+  const selected=pendingSportsSelections.some(x=>
+   x.matchId===btn.dataset.match&&x.choice===btn.dataset.choice
+  );
+  btn.classList.toggle('selected',selected);
+ });
 }
 
 /* SPORTS SELECTIONS */
 function selectMatchFromButton(button){
  const matchId=button.dataset.match;
  const team=button.dataset.team;
+ const odd=button.dataset.odd;
+ const choice=button.dataset.choice;
 
- const existing=pendingSportsSelections.findIndex(item=>item.matchId===matchId);
+ const existing=pendingSportsSelections.findIndex(x=>x.matchId===matchId);
 
  if(existing!==-1){
-  if(pendingSportsSelections[existing].team===team)pendingSportsSelections.splice(existing,1);
-  else pendingSportsSelections[existing].team=team;
+  if(pendingSportsSelections[existing].choice===choice){
+   pendingSportsSelections.splice(existing,1);
+  }else{
+   pendingSportsSelections[existing]={matchId,team,odd,choice};
+  }
  }else{
-  pendingSportsSelections.push({matchId,team});
+  pendingSportsSelections.push({matchId,team,odd,choice});
  }
 
- document.querySelectorAll('.pick-button').forEach(btn=>{
-  const selected=pendingSportsSelections.some(item=>item.matchId===btn.dataset.match&&item.team===btn.dataset.team);
-  btn.classList.toggle('selected',selected);
- });
-
+ renderSportsResults();
  renderSportsSlip();
+
  $('selectionSlip').scrollIntoView({behavior:'smooth',block:'center'});
 }
 
@@ -935,28 +1033,27 @@ function renderSportsSlip(){
  $('sportsAvailable').textContent=fmt(credits);
 
  if(!pendingSportsSelections.length){
-  list.innerHTML='No teams selected yet.';
+  list.innerHTML='No selections yet.';
   return;
  }
 
  list.innerHTML=pendingSportsSelections.map((item,index)=>`
   <div class="selection-item">
-   <div><strong class="green">✓ ${escapeHtml(item.team)}</strong><br><small>Selected team</small><br><small>Match: ${escapeHtml(item.matchId)}</small></div>
+   <div>
+    <strong class="green">${escapeHtml(item.team)}</strong><br>
+    <small>Match: ${escapeHtml(item.matchId)}</small><br>
+    <small>Selection: ${escapeHtml(item.choice)} · Odds: ${escapeHtml(item.odd)}</small>
+   </div>
    <button onclick="removeSportsSelection(${index})">Remove</button>
   </div>
  `).join('');
 
- $('sportsSlipMessage').textContent='Your selection is ready. Enter your stake below.';
+ $('sportsSlipMessage').textContent='Your practice selection is ready.';
 }
 
 function removeSportsSelection(index){
  pendingSportsSelections.splice(index,1);
-
- document.querySelectorAll('.pick-button').forEach(btn=>{
-  const selected=pendingSportsSelections.some(item=>item.matchId===btn.dataset.match&&item.team===btn.dataset.team);
-  btn.classList.toggle('selected',selected);
- });
-
+ renderSportsResults();
  renderSportsSlip();
 }
 
@@ -964,7 +1061,7 @@ function confirmSportsSelection(){
  const stake=Number($('sportsStake').value);
 
  if(!pendingSportsSelections.length){
-  $('sportsSlipMessage').textContent='Please select a team first.';
+  $('sportsSlipMessage').textContent='Please select a match first.';
   return;
  }
 
@@ -974,34 +1071,32 @@ function confirmSportsSelection(){
  }
 
  if(stake>credits){
-  $('sportsSlipMessage').textContent='Insufficient balance.';
+  $('sportsSlipMessage').textContent='Insufficient practice balance.';
   return;
  }
 
- if(!confirm('Confirm '+pendingSportsSelections.length+' selection(s)?\nStake: '+fmt(stake)+'\nThese are test credits and have no cash value.'))return;
+ if(!confirm('Confirm '+pendingSportsSelections.length+' practice selection(s)?\nStake: '+fmt(stake)+'\nThese credits have no cash value.'))return;
 
  credits-=stake;
 
  const saved=pendingSportsSelections.map(item=>({
   ...item,
-  stake:stake,
-  status:'Selection recorded',
+  stake,
+  status:'Practice selection recorded',
   date:new Date().toLocaleString()
  }));
 
  selectedPracticePicks.push(...saved);
-
  localStorage.setItem('playxSportsPracticePicks',JSON.stringify(selectedPracticePicks));
 
  persist();
-
  pendingSportsSelections=[];
- document.querySelectorAll('.pick-button').forEach(btn=>btn.classList.remove('selected'));
 
+ renderSportsResults();
  renderSportsSlip();
  renderSavedSportsSelections();
 
- $('sportsSlipMessage').textContent='Selection saved successfully.';
+ $('sportsSlipMessage').textContent='Practice selection saved successfully.';
 }
 
 function renderSavedSportsSelections(){
@@ -1025,6 +1120,7 @@ function renderSavedSportsSelections(){
  `).join('');
 }
 
+/* LOAD SPORTS FROM EXISTING SUPABASE FUNCTION */
 async function loadSports(){
  if(sportsLoading)return;
 
@@ -1044,21 +1140,24 @@ async function loadSports(){
 
   const data=await response.json();
 
-  if(!response.ok)throw new Error(data.message||data.error||('Server returned '+response.status));
-  if(data.success===false)throw new Error(data.message||'Sports service reported an error.');
+  if(!response.ok){
+   throw new Error(data.message||data.error||'Server returned '+response.status);
+  }
 
-  const groups=Array.isArray(data.results)?data.results:[];
+  if(data.success===false){
+   throw new Error(data.message||'Sports service reported an error.');
+  }
 
-  if(!groups.length)throw new Error('No sports match groups were returned.');
+  sportsGroups=Array.isArray(data.results)?data.results:[];
 
-  $('sportsResults').innerHTML=groups.map(renderSportGroup).join('');
-  $('sportsMessage').textContent='Sports information loaded. Logos appear when supplied by the provider.';
+  if(!sportsGroups.length){
+   throw new Error('No sports match groups were returned.');
+  }
+
+  renderSportsResults();
+
+  $('sportsMessage').textContent='Sports information loaded. Odds appear when supplied by the provider.';
   $('sportsUpdated').textContent='Last refreshed: '+new Date().toLocaleString();
-
-  document.querySelectorAll('.pick-button').forEach(btn=>{
-   const selected=pendingSportsSelections.some(item=>item.matchId===btn.dataset.match&&item.team===btn.dataset.team);
-   btn.classList.toggle('selected',selected);
-  });
 
  }catch(error){
   $('sportsMessage').textContent='Could not load sports information: '+error.message+'. Check your Supabase function and SPORTS_API_KEY secret.';
@@ -1068,27 +1167,30 @@ async function loadSports(){
  }
 }
 
-/* SPORTS AUTO REFRESH */
+/* SPORTS AUTOMATIC REFRESH */
 let sportsAutoRefresh=null;
 
 function startSportsAutoRefresh(){
  if(sportsAutoRefresh)clearInterval(sportsAutoRefresh);
 
  sportsAutoRefresh=setInterval(()=>{
-  const sportsPage=$('sports');
-  if(sportsPage&&!sportsPage.classList.contains('hidden')&&!document.hidden)loadSports();
+  const page=$('sports');
+  if(page&&!page.classList.contains('hidden')&&!document.hidden)loadSports();
  },30000);
 }
 
 startSportsAutoRefresh();
 
 document.addEventListener('visibilitychange',()=>{
- const sportsPage=$('sports');
- if(!document.hidden&&sportsPage&&!sportsPage.classList.contains('hidden'))loadSports();
+ const page=$('sports');
+ if(!document.hidden&&page&&!page.classList.contains('hidden'))loadSports();
 });
 
-/* SUPABASE AUTHENTICATION */
-const playxAuth=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+/* SUPABASE AUTH */
+const playxAuth=window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_PUBLISHABLE_KEY
+);
 
 function showLoggedUser(user){
  if(!user)return;
@@ -1109,8 +1211,8 @@ function showLoggedUser(user){
 
  $('headerUsername').textContent=username;
  $('headerUsername').classList.remove('hidden');
+ $('headerBalance').classList.remove('hidden');
 
- // SHOW THE CURRENT WALLET BALANCE IN MY ACCOUNT
  renderWallet();
 }
 
@@ -1124,6 +1226,8 @@ function showLoggedOut(){
  $('loginButton').classList.remove('hidden');
 
  $('headerUsername').classList.add('hidden');
+ $('headerBalance').classList.add('hidden');
+
  $('headerUsername').textContent='';
 }
 
@@ -1145,27 +1249,24 @@ async function registerUser(){
  }
 
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-  $('authMessage').textContent='Enter a valid Gmail address.';
+  $('authMessage').textContent='Enter a valid email address.';
   return;
  }
 
- const cleanedPhone=phoneInput.replace(/[\s()-]/g,'');
+ const cleaned=phoneInput.replace(/[\s()-]/g,'');
 
- const normalizedPhone=cleanedPhone.startsWith('+233')
-  ? cleanedPhone
-  : cleanedPhone.startsWith('233')
-   ? '+'+cleanedPhone
-   : cleanedPhone.startsWith('0')
-    ? '+233'+cleanedPhone.slice(1)
-    : '+233'+cleanedPhone;
+ const phone=cleaned.startsWith('+233')?cleaned:
+  cleaned.startsWith('233')?'+'+cleaned:
+  cleaned.startsWith('0')?'+233'+cleaned.slice(1):
+  '+233'+cleaned;
 
- if(!/^\+233\d{9}$/.test(normalizedPhone)){
-  $('authMessage').textContent='Enter a valid Ghana phone number, e.g. 0241234567 or +233241234567.';
+ if(!/^\+233\d{9}$/.test(phone)){
+  $('authMessage').textContent='Enter a valid Ghana number, e.g. 0241234567 or +233241234567.';
   return;
  }
 
  if(password.length<8){
-  $('authMessage').textContent='Your password must contain at least 8 characters.';
+  $('authMessage').textContent='Password must contain at least 8 characters.';
   return;
  }
 
@@ -1177,8 +1278,8 @@ async function registerUser(){
    password,
    options:{
     data:{
-     username:username,
-     phone_number:normalizedPhone
+     username,
+     phone_number:phone
     },
     emailRedirectTo:window.location.origin
    }
@@ -1193,7 +1294,7 @@ async function registerUser(){
    showLoggedUser(data.user);
    $('authMessage').textContent='Account created successfully!';
   }else{
-   $('authMessage').textContent='Account created! Check your Gmail inbox and verify your account. Then log in.';
+   $('authMessage').textContent='Account created! Check your email and verify your account, then log in.';
   }
 
  }catch(error){
@@ -1207,14 +1308,16 @@ async function loginUser(){
  const password=$('authPassword').value;
 
  if(!email||!password){
-  $('authMessage').textContent='Enter your Gmail address and password.';
+  $('authMessage').textContent='Enter your email and password.';
   return;
  }
 
  $('authMessage').textContent='Logging in...';
 
  try{
-  const {data,error}=await playxAuth.auth.signInWithPassword({email,password});
+  const {data,error}=await playxAuth.auth.signInWithPassword({
+   email,password
+  });
 
   if(error){
    $('authMessage').textContent=error.message;
