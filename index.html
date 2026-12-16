@@ -713,7 +713,7 @@ function playSpin(choice){
   clearTimeout(fallbackTimer);
   bottle.removeEventListener('transitionend',onEnd);
 
-  const won = choice === outcome;
+  const won = outcome !== 'MIDDLE' && choice === outcome;
   settle('Spin Da Bottle','spinResult',stake,won,
    'You chose '+choice+' · Bottle landed on '+outcome);
 
