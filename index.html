@@ -698,11 +698,13 @@ function playSpin(choice){
 
  const random=Math.random();
  const outcome=random<1/3?'UP':random<2/3?'MIDDLE':'DOWN';
- const angle={UP:-90,MIDDLE:0,DOWN:90}[outcome];
+ const angle = {UP:0,MIDDLE:90,DOWN:180}[outcome];
 
- const next=Number(bottle.dataset.rotation||0)+1080+angle;
- bottle.dataset.rotation=String(next);
- bottle.style.transform='rotate('+next+'deg)';
+const currentRotation = Number(bottle.dataset.rotation || 0);
+const next = (Math.floor(currentRotation / 360) + 3) * 360 + angle;
+
+bottle.dataset.rotation = String(next);
+bottle.style.transform = 'rotate(' + next + 'deg)';
 
  let finished=false;
  let fallbackTimer;
