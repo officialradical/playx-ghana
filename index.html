@@ -809,6 +809,8 @@ function normalizeOdd(value){
  return Number.isFinite(n)&&n>1?n.toFixed(2):null;
 }
 
+
+ 
 function getMatchOdds(event){
  const result={home:null,draw:null,away:null};
 
@@ -827,9 +829,9 @@ function getMatchOdds(event){
    data[k.toLowerCase().replace(/[^a-z0-9]/g,'')]=obj[k];
   });
 
-  const h=normalizeOdd(data.home??data['1']??data.homewin??data.odds1);
+  const h=normalizeOdd(data.one??data.home??data['1']??data.homewin??data.odds1);
   const d=normalizeOdd(data.draw??data.x??data.oddsx);
-  const a=normalizeOdd(data.away??data['2']??data.awaywin??data.odds2);
+  const a=normalizeOdd(data.two??data.away??data['2']??data.awaywin??data.odds2);
 
   if(h)result.home=h;
   if(d)result.draw=d;
@@ -837,12 +839,13 @@ function getMatchOdds(event){
 
   if(Array.isArray(obj.outcomes)){
    obj.outcomes.forEach(o=>{
-    const name=String(o.name||o.label||'').toLowerCase();
-    const price=normalizeOdd(o.price??o.odds);
+    const name=String(o.name||o.label||o.type||'').toLowerCase();
+    const price=normalizeOdd(o.price??o.odds??o.value);
     if(!price)return;
-    if(name==='home'||name==='1')result.home=price;
-    if(name==='draw'||name==='x')result.draw=price;
-    if(name==='away'||name==='2')result.away=price;
+
+    if(['home','1','one','homewin'].includes(name))result.home=price;
+    if(['draw','x'].includes(name))result.draw=price;
+    if(['away','2','two','awaywin'].includes(name))result.away=price;
    });
   }
 
