@@ -705,7 +705,7 @@ const angle = {UP: 0, MIDDLE: 90, DOWN: 180}[outcome];
 const currentRotation = Number(bottle.dataset.rotation || 0);
 const currentAngle = ((currentRotation % 360) + 360) % 360;
 const extraTurns = 5 * 360;
-const adjustment = (angle - currentAngle + 360) % 360;
+const adjustment = ((angle - currentAngle + 360) % 360);
 const next = currentRotation + extraTurns + adjustment;
 
 bottle.dataset.rotation = String(next);
