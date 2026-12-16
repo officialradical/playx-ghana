@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLAYX GHANA Admin</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#08111f;
+  color:white;
+  font-family:Arial,sans-serif;
+  padding:20px;
+}
+.container{
+  max-width:600px;
+  margin:50px auto;
+}
+.logo{
+  text-align:center;
+  font-size:27px;
+  font-weight:bold;
+  color:#20d994;
+}
+.panel{
+  background:#142238;
+  padding:25px;
+  border-radius:15px;
+  margin-top:25px;
+}
+h2{text-align:center}
+input{
+  width:100%;
+  padding:14px;
+  margin:10px 0 18px;
+  border:1px solid #40516a;
+  border-radius:8px;
+  background:#091525;
+  color:white;
+  font-size:16px;
+}
+button{
+  width:100%;
+  padding:14px;
+  background:#12b879;
+  color:white;
+  border:0;
+  border-radius:8px;
+  font-weight:bold;
+  font-size:16px;
+  cursor:pointer;
+}
+button.logout{background:#bd3545;margin-top:20px}
+.menu{
+  background:#20334d;
+  padding:17px;
+  margin:12px 0;
+  border-radius:9px;
+}
+.small{color:#aebbd0;font-size:14px;line-height:1.5}
+.hidden{display:none}
+#message{color:#ffcf70;text-align:center}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="logo">PLAYX GHANA</div>
+
+<div class="panel" id="loginPanel">
+<h2>ADMIN LOGIN</h2>
+<p class="small">Sign in with your existing admin account.</p>
+
+<form id="loginForm">
+<label>Email address</label>
+<input id="email" type="email" required
+placeholder="Enter admin email">
+
+<label>Password</label>
+<input id="password" type="password" required
+placeholder="Enter password">
+
+<button type="submit">LOGIN</button>
+</form>
+
+<p id="message"></p>
+</div>
+
+<div class="panel hidden" id="adminPanel">
+<h2>ADMIN DASHBOARD</h2>
+<p style="color:#20d994;text-align:center">
+Admin account recognized
+</p>
+
+<div class="menu">📊 Dashboard</div>
+<div class="menu">👥 Registered Users</div>
+<div class="menu">💳 Practice Wallets</div>
+<div class="menu">⚽ Sports Selections</div>
+<div class="menu">⚙️ Website Settings</div>
+
+<p class="small">
+These are dashboard sections awaiting secure database
+and server-side admin permissions. User records and
+wallet balances are not yet connected.
+</p>
+
+<button class="logout" id="logout">LOG OUT</button>
+</div>
+
+</div>
+
+<script>
+const SUPABASE_URL =
+'https://ubonlsxijphlbgdrqlqb.supabase.co';
+
+const SUPABASE_KEY =
+'sb_publishable_lWtk2VGIVtkRW192FgmO-A_szDW1AD2';
+
+const ADMIN_UID =
+'8cdc5280-e9e6-412b-930d-de9c9299d859';
+
+const db = window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+const loginPanel = document.getElementById('loginPanel');
+const adminPanel = document.getElementById('adminPanel');
+const message = document.getElementById('message');
+
+function showAdmin(user){
+  if(user && user.id === ADMIN_UID){
+    loginPanel.classList.add('hidden');
+    adminPanel.classList.remove('hidden');
+  }else{
+    adminPanel.classList.add('hidden');
+    loginPanel.classList.remove('hidden');
+    if(user){
+      message.textContent =
+      'This account is not authorized.';
+    }
+  }
+}
+
+document.getElementById('loginForm')
+.addEventListener('submit', async function(e){
+  e.preventDefault();
+
+  message.textContent = 'Signing in...';
+
+  const {data,error} = await db.auth.signInWithPassword({
+    email:document.getElementById('email').value.trim(),
+    password:document.getElementById('password').value
+  });
+
+  if(error){
+    message.textContent = error.message;
+    return;
+  }
+
+  showAdmin(data.user);
+});
+
+document.getElementById('logout')
+.addEventListener('click', async function(){
+  await db.auth.signOut();
+  showAdmin(null);
+  message.textContent = 'You have logged out.';
+});
+
+db.auth.onAuthStateChange((event,session)=>{
+  showAdmin(session ? session.user : null);
+});
+
+async function checkSession(){
+  const {data} = await db.auth.getSession();
+  showAdmin(data.session ? data.session.user : null);
+}
+
+checkSession();
+</script>
+</body>
+</html>
