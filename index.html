@@ -428,17 +428,58 @@ body.spin-active .spin-note{padding:2px}
 <button class="secondary" onclick="showPage('wallet')">← Back to wallet</button>
 </section>
 
+
 <!-- WITHDRAW -->
 <section id="withdraw" class="hidden">
-<h2>Withdrawal Information</h2>
-<div class="notice">Real-money gaming withdrawals are not currently available. No withdrawal request can currently be submitted or paid.</div>
-<div class="card">
-<h3>Withdrawal Information</h3>
-<p>Requested minimum: <strong class="green">GH₵200.00</strong></p>
-<p class="muted">This is an informational threshold only. It does not represent a withdrawable balance.</p>
-</div>
-<button class="secondary" onclick="showPage('wallet')">← Back to wallet</button>
+  <h2>Mobile Money Withdrawal</h2>
+
+  <div class="card">
+    <h3>Mobile Money</h3>
+
+    <label>Registered MoMo Number</label>
+    <input
+      id="withdrawPhone"
+      type="tel"
+      readonly
+      placeholder="Log in to load your registered number"
+    >
+
+    <label>Mobile Money Network</label>
+    <select id="withdrawNetwork">
+      <option value="">Select network</option>
+      <option value="MTN">MTN Mobile Money</option>
+      <option value="Telecel">Telecel Cash</option>
+      <option value="AT">AT Money</option>
+    </select>
+
+    <label>Amount (GH₵)</label>
+    <input
+      id="withdrawAmount"
+      type="number"
+      min="1"
+      max="10000"
+      placeholder="Enter amount"
+    >
+
+    <div class="grid">
+      <button class="secondary" onclick="setWithdrawAmount(20)">GH₵20</button>
+      <button class="secondary" onclick="setWithdrawAmount(50)">GH₵50</button>
+      <button class="secondary" onclick="setWithdrawAmount(100)">GH₵100</button>
+      <button class="secondary" onclick="setWithdrawAmount(200)">GH₵200</button>
+    </div>
+
+    <button class="primary" onclick="submitPracticeWithdrawal()">
+      SUBMIT WITHDRAWAL REQUEST
+    </button>
+
+    <p id="withdrawMessage" class="green"></p>
+  </div>
+
+  <button class="secondary" onclick="showPage('wallet')">
+    ← Back to wallet
+  </button>
 </section>
+
 
 <!-- ACCOUNT -->
 <section id="account" class="hidden">
