@@ -715,7 +715,7 @@ function playSpin(choice){
 const random = Math.random();
 const outcome = random < 1/3 ? 'UP' : random < 2/3 ? 'MIDDLE' : 'DOWN';
 
-const angle = {UP: 0, MIDDLE: 90, DOWN: 180}[outcome];
+const angle = {UP: 0, MIDDLE: 180, DOWN: 360}[outcome];
 
 const currentRotation = Number(bottle.dataset.rotation || 0);
 const currentAngle = ((currentRotation % 360) + 360) % 360;
