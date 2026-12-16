@@ -1374,7 +1374,8 @@ function setWithdrawAmount(amount){
   $('withdrawAmount').value = amount;
 }
 
-function submitPracticeWithdrawal(){
+
+async function submitPracticeWithdrawal(){
   const phone = $('withdrawPhone').value.trim();
   const network = $('withdrawNetwork').value;
   const amount = Number($('withdrawAmount').value);
@@ -1385,7 +1386,7 @@ function submitPracticeWithdrawal(){
   }
 
   if(!phone){
-    $('withdrawMessage').textContent = 'Your registered phone number was not found.';
+    $('withdrawMessage').textContent = 'Your registered MoMo number is missing.';
     return;
   }
 
@@ -1399,11 +1400,28 @@ function submitPracticeWithdrawal(){
     return;
   }
 
+  $('withdrawMessage').textContent = 'Submitting request...';
+
+  const { error } = await playxAuth
+    .from('playx_withdrawal_requests')
+    .insert({
+      user_id: playxCurrentUser.id,
+      amount: amount,
+      note: 'MoMo: ' + phone + ' | Network: ' + network,
+      status: 'pending'
+    });
+
+  if(error){
+    $('withdrawMessage').textContent = 'Request failed: ' + error.message;
+    return;
+  }
+
   $('withdrawMessage').textContent =
-    'Practice request recorded locally. No money was transferred.';
+    'Your request has been submitted successfully for admin review.';
 
   $('withdrawAmount').value = '';
 }
+
 
 function showLoggedOut(){
  playxCurrentUser=null;
