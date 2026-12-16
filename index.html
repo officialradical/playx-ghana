@@ -721,7 +721,9 @@ bottle.style.transform = 'rotate(' + next + 'deg)';
   clearTimeout(fallbackTimer);
   bottle.removeEventListener('transitionend',onEnd);
 
-  const won = outcome !== 'MIDDLE' && choice === outcome;
+  const won = outcome === 'UP' || outcome === 'DOWN'
+  ? choice === outcome
+  : false;
   settle('Spin Da Bottle','spinResult',stake,won,
    'You chose '+choice+' · Bottle landed on '+outcome);
 
