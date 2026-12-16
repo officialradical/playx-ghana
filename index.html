@@ -1195,6 +1195,27 @@ const playxAuth=window.supabase.createClient(
  SUPABASE_PUBLISHABLE_KEY
 );
 
+async function loadPracticeBalance(user){
+ if(!user)return;
+
+ const {data,error}=await playxAuth
+  .from('practice_wallets')
+  .select('balance')
+  .eq('user_id',user.id)
+  .maybeSingle();
+
+ if(error){
+  console.error('Could not load practice wallet:',error.message);
+  return;
+ }
+
+ if(data && Number.isFinite(Number(data.balance))){
+  credits=Math.max(0,Number(data.balance));
+  localStorage.setItem('playxPracticeCredits',String(credits));
+  renderWallet();
+ }
+}
+
 function showLoggedUser(user){
  if(!user)return;
 
@@ -1217,6 +1238,7 @@ function showLoggedUser(user){
  $('headerBalance').classList.remove('hidden');
 
  renderWallet();
+ loadPracticeBalance(user);
 }
 
 function showLoggedOut(){
