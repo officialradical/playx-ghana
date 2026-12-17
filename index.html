@@ -159,6 +159,24 @@ top:39%;
  .header-user{max-width:75px}
  .header-balance{font-size:10px;padding:8px 5px}
 }
+ .logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  width: 220px;
+  height: 65px;
+  object-fit: contain;
+  display: block;
+}
+
+@media (max-width: 420px) {
+  .logo img {
+    width: 170px;
+    height: 55px;
+  }
+}
 
 /* FULL SCREEN SPIN */
 body.spin-active{padding:0;overflow:hidden}
