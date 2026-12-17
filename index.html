@@ -178,6 +178,31 @@ body.spin-active .spin-note{padding:2px}
  body.spin-active .spin-balance{margin:5px 0 0;font-size:16px}
  body.spin-active .spin-actions button{min-height:55px;font-size:17px}
 }
+ .promo-slider {
+  width: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: 16px;
+  margin: 20px 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+.promo-slider::-webkit-scrollbar {
+  display: none;
+}
+
+.promo-track {
+  display: flex;
+}
+
+.promo-track img {
+  flex: 0 0 100%;
+  width: 100%;
+  aspect-ratio: 16 / 5;
+  object-fit: cover;
+  scroll-snap-align: start;
+}
 </style>
 </head>
 
@@ -1594,6 +1619,31 @@ renderWallet();
 renderSportsSlip();
 renderSavedSportsSelections();
 
+ // PLAYX GHANA AUTO SLIDER
+const promoSlider = document.getElementById('promoSlider');
+
+if (promoSlider && !promoSlider.dataset.started) {
+  promoSlider.dataset.started = 'true';
+
+  let promoIndex = 0;
+  const promoSlides = promoSlider.querySelectorAll('img');
+
+  setInterval(() => {
+    promoIndex = (promoIndex + 1) % promoSlides.length;
+
+    promoSlider.scrollTo({
+      left: promoIndex * promoSlider.clientWidth,
+      behavior: 'smooth'
+    });
+  }, 30000);
+
+  promoSlider.addEventListener('scroll', () => {
+    promoIndex = Math.round(
+      promoSlider.scrollLeft / promoSlider.clientWidth
+    );
+  });
+}
 </script>
+ 
 </body>
 </html>
