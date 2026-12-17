@@ -1375,52 +1375,63 @@ function setWithdrawAmount(amount){
 }
 
 
-async function submitPracticeWithdrawal(){
+
+async function submitPracticeWithdrawal() {
   const phone = $('withdrawPhone').value.trim();
   const network = $('withdrawNetwork').value;
   const amount = Number($('withdrawAmount').value);
 
-  if(!playxCurrentUser){
+  if (!playxCurrentUser) {
     $('withdrawMessage').textContent = 'Please log in first.';
     return;
   }
 
-  if(!phone){
+  if (!phone) {
     $('withdrawMessage').textContent = 'Your registered MoMo number is missing.';
     return;
   }
 
-  if(!network){
-    $('withdrawMessage').textContent = 'Please select your Mobile Money network.';
+  if (!network) {
+    $('withdrawMessage').textContent = 'Please select your network.';
     return;
   }
 
-  if(!Number.isFinite(amount) || amount < 1 || amount > 10000){
+  if (!Number.isFinite(amount) || amount < 1 || amount > 10000) {
     $('withdrawMessage').textContent = 'Enter an amount between GH₵1 and GH₵10,000.';
     return;
   }
 
   $('withdrawMessage').textContent = 'Submitting request...';
 
-  const { error } = await playxAuth
-    .from('playx_withdrawal_requests')
-    .insert({
-      user_id: playxCurrentUser.id,
-      amount: amount,
-      note: 'MoMo: ' + phone + ' | Network: ' + network,
-      status: 'pending'
-    });
+  try {
+    const { data, error } = await playxAuth.rpc(
+      'playx_submit_withdrawal_request',
+      {
+        p_amount: amount,
+        p_note: `MoMo: ${phone}; Network: ${network}`
+      }
+    );
 
-  if(error){
-    $('withdrawMessage').textContent = 'Request failed: ' + error.message;
-    return;
+    if (error) throw error;
+
+    if (!data || !data.success) {
+      throw new Error('Withdrawal request could not be submitted.');
+    }
+
+    $('withdrawMessage').textContent =
+      'Your request has been submitted successfully. Your practice balance has been updated.';
+
+    $('withdrawAmount').value = '';
+
+    await loadPracticeBalance(playxCurrentUser);
+
+  } catch (error) {
+    $('withdrawMessage').textContent =
+      error.message || 'Something went wrong. Please try again.';
   }
-
-  $('withdrawMessage').textContent =
-    'Your request has been submitted successfully for admin review.';
-
-  $('withdrawAmount').value = '';
 }
+
+  
 
 
 function showLoggedOut(){
