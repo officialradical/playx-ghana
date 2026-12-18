@@ -961,42 +961,83 @@ document.querySelectorAll('.chip').forEach(b=>{
  if(match)b.dataset.amount=match[1];
 });
 
-function playSpin(choice){
+
  /* SPIN GAME SOUND AND MUSIC */
 let spinAudio = null;
 let musicTimer = null;
-let musicNote = 0;
 
 function startSpinMusic(){
   const AudioCtx = window.AudioContext || window.webkitAudioContext;
-  if(!AudioCtx)return;
+  if(!AudioCtx) return;
 
-  if(!spinAudio) spinAudio = new AudioCtx();
+  if(!spinAudio){
+    spinAudio = new AudioCtx();
+  }
+
   spinAudio.resume();
 
-  const notes = [261.63, 329.63, 392, 329.63, 293.66, 349.23];
+  if(musicTimer) return;
+
+  const notes = [261.63, 329.63, 392, 329.63, 293.66, 349.23, 440, 349.23];
+  let noteIndex = 0;
 
   musicTimer = setInterval(()=>{
-    if(!spinAudio)return;
+    if(!spinAudio) return;
 
     const osc = spinAudio.createOscillator();
     const gain = spinAudio.createGain();
 
-    osc.frequency.value = notes[musicNote % notes.length];
     osc.type = 'sine';
+    osc.frequency.value = notes[noteIndex % notes.length];
+
     gain.gain.setValueAtTime(0.035, spinAudio.currentTime);
     gain.gain.exponentialRampToValueAtTime(
-      0.001, spinAudio.currentTime + 0.35
+      0.001,
+      spinAudio.currentTime + 0.35
     );
 
     osc.connect(gain);
     gain.connect(spinAudio.destination);
+
     osc.start();
     osc.stop(spinAudio.currentTime + 0.35);
 
-    musicNote++;
+    noteIndex++;
   }, 400);
 }
+
+function playBottleSound(){
+  if(!spinAudio) return;
+
+  const osc = spinAudio.createOscillator();
+  const gain = spinAudio.createGain();
+
+  osc.type = 'sawtooth';
+  osc.frequency.setValueAtTime(180, spinAudio.currentTime);
+  osc.frequency.exponentialRampToValueAtTime(
+    60,
+    spinAudio.currentTime + 2.8
+  );
+
+  gain.gain.setValueAtTime(0.08, spinAudio.currentTime);
+  gain.gain.exponentialRampToValueAtTime(
+    0.001,
+    spinAudio.currentTime + 2.8
+  );
+
+  osc.connect(gain);
+  gain.connect(spinAudio.destination);
+
+  osc.start();
+  osc.stop(spinAudio.currentTime + 2.8);
+}
+
+function stopSpinMusic(){
+  clearInterval(musicTimer);
+  musicTimer = null;
+}
+
+
 
 function playBottleSound(){
   if(!spinAudio)return;
@@ -1025,14 +1066,16 @@ function stopSpinMusic(){
   clearInterval(musicTimer);
   musicTimer = null;
 }
+ function playSpin(choice){
  if(spinning)return;
 
  const stake=stakeFor('spinStake');
  if(stake===null)return;
 
  closeWinPopup();
- spinning=true;
- playBottleSound();
+  spinning=true;
+ startSpinMusic();
+playBottleSound();
 
  const bottle=$('bottle');
  const buttons=document.querySelectorAll('.spin-actions button');
