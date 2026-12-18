@@ -334,7 +334,10 @@ button.primary {
   width: calc(100% - 24px);
   height: 135px;
   margin: 12px auto;
-  overflow: hidden;
+  overflow-x: auto;
+overflow-y: hidden;
+scroll-snap-type: x mandatory;
+-webkit-overflow-scrolling: touch;
   border-radius: 16px;
 }
 
@@ -344,12 +347,48 @@ button.primary {
 }
 
 .promo-track img {
+ scroll-snap-align: start;
   flex: 0 0 100%;
   width: 100%;
   height: 135px;
   object-fit: cover;
   object-position: center;
   border-radius: 16px;
+}
+
+@media (min-width: 600px) {
+  .promo-slider,
+  .promo-track img {
+    height: 200px;
+  }
+}
+ /* PLAYX SLIDER FIX */
+.promo-slider {
+  width: calc(100% - 24px);
+  height: 135px;
+  margin: 12px auto;
+  overflow: hidden;
+ overflow-x: auto;
+overflow-y: hidden;
+scroll-snap-type: x mandatory;
+-webkit-overflow-scrolling: touch;
+  border-radius: 16px;
+  touch-action: pan-y;
+}
+
+.promo-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s ease;
+}
+
+.promo-track img {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 135px;
+  object-fit: cover;
+  object-position: center;
 }
 
 @media (min-width: 600px) {
@@ -1774,7 +1813,7 @@ if (promoSlider && !promoSlider.dataset.started) {
       left: promoIndex * promoSlider.clientWidth,
       behavior: 'smooth'
     });
-  }, 30000);
+  }, 10000);
 
   promoSlider.addEventListener('scroll', () => {
     promoIndex = Math.round(
