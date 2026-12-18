@@ -84,6 +84,121 @@ label{display:block;margin-top:10px}
 .selection-item{background:#111a26;border-radius:8px;padding:12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .selection-item button{background:#a83232;color:white;padding:8px;border-radius:6px}
 .selection-empty{color:#abb2c0;padding:12px 0}
+ 
+/* PLAYX GHANA MATCHES PAGE REDESIGN */
+#sports{
+  background:#06151b;
+  color:#f5f7fa;
+  padding:12px 10px 100px;
+  margin:0 -14px;
+}
+#sports .sports-title{
+  font-size:23px;
+  font-weight:900;
+  margin:18px 0 15px;
+}
+#sports .sport-navigation{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  background:transparent;
+  padding:8px 0 14px;
+  margin:0;
+}
+#sports .sport-navigation button{
+  flex:0 0 auto;
+  min-width:95px;
+  padding:13px 15px;
+  border:1px solid #29444b;
+  border-radius:13px;
+  background:#10232c;
+  color:white;
+  font-weight:bold;
+}
+#sports .sport-navigation button.active{
+  background:#08df70;
+  color:#062016;
+  border-color:#08df70;
+}
+#sports .sport-subnavigation{
+  background:#152632;
+  border-radius:14px;
+  border:1px solid #243a46;
+  margin:0 0 12px;
+}
+#sports .sport-subnavigation button{
+  color:white;
+}
+#sports .sport-subnavigation button.active{
+  color:#08df70;
+  border-bottom:4px solid #08df70;
+}
+#sports .odds-navigation{
+  background:#10232c;
+  border-radius:10px;
+  margin:8px 0;
+}
+#sports .market{
+  background:#06151b;
+  border:2px solid #08d66b;
+  border-radius:19px;
+  overflow:hidden;
+  margin:12px 0;
+}
+#sports .market-top{
+  background:#073d2b;
+  border-bottom:1px solid #168d58;
+  padding:14px;
+}
+#sports .match-date{
+  background:#09251f;
+  color:white;
+}
+#sports .event{
+  background:#061b22;
+  border-bottom:1px solid #29434a;
+  padding:14px 10px;
+}
+#sports .match-content{
+  grid-template-columns:minmax(0,1fr) 1.2fr;
+  gap:8px;
+}
+#sports .match-team{
+  color:white;
+  font-size:14px;
+  font-weight:600;
+}
+#sports .match-odds{
+  gap:7px;
+}
+#sports .odds-button{
+  background:#06151b;
+  border:2px solid #08d66b;
+  border-radius:11px;
+  color:#08e878;
+  min-height:43px;
+  padding:9px 2px;
+}
+#sports .odds-button.selected{
+  background:#08d66b;
+  color:#06151b;
+}
+#sports .match-info{
+  color:#aebdc5;
+}
+#sports .match-info .match-time{
+  color:white;
+}
+#sports .selection-slip{
+  background:#10232c;
+  border:1px solid #08d66b;
+  border-radius:14px;
+}
+#sports .sports-refresh{
+  background:#08d66b;
+  color:#06151b;
+}
+
 
 /* ACCOUNT WALLET */
 .account-wallet{background:linear-gradient(135deg,#303d53,#202530);border:1px solid #21d977;border-radius:13px;padding:18px;margin:18px 0}
