@@ -568,39 +568,40 @@ scroll-snap-type: x mandatory;
 </div>
 </section>
 
+
 <!-- SPORTS -->
 <section id="sports" class="hidden">
-<h2 class="sports-title">Sports Centre</h2>
+<h2 class="sports-title">⚽ Upcoming Matches</h2>
 
 <div class="sport-navigation">
-<button class="active" onclick="filterSport('ALL',this)">Sports</button>
-<button onclick="filterSport('FOOTBALL',this)">Football</button>
-<button onclick="filterSport('VFOOTBALL',this)">vFootball</button>
-<button onclick="filterSport('BASKETBALL',this)">Basketball</button>
-<button onclick="filterSport('TENNIS',this)">Tennis</button>
-<button onclick="filterSport('CRICKET',this)">Cricket</button>
+<button class="active" onclick="filterSport('ALL',this)">⚽ All</button>
+<button onclick="filterSport('FOOTBALL',this)">⚽ Football</button>
+<button onclick="filterSport('BASKETBALL',this)">🏀 Basketball</button>
+<button onclick="filterSport('TENNIS',this)">🎾 Tennis</button>
+<button onclick="filterSport('ESPORTS',this)">🎮 eSports</button>
+<button onclick="filterSport('CRICKET',this)">🏏 Cricket</button>
 </div>
 
 <div class="sport-subnavigation">
-<button class="active">Highlights</button>
-<button onclick="sortSportsToday()">Today</button>
+<button class="active">Hot</button>
+<button onclick="sortSportsToday()">Matches</button>
 <button onclick="sortSportsCountries()">Countries</button>
 </div>
 
 <div class="odds-navigation">
-<strong>1X2</strong>
-<span>O/U</span>
-<span>DC</span>
-<span>1st Half O/U</span>
-<span>Handicap</span>
+<strong>1</strong>
+<span>X</span>
+<span>2</span>
+<span>More markets</span>
 </div>
 
-<p class="muted">Football · Basketball · Tennis</p>
-<button class="primary sports-refresh" id="refreshSports" onclick="loadSports()">↻ Refresh Sports</button>
+<button class="primary sports-refresh" id="refreshSports" onclick="loadSports()">↻ Refresh Matches</button>
 
 <div id="sportsUpdated" class="muted"></div>
-<div id="sportsMessage" class="notice">Open this page to load sports information.</div>
+<div id="sportsMessage" class="notice">Loading match information...</div>
 <div id="sportsResults"></div>
+
+
 
 <div class="selection-slip" id="selectionSlip">
 <h3>🟢 MY SELECTIONS</h3>
