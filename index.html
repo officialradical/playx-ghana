@@ -962,6 +962,69 @@ document.querySelectorAll('.chip').forEach(b=>{
 });
 
 function playSpin(choice){
+ /* SPIN GAME SOUND AND MUSIC */
+let spinAudio = null;
+let musicTimer = null;
+let musicNote = 0;
+
+function startSpinMusic(){
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if(!AudioCtx)return;
+
+  if(!spinAudio) spinAudio = new AudioCtx();
+  spinAudio.resume();
+
+  const notes = [261.63, 329.63, 392, 329.63, 293.66, 349.23];
+
+  musicTimer = setInterval(()=>{
+    if(!spinAudio)return;
+
+    const osc = spinAudio.createOscillator();
+    const gain = spinAudio.createGain();
+
+    osc.frequency.value = notes[musicNote % notes.length];
+    osc.type = 'sine';
+    gain.gain.setValueAtTime(0.035, spinAudio.currentTime);
+    gain.gain.exponentialRampToValueAtTime(
+      0.001, spinAudio.currentTime + 0.35
+    );
+
+    osc.connect(gain);
+    gain.connect(spinAudio.destination);
+    osc.start();
+    osc.stop(spinAudio.currentTime + 0.35);
+
+    musicNote++;
+  }, 400);
+}
+
+function playBottleSound(){
+  if(!spinAudio)return;
+
+  const osc = spinAudio.createOscillator();
+  const gain = spinAudio.createGain();
+
+  osc.type = 'sawtooth';
+  osc.frequency.setValueAtTime(180, spinAudio.currentTime);
+  osc.frequency.exponentialRampToValueAtTime(
+    60, spinAudio.currentTime + 2.8
+  );
+
+  gain.gain.setValueAtTime(0.08, spinAudio.currentTime);
+  gain.gain.exponentialRampToValueAtTime(
+    0.001, spinAudio.currentTime + 2.8
+  );
+
+  osc.connect(gain);
+  gain.connect(spinAudio.destination);
+  osc.start();
+  osc.stop(spinAudio.currentTime + 2.8);
+}
+
+function stopSpinMusic(){
+  clearInterval(musicTimer);
+  musicTimer = null;
+}
  if(spinning)return;
 
  const stake=stakeFor('spinStake');
@@ -969,6 +1032,7 @@ function playSpin(choice){
 
  closeWinPopup();
  spinning=true;
+ playBottleSound();
 
  const bottle=$('bottle');
  const buttons=document.querySelectorAll('.spin-actions button');
@@ -998,6 +1062,8 @@ bottle.style.transform = 'rotate(' + next + 'deg)';
  function finishSpin(){
   if(finished)return;
   finished=true;
+   stopSpinMusic();
+
   clearTimeout(fallbackTimer);
   bottle.removeEventListener('transitionend',onEnd);
 
