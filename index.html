@@ -329,6 +329,35 @@ button.primary {
     padding: 10px 12px;
   }
 }
+ /* PLAYX BANNER SIZE FIX */
+.promo-slider {
+  width: calc(100% - 24px);
+  height: 135px;
+  margin: 12px auto;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.promo-track {
+  display: flex;
+  height: 100%;
+}
+
+.promo-track img {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 135px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 16px;
+}
+
+@media (min-width: 600px) {
+  .promo-slider,
+  .promo-track img {
+    height: 200px;
+  }
+}
 </style>
 </head>
 <body>
