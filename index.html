@@ -493,6 +493,122 @@ body.aviator-active .aviator-screen{
   .aviator-stage{height:255px}
   .aviator-header strong{font-size:19px}
 }
+
+/* AVIATOR BETTING PANEL DESIGN */
+.aviator-betting-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:10px;
+  margin-top:12px;
+}
+.aviator-bet-panel{
+  background:#1b1d22;
+  border-radius:20px;
+  padding:12px;
+}
+.aviator-mode{
+  display:flex;
+  justify-content:center;
+  background:#121317;
+  border-radius:28px;
+  padding:4px;
+  width:72%;
+  margin:0 auto 12px;
+}
+.aviator-mode button{
+  flex:1;
+  background:transparent;
+  color:#aeb2bb;
+  border-radius:24px;
+  padding:8px;
+}
+.aviator-mode button.active{
+  background:#303238;
+  color:white;
+}
+.aviator-panel-controls{
+  display:grid;
+  grid-template-columns:1fr 1.45fr;
+  gap:10px;
+  align-items:stretch;
+}
+.aviator-stake-area{min-width:0}
+.aviator-stepper{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:5px;
+  margin:4px 0 9px;
+}
+.aviator-stepper strong{font-size:18px}
+.aviator-stepper button{
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  background:#303238;
+  color:white;
+  font-size:20px;
+}
+.aviator-quick{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:5px;
+}
+.aviator-quick button{
+  background:#121317;
+  color:#ddd;
+  border-radius:18px;
+  padding:7px 2px;
+  font-size:12px;
+}
+#aviatorStake{
+  width:100%;
+  margin-top:7px;
+  padding:7px;
+  background:#121317;
+  border:1px solid #414650;
+  color:white;
+  border-radius:8px;
+  font-size:14px;
+}
+.aviator-bet-panel .aviator-bet{
+  margin:0;
+  min-height:100%;
+  font-size:clamp(17px,4vw,26px);
+  padding:10px 4px;
+}
+.aviator-bet-panel .aviator-cashout{
+  min-height:44px;
+  font-size:16px;
+  margin-top:9px;
+}
+.aviator-bets-feed{
+  background:#17191d;
+  border-radius:18px;
+  padding:12px;
+}
+.aviator-feed-tabs{
+  display:flex;
+  justify-content:space-around;
+  background:#24262b;
+  border-radius:22px;
+  padding:8px;
+  color:#ddd;
+  font-size:13px;
+}
+.aviator-feed-row{
+  display:flex;
+  justify-content:space-between;
+  padding:12px 4px;
+}
+.aviator-bets-feed small{color:#9da5b2}
+#aviatorMessage,.aviator-disclaimer{grid-column:1/-1}
+@media(max-width:380px){
+  .aviator-panel-controls{grid-template-columns:1fr 1.2fr}
+  .aviator-mode{width:85%}
+}
+
+ 
 /* WIN POPUP AND TOAST */
 .win-popup{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;z-index:9999;padding:20px}
 .win-popup.show{display:flex}
@@ -882,6 +998,7 @@ scroll-snap-type: x mandatory;
 <!-- AVIATOR -->
 <section id="aviator" class="hidden">
   <div class="aviator-screen">
+
     <div class="aviator-header">
       <button class="secondary" onclick="showPage('games')">← BACK</button>
       <strong>✈ AVIATOR</strong>
@@ -889,7 +1006,11 @@ scroll-snap-type: x mandatory;
     </div>
 
     <div class="aviator-history" id="aviatorHistory">
-      <span>1.20x</span><span>1.05x</span><span>2.40x</span>
+      <span>1.20x</span>
+      <span>1.05x</span>
+      <span>2.40x</span>
+      <span>1.17x</span>
+      <span>5.79x</span>
     </div>
 
     <div class="aviator-stage">
@@ -899,35 +1020,88 @@ scroll-snap-type: x mandatory;
       <div id="aviatorStatus">READY TO FLY</div>
     </div>
 
-    <div class="aviator-controls">
-      <label>Practice stake (GH₵)</label>
-      <input id="aviatorStake" type="number" min="0.5"
-        max="10000" step="0.5" value="0.5">
+    <div class="aviator-betting-grid">
 
-      <div class="aviator-stakes">
-        <button onclick="setAviatorStake(0.5)">0.50</button>
-        <button onclick="setAviatorStake(1)">1</button>
-        <button onclick="setAviatorStake(5)">5</button>
-        <button onclick="setAviatorStake(10)">10</button>
-        <button onclick="setAviatorStake(20)">20</button>
-        <button onclick="setAviatorStake(50)">50</button>
+      <div class="aviator-bet-panel">
+        <div class="aviator-mode">
+          <button class="active" type="button">Bet</button>
+          <button type="button" disabled>Auto</button>
+        </div>
+
+        <div class="aviator-panel-controls">
+          <div class="aviator-stake-area">
+            <div class="aviator-stepper">
+              <button type="button" onclick="setAviatorStake(Math.max(0.5,Number(document.getElementById('aviatorStake').value)-0.5))">−</button>
+              <strong id="aviatorStakeLabel">0.50</strong>
+              <button type="button" onclick="setAviatorStake(Number(document.getElementById('aviatorStake').value)+0.5)">+</button>
+            </div>
+
+            <div class="aviator-quick">
+              <button type="button" onclick="setAviatorStake(0.5)">0.50</button>
+              <button type="button" onclick="setAviatorStake(1)">1</button>
+              <button type="button" onclick="setAviatorStake(5)">5</button>
+              <button type="button" onclick="setAviatorStake(10)">10</button>
+            </div>
+          </div>
+
+          <button id="aviatorBetButton" class="aviator-bet"
+            onclick="startAviator()">BET GH₵0.50</button>
+        </div>
+
+        <button id="aviatorCashoutButton" class="aviator-cashout"
+          onclick="cashoutAviator()" disabled>CASH OUT</button>
       </div>
 
-      <button id="aviatorBetButton" class="aviator-bet"
-        onclick="startAviator()">BET GH₵0.50</button>
+      <div class="aviator-bet-panel">
+        <div class="aviator-mode">
+          <button class="active" type="button">Bet</button>
+          <button type="button" disabled>Auto</button>
+        </div>
 
-      <button id="aviatorCashoutButton" class="aviator-cashout"
-        onclick="cashoutAviator()" disabled>
-        CASH OUT
-      </button>
+        <div class="aviator-panel-controls">
+          <div class="aviator-stake-area">
+            <div class="aviator-stepper">
+              <button type="button" onclick="setAviatorStake(Math.max(0.5,Number(document.getElementById('aviatorStake').value)-0.5))">−</button>
+              <strong id="aviatorStakeLabel2">0.50</strong>
+              <button type="button" onclick="setAviatorStake(Number(document.getElementById('aviatorStake').value)+0.5)">+</button>
+            </div>
+
+            <div class="aviator-quick">
+              <button type="button" onclick="setAviatorStake(0.5)">0.50</button>
+              <button type="button" onclick="setAviatorStake(1)">1</button>
+              <button type="button" onclick="setAviatorStake(5)">5</button>
+              <button type="button" onclick="setAviatorStake(10)">10</button>
+            </div>
+          </div>
+
+          <button class="aviator-bet" onclick="startAviator()">BET</button>
+        </div>
+
+        <button class="aviator-cashout" onclick="cashoutAviator()" disabled>CASH OUT</button>
+      </div>
+
+      <div class="aviator-bets-feed">
+        <div class="aviator-feed-tabs">
+          <span>All Bets</span>
+          <span>Previous</span>
+          <span>Top</span>
+        </div>
+        <div class="aviator-feed-row">
+          <span>Practice game</span>
+          <strong>GH₵0.00</strong>
+        </div>
+        <small>Demo display · no real players or cash prizes</small>
+      </div>
 
       <p id="aviatorMessage">Choose your practice stake and start.</p>
       <p class="aviator-disclaimer">
         Practice game only. No real-money betting or cash prizes.
       </p>
+
     </div>
   </div>
 </section>
+
 <!-- SPIN -->
 <section id="spin" class="hidden spin-screen">
 <div class="spin-head">
