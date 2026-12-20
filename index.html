@@ -2337,6 +2337,7 @@ function showLoggedUser(user){
  const username=user.user_metadata?.username||user.email?.split('@')[0]||'Player';
 
  $('authPanel').classList.add('hidden');
+ $('loginPanel').classList.add('hidden');
  $('loggedPanel').classList.remove('hidden');
 
  $('loggedUsername').textContent=username;
@@ -2540,17 +2541,19 @@ async function loginUser(){
   $('authMessage').textContent=error.message;
  }
 }
+
 /* PHONE NUMBER LOGIN */
 async function loginWithPhone(){
  const phone = $('loginPhone').value.trim();
  const password = $('loginPassword').value;
 
  if(!phone || !password){
-  $('loginMessage').textContent='Enter your phone number and password.';
+  $('loginMessage').textContent =
+   'Enter your phone number and password.';
   return;
  }
 
- $('loginMessage').textContent='Logging in...';
+ $('loginMessage').textContent = 'Logging in...';
 
  try{
   const {data,error}=await playxAuth.functions.invoke('phone-login',{
@@ -2558,24 +2561,28 @@ async function loginWithPhone(){
   });
 
   if(error) throw error;
+
   if(!data || !data.session){
    throw new Error(data?.error || 'Login failed.');
   }
 
-  const {error:sessionError}=await playxAuth.auth.setSession({
-   access_token:data.session.access_token,
-   refresh_token:data.session.refresh_token
-  });
+  const {data:sessionData,error:sessionError} =
+   await playxAuth.auth.setSession({
+    access_token:data.session.access_token,
+    refresh_token:data.session.refresh_token
+   });
 
   if(sessionError) throw sessionError;
 
-  $('loginMessage').textContent='Login successful!';
+  showLoggedUser(sessionData.user);
+  showPage('home');
 
  }catch(error){
-  $('loginMessage').textContent=
+  $('loginMessage').textContent =
    error.message || 'Unable to log in. Try again.';
  }
 }
+
 
 /* AVIATOR PRACTICE GAME */
 let aviatorRunning = false;
