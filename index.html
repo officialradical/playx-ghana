@@ -855,8 +855,8 @@ placeholder="024XXXXXXX">
 
  
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
-  <button class="primary" onclick="showAuthForm('signup')">SIGN UP</button>
-  <button class="secondary" onclick="showAuthForm('login')">LOG IN</button>
+  <button id="signupTab" class="primary" onclick="showAuthForm('signup')">SIGN UP</button>
+ <button id="loginTab" class="secondary" onclick="showAuthForm('login')">LOG IN</button>
 </div>
 
 <div id="loginPanel" class="card hidden">
@@ -1796,16 +1796,22 @@ document.addEventListener('visibilitychange',()=>{
 
 /* SUPABASE AUTH */
  function showAuthForm(mode){
-  const auth = document.getElementById('authPanel');
-  const login = document.getElementById('loginPanel');
+ const auth = document.getElementById('authPanel');
+ const login = document.getElementById('loginPanel');
+ const signupTab = document.getElementById('signupTab');
+ const loginTab = document.getElementById('loginTab');
 
-  if(mode === 'login'){
-    auth.classList.add('hidden');
-    login.classList.remove('hidden');
-  }else{
-    login.classList.add('hidden');
-    auth.classList.remove('hidden');
-  }
+ if(mode === 'login'){
+  auth.classList.add('hidden');
+  login.classList.remove('hidden');
+  loginTab.className = 'primary';
+  signupTab.className = 'secondary';
+ }else{
+  login.classList.add('hidden');
+  auth.classList.remove('hidden');
+  signupTab.className = 'primary';
+  loginTab.className = 'secondary';
+ }
 }
 const playxAuth=window.supabase.createClient(
  SUPABASE_URL,
