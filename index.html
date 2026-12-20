@@ -597,8 +597,7 @@ scroll-snap-type: x mandatory;
 
 <button class="primary sports-refresh" id="refreshSports" onclick="loadSports()">↻ Refresh Matches</button>
 
-<div id="sportsUpdated" class="muted"></div>
-<div id="sportsMessage" class="notice">Loading match information...</div>
+
 <div id="sportsResults"></div>
 
 
@@ -1493,11 +1492,7 @@ function renderSportGroup(group){
   const date=firstValue(event,['start_time','startTime','commence_time','date','match_time','time']);
   const matchId=String(event.id||event.event_id||sport+'-'+index);
 
-  const dateLabel=formatMatchDate(date);
-  if(dateLabel&&dateLabel!==lastDate){
-   html+='<div class="match-date"><span>'+escapeHtml(dateLabel)+'</span><span>1　　 X　　 2</span></div>';
-   lastDate=dateLabel;
-  }
+  
 
   const best=Boolean(event.best_odds||event.is_best_odds||event.boosted||event.featured_odds);
 
@@ -1730,8 +1725,6 @@ async function loadSports(){
 
   renderSportsResults();
 
-  $('sportsMessage').textContent='Sports information loaded. Odds appear when supplied by the provider.';
-  $('sportsUpdated').textContent='Last refreshed: '+new Date().toLocaleString();
 
  }catch(error){
   $('sportsMessage').textContent='Could not load sports information: '+error.message+'. Check your Supabase function and SPORTS_API_KEY secret.';
