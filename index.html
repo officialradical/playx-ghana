@@ -1008,8 +1008,17 @@ async function persist(){
 
 /* NAVIGATION */
 function showPage(id){
+ const protectedGamePages=['spin','dice','coin','number','penalty'];
+
+ if(protectedGamePages.includes(id)&&!playxCurrentUser){
+  showPage('account');
+  $('authMessage').textContent='Please register or log in to access the games.';
+  return;
+ }
+
  const page=$(id);
  if(!page)return;
+
 
  document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
  page.classList.remove('hidden');
