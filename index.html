@@ -1312,33 +1312,49 @@ async function persist(){
 
 /* NAVIGATION */
 function showPage(id){
- const protectedGamePages=['spin','dice','coin','number','penalty','aviator'];
+  const protectedGamePages = [
+    'spin','dice','coin','number','penalty','aviator'
+  ];
 
- if(protectedGamePages.includes(id)&&!playxCurrentUser){
-  showPage('account');
-  $('authMessage').textContent='Please register or log in to access the games.';
-  return;
- }
+  if(protectedGamePages.includes(id) && !playxCurrentUser){
+    showPage('account');
+    $('authMessage').textContent =
+      'Please register or log in to access the games.';
+    return;
+  }
 
- const page=$(id);
- if(!page)return;
+  const page = $(id);
+  if(!page) return;
 
+  // Hide every main section first
+  document.querySelectorAll('main.container > section').forEach(section=>{
+    section.classList.add('hidden');
+  });
 
-document.body.classList.toggle('spin-active',id==='spin');
-document.body.classList.toggle('aviator-active',id==='aviator');
+  // Show only the selected section
+  page.classList.remove('hidden');
 
- document.body.classList.toggle('spin-active',id==='spin');
+  // Full-screen game modes
+  document.body.classList.toggle('spin-active', id === 'spin');
+  document.body.classList.toggle('aviator-active', id === 'aviator');
 
- document.querySelectorAll('[data-bottom]').forEach(b=>{
-  b.classList.toggle('active',b.dataset.bottom===id);
- });
+  // Update navigation buttons
+  document.querySelectorAll('[data-bottom]').forEach(button=>{
+    button.classList.toggle('active', button.dataset.bottom === id);
+  });
 
- document.querySelectorAll('.tabs button').forEach(b=>{
-  b.classList.toggle('active',b.getAttribute('onclick')?.includes("'"+id+"'"));
- });
+  document.querySelectorAll('.tabs button').forEach(button=>{
+    button.classList.toggle(
+      'active',
+      button.getAttribute('onclick')?.includes("'" + id + "'")
+    );
+  });
 
- if(id!=='spin')window.scrollTo({top:0,behavior:'smooth'});
- if(id==='sports'&&!$('sportsResults').innerHTML)loadSports();
+  window.scrollTo({top:0, behavior:'smooth'});
+
+  if(id === 'sports' && !$('sportsResults').innerHTML){
+    loadSports();
+  }
 }
 
 /* WINNER NOTIFICATIONS */
