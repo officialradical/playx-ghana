@@ -1727,7 +1727,7 @@ async function loadSports(){
 
 
  }catch(error){
-  $('sportsMessage').textContent='Could not load sports information: '+error.message+'. Check your Supabase function and SPORTS_API_KEY secret.';
+
  }finally{
   sportsLoading=false;
   $('refreshSports').disabled=false;
