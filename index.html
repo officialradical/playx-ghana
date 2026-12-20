@@ -257,7 +257,208 @@ top:39%;
 .spin-actions button:disabled{opacity:.55;cursor:not-allowed}
 .spin-result{font-size:14px;margin:8px 0;min-height:24px;text-align:center;font-weight:bold}
 .spin-note{text-align:center;color:#f0d3bd;font-size:10px;padding:5px}
+/* AVIATOR GAME DESIGN */
+#aviator{
+  background:#090b10;
+  color:#fff;
+  padding:10px 8px 25px;
+}
 
+.aviator-screen{
+  width:100%;
+  max-width:650px;
+  margin:auto;
+  background:#101114;
+  border-radius:16px;
+  overflow:hidden;
+  padding:10px;
+}
+
+.aviator-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  background:#17191f;
+  padding:12px 8px;
+  border-radius:10px;
+}
+
+.aviator-header strong{
+  color:#ff303d;
+  font-size:23px;
+  font-style:italic;
+  font-weight:900;
+}
+
+#aviatorBalance{
+  color:white;
+  font-weight:bold;
+  font-size:14px;
+}
+
+.aviator-history{
+  display:flex;
+  gap:15px;
+  overflow-x:auto;
+  white-space:nowrap;
+  padding:15px 8px;
+  scrollbar-width:none;
+}
+
+.aviator-history span{
+  color:#42baff;
+  font-size:14px;
+  font-weight:bold;
+}
+
+.aviator-history span:nth-child(3n){
+  color:#b36aff;
+}
+
+.aviator-stage{
+  height:290px;
+  position:relative;
+  overflow:hidden;
+  border:2px solid #292d35;
+  border-radius:22px;
+  background:
+    radial-gradient(ellipse at 55% 55%,#164c68 0%,#07131e 48%,#020304 85%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.aviator-rays{
+  position:absolute;
+  inset:-50%;
+  background:repeating-conic-gradient(
+    from 0deg,
+    #ffffff08 0deg 8deg,
+    transparent 8deg 18deg
+  );
+  animation:aviatorRays 30s linear infinite;
+}
+
+@keyframes aviatorRays{
+  to{transform:rotate(360deg)}
+}
+
+#aviatorMultiplier{
+  position:relative;
+  z-index:2;
+  color:white;
+  font-size:clamp(55px,15vw,95px);
+  font-weight:900;
+  text-shadow:0 0 25px #159bdc;
+}
+
+#aviatorPlane{
+  position:absolute;
+  z-index:3;
+  left:8%;
+  bottom:12%;
+  color:#ff1744;
+  font-size:65px;
+  transform:rotate(-12deg);
+  text-shadow:0 0 18px #ff1744;
+}
+
+#aviatorStatus{
+  position:absolute;
+  bottom:12px;
+  left:0;
+  right:0;
+  text-align:center;
+  color:#b8c5d4;
+  font-size:12px;
+  font-weight:bold;
+  z-index:4;
+}
+
+.aviator-controls{
+  background:#1b1d22;
+  border-radius:18px;
+  padding:16px;
+  margin-top:12px;
+}
+
+.aviator-controls label{
+  display:block;
+  color:#ddd;
+  font-size:14px;
+  margin-bottom:8px;
+}
+
+#aviatorStake{
+  width:100%;
+  background:#101319;
+  border:1px solid #414650;
+  color:white;
+  padding:14px;
+  border-radius:9px;
+  font-size:20px;
+  font-weight:bold;
+}
+
+.aviator-stakes{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:7px;
+  margin:12px 0;
+}
+
+.aviator-stakes button{
+  background:#292c32;
+  color:white;
+  padding:12px 5px;
+  border-radius:8px;
+  font-size:15px;
+}
+
+.aviator-bet,
+.aviator-cashout{
+  width:100%;
+  min-height:65px;
+  border-radius:12px;
+  font-size:22px;
+  font-weight:bold;
+  margin-top:8px;
+}
+
+.aviator-bet{
+  background:#20b900;
+  color:white;
+  border:2px solid #70ed4a;
+}
+
+.aviator-cashout{
+  background:#e33a28;
+  color:white;
+}
+
+.aviator-cashout:disabled{
+  opacity:.45;
+}
+
+#aviatorMessage{
+  text-align:center;
+  color:#ddd;
+  font-size:13px;
+  margin:12px 0 5px;
+}
+
+.aviator-disclaimer{
+  text-align:center;
+  color:#ffcf65;
+  font-size:11px;
+  line-height:1.5;
+}
+
+@media(max-width:420px){
+  .aviator-stage{height:255px}
+  .aviator-header strong{font-size:19px}
+}
 /* WIN POPUP AND TOAST */
 .win-popup{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;z-index:9999;padding:20px}
 .win-popup.show{display:flex}
@@ -1077,7 +1278,7 @@ async function persist(){
 
 /* NAVIGATION */
 function showPage(id){
- const protectedGamePages=['spin','dice','coin','number','penalty'];
+ const protectedGamePages=['spin','dice','coin','number','penalty','aviator'];
 
  if(protectedGamePages.includes(id)&&!playxCurrentUser){
   showPage('account');
@@ -2151,6 +2352,137 @@ async function loginWithPhone(){
    error.message || 'Unable to log in. Try again.';
  }
 }
+
+/* AVIATOR PRACTICE GAME */
+let aviatorRunning = false;
+let aviatorTimer = null;
+let aviatorStakeAmount = 0;
+let aviatorMultiplier = 1;
+let aviatorCrashPoint = 1;
+let aviatorHasCashedOut = false;
+
+function updateAviatorDisplay(){
+  $('aviatorBalance').textContent = fmt(credits);
+  $('aviatorMultiplier').textContent = aviatorMultiplier.toFixed(2) + 'x';
+  $('aviatorBetButton').textContent =
+    'BET GH₵' + Number($('aviatorStake').value || 0.5).toFixed(2);
+}
+
+function setAviatorStake(amount){
+  if(aviatorRunning) return;
+
+  amount = Math.max(0.5, Math.min(10000, Number(amount) || 0.5));
+  $('aviatorStake').value = amount.toFixed(2);
+  updateAviatorDisplay();
+}
+
+$('aviatorStake').addEventListener('input', updateAviatorDisplay);
+
+function startAviator(){
+  if(aviatorRunning) return;
+
+  const stake = Number($('aviatorStake').value);
+
+  if(!Number.isFinite(stake) || stake < 0.5 || stake > 10000){
+    $('aviatorMessage').textContent = 'Enter a stake from GH₵0.50 to GH₵10,000.';
+    return;
+  }
+
+  if(stake > credits){
+    $('aviatorMessage').textContent = 'Not enough practice credits.';
+    return;
+  }
+
+  aviatorStakeAmount = stake;
+  aviatorMultiplier = 1;
+  aviatorHasCashedOut = false;
+
+  // Practice-only random flight result
+  aviatorCrashPoint = 1 + Math.random() * 9;
+
+  credits -= stake;
+  persist();
+
+  aviatorRunning = true;
+  $('aviatorStatus').textContent = 'FLYING...';
+  $('aviatorMessage').textContent = 'Flight started. Cash out before the plane flies away.';
+  $('aviatorBetButton').disabled = true;
+  $('aviatorCashoutButton').disabled = false;
+
+  aviatorTimer = setInterval(()=>{
+    aviatorMultiplier += 0.01 + aviatorMultiplier * 0.008;
+
+    if(aviatorMultiplier >= aviatorCrashPoint){
+      aviatorMultiplier = aviatorCrashPoint;
+      finishAviatorCrash();
+      return;
+    }
+
+    $('aviatorMultiplier').textContent = aviatorMultiplier.toFixed(2) + 'x';
+
+    const plane = $('aviatorPlane');
+    if(plane){
+      plane.style.transform =
+        'translate(' + Math.min(220, aviatorMultiplier * 18) +
+        'px,' + (-Math.min(100, aviatorMultiplier * 8)) + 'px)';
+    }
+  }, 100);
+}
+
+async function cashoutAviator(){
+  if(!aviatorRunning || aviatorHasCashedOut) return;
+
+  aviatorHasCashedOut = true;
+  clearInterval(aviatorTimer);
+  aviatorRunning = false;
+
+  const winnings = aviatorStakeAmount * aviatorMultiplier;
+  credits += winnings;
+  await persist();
+
+  $('aviatorStatus').textContent = 'CASHED OUT!';
+  $('aviatorMessage').textContent =
+    'Practice win: GH₵' + winnings.toFixed(2) +
+    ' at ' + aviatorMultiplier.toFixed(2) + 'x';
+
+  $('aviatorCashoutButton').disabled = true;
+  $('aviatorBetButton').disabled = false;
+
+  addAviatorHistory(aviatorMultiplier.toFixed(2) + 'x');
+  updateAviatorDisplay();
+}
+
+function finishAviatorCrash(){
+  clearInterval(aviatorTimer);
+  aviatorRunning = false;
+
+  $('aviatorStatus').textContent = 'FLEW AWAY!';
+  $('aviatorMessage').textContent =
+    'Plane flew away at ' + aviatorMultiplier.toFixed(2) +
+    'x. Practice stake lost.';
+
+  $('aviatorCashoutButton').disabled = true;
+  $('aviatorBetButton').disabled = false;
+
+  addAviatorHistory(aviatorMultiplier.toFixed(2) + 'x');
+  updateAviatorDisplay();
+}
+
+function addAviatorHistory(result){
+  const history = $('aviatorHistory');
+  if(!history) return;
+
+  const item = document.createElement('span');
+  item.textContent = result;
+  history.prepend(item);
+
+  while(history.children.length > 10){
+    history.lastElementChild.remove();
+  }
+}
+
+updateAviatorDisplay();
+ 
 /* LOGOUT */
 async function logoutUser(){
  const {error}=await playxAuth.auth.signOut();
