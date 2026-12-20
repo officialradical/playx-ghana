@@ -2055,7 +2055,42 @@ async function loginUser(){
   $('authMessage').textContent=error.message;
  }
 }
+/* PHONE NUMBER LOGIN */
+async function loginWithPhone(){
+ const phone = $('loginPhone').value.trim();
+ const password = $('loginPassword').value;
 
+ if(!phone || !password){
+  $('loginMessage').textContent='Enter your phone number and password.';
+  return;
+ }
+
+ $('loginMessage').textContent='Logging in...';
+
+ try{
+  const {data,error}=await playxAuth.functions.invoke('phone-login',{
+   body:{phone,password}
+  });
+
+  if(error) throw error;
+  if(!data || !data.session){
+   throw new Error(data?.error || 'Login failed.');
+  }
+
+  const {error:sessionError}=await playxAuth.auth.setSession({
+   access_token:data.session.access_token,
+   refresh_token:data.session.refresh_token
+  });
+
+  if(sessionError) throw sessionError;
+
+  $('loginMessage').textContent='Login successful!';
+
+ }catch(error){
+  $('loginMessage').textContent=
+   error.message || 'Unable to log in. Try again.';
+ }
+}
 /* LOGOUT */
 async function logoutUser(){
  const {error}=await playxAuth.auth.signOut();
