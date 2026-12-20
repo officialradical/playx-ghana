@@ -631,6 +631,12 @@ scroll-snap-type: x mandatory;
 <h2>Games</h2>
 <p class="muted">Choose a game to play.</p>
 <div class="grid">
+ <div class="tile aviator-tile" onclick="showPage('aviator')">
+  <div class="aviator-tile-plane">✈</div>
+  <span class="aviator-new">NEW</span>
+  <b>Aviator</b>
+  <span class="aviator-arrow">›</span>
+</div>
 <div class="tile" onclick="showPage('spin')"><img src="./spin-bottlel.jpg" class="game-logo" alt="Spin Da Bottle"><b>Spin Da Bottle</b></div>
 <div class="tile" onclick="showPage('dice')"><img src="./lucky-dice.jpg" class="game-logo" alt="Lucky Dice"><b>Lucky Dice</b></div>
 <div class="tile" onclick="showPage('coin')"><img src="./coin-toss.jpg" class="game-logo" alt="Coin Toss"><b>Coin Toss</b></div>
@@ -638,7 +644,55 @@ scroll-snap-type: x mandatory;
 <div class="tile" onclick="showPage('penalty')"><img src="./penalty-shootout.jpg" class="game-logo" alt="Penalty Shootout"><b>Penalty Shootout</b></div>
 </div>
 </section>
+<!-- AVIATOR -->
+<section id="aviator" class="hidden">
+  <div class="aviator-screen">
+    <div class="aviator-header">
+      <button class="secondary" onclick="showPage('games')">← BACK</button>
+      <strong>✈ AVIATOR</strong>
+      <span id="aviatorBalance">GH₵0.00</span>
+    </div>
 
+    <div class="aviator-history" id="aviatorHistory">
+      <span>1.20x</span><span>1.05x</span><span>2.40x</span>
+    </div>
+
+    <div class="aviator-stage">
+      <div class="aviator-rays"></div>
+      <div id="aviatorMultiplier">1.00x</div>
+      <div id="aviatorPlane">✈</div>
+      <div id="aviatorStatus">READY TO FLY</div>
+    </div>
+
+    <div class="aviator-controls">
+      <label>Practice stake (GH₵)</label>
+      <input id="aviatorStake" type="number" min="0.5"
+        max="10000" step="0.5" value="0.5">
+
+      <div class="aviator-stakes">
+        <button onclick="setAviatorStake(0.5)">0.50</button>
+        <button onclick="setAviatorStake(1)">1</button>
+        <button onclick="setAviatorStake(5)">5</button>
+        <button onclick="setAviatorStake(10)">10</button>
+        <button onclick="setAviatorStake(20)">20</button>
+        <button onclick="setAviatorStake(50)">50</button>
+      </div>
+
+      <button id="aviatorBetButton" class="aviator-bet"
+        onclick="startAviator()">BET GH₵0.50</button>
+
+      <button id="aviatorCashoutButton" class="aviator-cashout"
+        onclick="cashoutAviator()" disabled>
+        CASH OUT
+      </button>
+
+      <p id="aviatorMessage">Choose your practice stake and start.</p>
+      <p class="aviator-disclaimer">
+        Practice game only. No real-money betting or cash prizes.
+      </p>
+    </div>
+  </div>
+</section>
 <!-- SPIN -->
 <section id="spin" class="hidden spin-screen">
 <div class="spin-head">
