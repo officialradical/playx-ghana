@@ -2069,6 +2069,109 @@ if (promoSlider && !promoSlider.dataset.started) {
   );
 });
 }
+ const ZENPAY_API = "https://flowpay-api-97c2.onrender.com";
+
+async function submitZenpayPayment() {
+  const amount = Number($("zenpayAmount").value);
+  const payer = $("zenpayPhone").value.trim().replace(/\s/g, "");
+  const channel = $("zenpayNetwork").value;
+  const message = $("zenpayMessage");
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    message.textContent = "Enter a valid payment amount.";
+    return;
+  }
+
+  if (!/^\d{10}$/.test(payer)) {
+    message.textContent = "Enter a valid 10-digit MoMo number.";
+    return;
+  }
+
+  if (!["MTN", "TELECEL", "AT"].includes(channel)) {
+    message.textContent = "Choose your Mobile Money network.";
+    return;
+  }
+
+  message.textContent = "Sending payment request...";
+
+  try {
+    const response = await fetch(ZENPAY_API + "/api/payments", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        amount,
+        payer,
+        channel,
+        description: "PLAYX GHANA payment"
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || "Payment request failed.");
+    }
+
+    const reference = result.externalref;
+
+    if (!reference) {
+      throw new Error("Payment reference was not returned.");
+    }
+
+    if (result.status === "otp_required") {
+      const otpcode = prompt("Enter the SMS verification code:");
+
+      if (!otpcode) {
+        message.textContent = "SMS verification cancelled.";
+        return;
+      }
+
+      const verifyResponse = await fetch(
+        ZENPAY_API + "/api/payments/" +
+        encodeURIComponent(reference) + "/verify",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ otpcode: otpcode.trim() })
+        }
+      );
+
+      const verified = await verifyResponse.json();
+
+      if (!verifyResponse.ok) {
+        throw new Error(verified.error || "Verification failed.");
+      }
+    }
+
+    message.textContent = "Payment request sent. Approve the prompt on your phone.";
+
+    for (let i = 0; i < 60; i++) {
+      await new Promise(resolve => setTimeout(resolve, 5000));
+
+      const statusResponse = await fetch(
+        ZENPAY_API + "/api/payments/" +
+        encodeURIComponent(reference)
+      );
+
+      const status = await statusResponse.json();
+
+      if (status.status === "paid") {
+        message.textContent = "Payment successful! Reference: " + reference;
+        return;
+      }
+
+      if (status.status === "failed") {
+        message.textContent = "Payment failed. Please try again.";
+        return;
+      }
+    }
+
+    message.textContent = "Payment is still pending. Check your payment status later.";
+
+  } catch (error) {
+    message.textContent = error.message || "Unable to connect to ZENPAY.";
+  }
+}
 </script>
  
 </body>
