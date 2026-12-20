@@ -257,7 +257,41 @@ top:39%;
 .spin-actions button:disabled{opacity:.55;cursor:not-allowed}
 .spin-result{font-size:14px;margin:8px 0;min-height:24px;text-align:center;font-weight:bold}
 .spin-note{text-align:center;color:#f0d3bd;font-size:10px;padding:5px}
-/* AVIATOR GAME DESIGN */
+
+ /* FULL SCREEN AVIATOR MODE */
+body.aviator-active{
+  padding-bottom:0!important;
+  overflow:hidden;
+}
+
+body.aviator-active header,
+body.aviator-active .banner-row,
+body.aviator-active .tabs,
+body.aviator-active .bottom-nav,
+body.aviator-active .footer{
+  display:none!important;
+}
+
+body.aviator-active main{
+  padding:0!important;
+  margin:0!important;
+}
+
+body.aviator-active #aviator{
+  display:block!important;
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  overflow-y:auto;
+  padding:env(safe-area-inset-top) 8px env(safe-area-inset-bottom);
+  background:#090b10;
+}
+
+body.aviator-active .aviator-screen{
+  min-height:100%;
+  border-radius:0;
+}
+ /* AVIATOR GAME DESIGN */
 #aviator{
   background:#090b10;
   color:#fff;
@@ -1290,8 +1324,8 @@ function showPage(id){
  if(!page)return;
 
 
- document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
- page.classList.remove('hidden');
+document.body.classList.toggle('spin-active',id==='spin');
+document.body.classList.toggle('aviator-active',id==='aviator');
 
  document.body.classList.toggle('spin-active',id==='spin');
 
