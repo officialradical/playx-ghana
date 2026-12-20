@@ -853,7 +853,22 @@ placeholder="024XXXXXXX">
 <section id="account" class="hidden">
 <h2>PLAYX GHANA ACCOUNT</h2>
 
-<div id="authPanel" class="card">
+ 
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
+  <button class="primary" onclick="showAuthForm('signup')">SIGN UP</button>
+  <button class="secondary" onclick="showAuthForm('login')">LOG IN</button>
+</div>
+
+<div id="loginPanel" class="card hidden">
+  <h3>LOG IN</h3>
+  <label>Phone Number</label>
+  <input id="loginPhone" type="tel" placeholder="024XXXXXXX">
+  <label>Password</label>
+  <input id="loginPassword" type="password" placeholder="Enter password">
+  <button class="primary" onclick="loginWithPhone()">LOG IN</button>
+  <p id="loginMessage" class="green"></p>
+</div>
+ <div id="authPanel" class="card">
 <p class="muted">Create an account or log in with your Gmail address.</p>
 
 <label>Username</label>
@@ -1780,6 +1795,18 @@ document.addEventListener('visibilitychange',()=>{
 });
 
 /* SUPABASE AUTH */
+ function showAuthForm(mode){
+  const auth = document.getElementById('authPanel');
+  const login = document.getElementById('loginPanel');
+
+  if(mode === 'login'){
+    auth.classList.add('hidden');
+    login.classList.remove('hidden');
+  }else{
+    login.classList.add('hidden');
+    auth.classList.remove('hidden');
+  }
+}
 const playxAuth=window.supabase.createClient(
  SUPABASE_URL,
  SUPABASE_PUBLISHABLE_KEY
@@ -1916,7 +1943,7 @@ async function submitPracticeWithdrawal() {
 function showLoggedOut(){
  playxCurrentUser=null;
  serverBalance = null;
-
+$('loginPanel').classList.add('hidden');
  $('loggedPanel').classList.add('hidden');
  $('authPanel').classList.remove('hidden');
 
