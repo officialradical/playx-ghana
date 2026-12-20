@@ -639,7 +639,9 @@ scroll-snap-type: x mandatory;
 <h2>Spin da' Bottle</h2>
 </div>
 <div class="spin-balance">▱ <span id="spinBalance">GH₵100.00</span></div>
-<a class="spin-add" href="https://pos.moolre.com/uHdayvFRc6SI9PpDEl0rWK1Ao7NO43" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;text-decoration:none;">+ Add Money</a>
+<button class="spin-add" onclick="showPage('deposit')">
+  + Add Money
+</button>
 <div class="spin-board">
 <div class="orb-label orb-up">UP</div>
 <div class="orb-label orb-down">DOWN</div>
@@ -760,9 +762,29 @@ scroll-snap-type: x mandatory;
 </div>
 <div class="card">
 <h3>Payment Information</h3>
-<p class="muted">Click the button below to open the Moolre payment page.</p>
-<a class="primary" style="display:block;text-align:center;text-decoration:none" href="https://pos.moolre.com/uHdayvFRc6SI9PpDEl0rWK1Ao7NO43" target="_blank" rel="noopener noreferrer">OPEN MOOLRE PAYMENT PAGE</a>
-<p class="muted">Payments through this link are not currently connected to your PLAYX wallet balance.</p>
+<p class="muted">Pay securely through ZENPAY using Mobile Money.</p>
+
+<label>Amount (GH₵)</label>
+<input id="zenpayAmount" type="number" min="0.01"
+step="0.01" placeholder="Enter amount">
+
+<label>MoMo Number</label>
+<input id="zenpayPhone" type="tel"
+placeholder="024XXXXXXX">
+
+<label>Mobile Money Network</label>
+<select id="zenpayNetwork">
+  <option value="">Choose network</option>
+  <option value="MTN">MTN</option>
+  <option value="TELECEL">TELECEL</option>
+  <option value="AT">AT</option>
+</select>
+
+<button class="primary" onclick="submitZenpayPayment()">
+  PAY WITH ZENPAY
+</button>
+
+<p id="zenpayMessage" class="muted"></p>
 </div>
 <button class="secondary" onclick="showPage('wallet')">← Back to wallet</button>
 </section>
