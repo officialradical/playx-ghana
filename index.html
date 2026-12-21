@@ -1406,6 +1406,7 @@ Play, Explore and Enjoy!
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
+ const ZENPAY_API = "https://flowpay-api-97c2.onrender.com";
 const $=id=>document.getElementById(id);
 
 const SUPABASE_URL='https://ubonlsxijphlbgdrqlqb.supabase.co';
@@ -2774,7 +2775,7 @@ if (promoSlider && !promoSlider.dataset.started) {
 });
 }
 
-const ZENPAY_API = "https://flowpay-api-97c2.onrender.com";
+
 async function submitZenpayPayment() {
   const amount = Number($("zenpayAmount").value);
   const payer = $("zenpayPhone").value.trim().replace(/\s/g, "");
