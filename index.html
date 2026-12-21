@@ -2922,30 +2922,34 @@ renderWallet();
 renderSportsSlip();
 renderSavedSportsSelections();
 
- // PLAYX GHANA AUTO SLIDER
+ 
+// PLAYX GHANA AUTO SLIDER
 const promoSlider = document.getElementById('promoSlider');
 
 if (promoSlider && !promoSlider.dataset.started) {
   promoSlider.dataset.started = 'true';
 
+  const promoSlides = promoSlider.querySelectorAll('.promo-track img');
   let promoIndex = 0;
-  const promoSlides = promoSlider.querySelectorAll('img');
 
-  setInterval(() => {
-    promoIndex = (promoIndex + 1) % promoSlides.length;
+  if (promoSlides.length > 1) {
+    setInterval(() => {
+      promoIndex = (promoIndex + 1) % promoSlides.length;
 
-    promoSlider.scrollTo({
-      left: promoIndex * promoSlider.clientWidth,
-      behavior: 'smooth'
+      promoSlider.scrollTo({
+        left: promoSlides[promoIndex].offsetLeft,
+        behavior: 'smooth'
+      });
+    }, 5000);
+
+    promoSlider.addEventListener('scroll', () => {
+      promoIndex = Math.round(
+        promoSlider.scrollLeft / promoSlider.clientWidth
+      );
     });
-  }, 5000);
-
-  promoSlider.addEventListener('scroll', () => {
-  promoIndex = Math.round(
-    promoSlider.scrollLeft / promoSlider.clientWidth
-  );
-});
+  }
 }
+
 
 
 async function submitZenpayPayment() {
