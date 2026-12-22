@@ -310,6 +310,16 @@ body.aviator-active .aviator-screen{
   min-height:100%;
   border-radius:0;
 }
+ /* AVIATOR MAINTENANCE MODE */
+#aviator.aviator-maintenance .aviator-screen {
+  display: none !important;
+}
+
+.aviator-maintenance-card {
+  text-align: center;
+  padding: 28px 20px;
+  margin: 20px 0;
+}
  /* AVIATOR GAME DESIGN */
 #aviator{
   background:#090b10;
@@ -1175,7 +1185,7 @@ textarea {
 <div class="grid">
  <div class="tile aviator-tile" onclick="showPage('aviator')">
   <div class="aviator-tile-plane">✈</div>
-  <span class="aviator-new">NEW</span>
+  <span class="aviator-new">MAINTENANCE</span>
   <b>Aviator</b>
   <span class="aviator-arrow">›</span>
 </div>
@@ -1186,8 +1196,17 @@ textarea {
 <div class="tile" onclick="showPage('penalty')"><img src="./penalty-shootout.jpg" class="game-logo" alt="Penalty Shootout"><b>Penalty Shootout</b></div>
 </div>
 </section>
+
 <!-- AVIATOR -->
-<section id="aviator" class="hidden">
+<section id="aviator" class="hidden aviator-maintenance">
+  <div class="card aviator-maintenance-card">
+    <h2>✈ Aviator</h2>
+    <h3>Temporarily Unavailable</h3>
+    <p>Aviator is currently under maintenance. Please check back later.</p>
+    <button class="primary" onclick="showPage('games')">
+      ← Back to Games
+    </button>
+  </div>
   <div class="aviator-screen">
 
     <div class="aviator-header">
