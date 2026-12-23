@@ -2518,19 +2518,31 @@ async function loadPracticeBalance(user){
 
   if(error){
     console.error('Could not load practice balance:',error.message);
-    alert('Could not load your practice balance. Please try again.');
+
+    $('accountWalletBalance').textContent = 'Unavailable';
+    $('headerBalance').textContent = 'Unavailable';
+    $('walletBalance').textContent = 'Unavailable';
+    $('spinBalance').textContent = 'Unavailable';
+
+    alert('Could not load your wallet balance. Please refresh and try again.');
     return;
   }
 
-  serverBalance = Number(data);
+  const actualBalance = Number(data);
 
-  if(!Number.isFinite(serverBalance)){
-    console.error('Invalid practice balance returned.');
+  if(!Number.isFinite(actualBalance) || actualBalance < 0){
+    console.error('Invalid practice balance returned:',data);
     return;
   }
 
-  credits = Math.max(0,serverBalance);
-  localStorage.setItem('playxPracticeCredits',String(credits));
+  serverBalance = actualBalance;
+  credits = actualBalance;
+
+  localStorage.setItem(
+    'playxPracticeCredits',
+    String(actualBalance)
+  );
+
   renderWallet();
 }
 
@@ -2561,8 +2573,12 @@ function showLoggedUser(user){
  $('headerUsername').classList.remove('hidden');
  $('headerBalance').classList.remove('hidden');
 
- renderWallet();
- loadPracticeBalance(user);
+ $('accountWalletBalance').textContent = 'Loading...';
+$('headerBalance').textContent = 'Loading...';
+$('walletBalance').textContent = 'Loading...';
+$('spinBalance').textContent = 'Loading...';
+
+loadPracticeBalance(user);
 }
 
 /* PRACTICE WITHDRAWAL FORM */
