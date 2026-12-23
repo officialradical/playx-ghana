@@ -1495,19 +1495,19 @@ placeholder="024XXXXXXX">
 
     <label>Amount (GH₵)</label>
     <input
-      id="withdrawAmount"
-      type="number"
-      min="1"
-      max="10000"
-      placeholder="Enter amount"
-    >
+  id="withdrawAmount"
+  type="number"
+  min="500"
+  max="10000"
+  placeholder="Enter amount"
+>
 
     <div class="grid">
-      <button class="secondary" onclick="setWithdrawAmount(20)">GH₵20</button>
-      <button class="secondary" onclick="setWithdrawAmount(50)">GH₵50</button>
-      <button class="secondary" onclick="setWithdrawAmount(100)">GH₵100</button>
-      <button class="secondary" onclick="setWithdrawAmount(200)">GH₵200</button>
-    </div>
+  <button class="secondary" onclick="setWithdrawAmount(500)">GH₵500</button>
+  <button class="secondary" onclick="setWithdrawAmount(1000)">GH₵1,000</button>
+  <button class="secondary" onclick="setWithdrawAmount(2000)">GH₵2,000</button>
+  <button class="secondary" onclick="setWithdrawAmount(5000)">GH₵5,000</button>
+</div>
 
     <button class="primary" onclick="submitPracticeWithdrawal()">
       SUBMIT WITHDRAWAL REQUEST
@@ -2599,10 +2599,11 @@ async function submitPracticeWithdrawal() {
     return;
   }
 
-  if (!Number.isFinite(amount) || amount < 1 || amount > 10000) {
-    'Minimum withdrawal: GH₵500.'
-    return;
-  }
+  if (!Number.isFinite(amount) || amount < 500 || amount > 10000) {
+  $('withdrawMessage').textContent =
+    'Minimum withdrawal is GH₵500.';
+  return;
+}
 
   $('withdrawMessage').textContent = 'Submitting request...';
 
