@@ -2579,11 +2579,10 @@ function showLoggedUser(user){
  $('headerUsername').textContent=username;
  $('headerUsername').classList.remove('hidden');
  $('headerBalance').classList.remove('hidden');
+credits = 0;
+serverBalance = null;
+renderWallet();
 
- $('accountWalletBalance').textContent = 'Loading...';
-$('headerBalance').textContent = 'Loading...';
-$('walletBalance').textContent = 'Loading...';
-$('spinBalance').textContent = 'Loading...';
 
 loadPracticeBalance(user);
 }
