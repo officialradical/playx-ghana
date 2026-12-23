@@ -2512,38 +2512,45 @@ const playxAuth=window.supabase.createClient(
 async function loadPracticeBalance(user){
   if(!user) return;
 
-  const {data,error} = await playxAuth.rpc(
-    'playx_get_practice_balance'
-  );
+  try {
+    console.log('Loading wallet for:', user.id);
 
-  if(error){
-    console.error('Could not load practice balance:',error.message);
+    const {data,error} = await playxAuth.rpc(
+      'playx_get_practice_balance'
+    );
+
+    if(error){
+      throw error;
+    }
+
+    const actualBalance = Number(data);
+
+    if(!Number.isFinite(actualBalance) || actualBalance < 0){
+      throw new Error('Invalid wallet balance returned: ' + data);
+    }
+
+    serverBalance = actualBalance;
+    credits = actualBalance;
+
+    localStorage.setItem(
+      'playxPracticeCredits',
+      String(actualBalance)
+    );
+
+    renderWallet();
+
+    console.log('Wallet loaded successfully:', actualBalance);
+
+  } catch(error) {
+    console.error('WALLET LOADING ERROR:', error);
 
     $('accountWalletBalance').textContent = 'Unavailable';
     $('headerBalance').textContent = 'Unavailable';
     $('walletBalance').textContent = 'Unavailable';
     $('spinBalance').textContent = 'Unavailable';
 
-    alert('Could not load your wallet balance. Please refresh and try again.');
-    return;
+    alert('Wallet loading failed: ' + (error.message || error));
   }
-
-  const actualBalance = Number(data);
-
-  if(!Number.isFinite(actualBalance) || actualBalance < 0){
-    console.error('Invalid practice balance returned:',data);
-    return;
-  }
-
-  serverBalance = actualBalance;
-  credits = actualBalance;
-
-  localStorage.setItem(
-    'playxPracticeCredits',
-    String(actualBalance)
-  );
-
-  renderWallet();
 }
 
 
