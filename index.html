@@ -2956,11 +2956,13 @@ async function logoutUser(){
 
 /* AUTH SESSION */
 playxAuth.auth.onAuthStateChange((event,session)=>{
- if(session&&session.user){
-  showLoggedUser(session.user);
- }else{
-  showLoggedOut();
- }
+ setTimeout(()=>{
+  if(session&&session.user){
+   showLoggedUser(session.user);
+  }else{
+   showLoggedOut();
+  }
+ },0);
 });
 
 playxAuth.auth.getSession().then(({data,error})=>{
