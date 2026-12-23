@@ -2600,7 +2600,7 @@ async function submitPracticeWithdrawal() {
   }
 
   if (!Number.isFinite(amount) || amount < 1 || amount > 10000) {
-    $('withdrawMessage').textContent = 'Enter an amount between GH₵1 and GH₵10,000.';
+    'Minimum withdrawal: GH₵500.'
     return;
   }
 
