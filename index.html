@@ -2599,19 +2599,24 @@ async function loadPracticeBalance(user){
   walletLoadingUserId = user.id;
 
   try {
-    // The RPC uses the authenticated Supabase session automatically.
-    // Do not call auth.getSession() here: this function can be started by
-    // onAuthStateChange, where another auth call can stall wallet loading.
-    const {data,error} = await playxAuth.rpc(
-      'playx_get_practice_balance'
-    );
+    // Read the signed-in customer's own wallet row directly.
+    // This avoids showing a stale/default value when the RPC response is delayed.
+    const {data:walletRow,error:walletError} = await playxAuth
+      .from('playx_practice_wallets')
+      .select('balance')
+      .eq('user_id',user.id)
+      .maybeSingle();
 
-    if(error) throw error;
+    if(walletError) throw walletError;
 
     // Ignore a late response if a different customer has logged in.
     if(playxCurrentUser?.id !== user.id) return;
 
-    const actualBalance = Number(data);
+    if(!walletRow){
+      throw new Error('No wallet record exists for this customer yet.');
+    }
+
+    const actualBalance = Number(walletRow.balance);
     if(!Number.isFinite(actualBalance) || actualBalance < 0){
       throw new Error('Invalid wallet balance returned.');
     }
