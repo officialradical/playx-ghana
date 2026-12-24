@@ -3227,7 +3227,10 @@ async function submitZenpayPayment() {
   try {
     const response = await fetch(ZENPAY_API + "/api/payments", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + (await playxAuth.auth.getSession()).data.session.access_token
+      },
       body: JSON.stringify({
         amount,
         payer,
@@ -3286,7 +3289,8 @@ async function submitZenpayPayment() {
       const status = await statusResponse.json();
 
       if (status.status === "paid") {
-        message.textContent = "Payment successful! Reference: " + reference;
+        await loadRealWalletBalance(playxCurrentUser);
+        message.textContent = "Payment successful! GH₵ " + Number(status.amount).toFixed(2) + " has been added to your wallet. Reference: " + reference;
         return;
       }
 
