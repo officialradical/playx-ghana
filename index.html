@@ -1653,9 +1653,11 @@ function renderWallet(){
  const practiceBalanceText = fmt(credits);
  const realBalanceText = fmt(realWalletBalance);
 
- // Game and sports practice credits remain separate from deposited funds.
+ // Show the same deposited wallet balance in the Spin Da' Bottle header.
+ // This is display-only: game stakes still use the separate practice wallet
+ // until secure real-money game settlement is implemented.
  const spinBalanceEl = $('spinBalance');
- if(spinBalanceEl) spinBalanceEl.textContent = practiceBalanceText;
+ if(spinBalanceEl) spinBalanceEl.textContent = realBalanceText;
 
  const sportsAvailableEl = $('sportsAvailable');
  if(sportsAvailableEl) sportsAvailableEl.textContent = practiceBalanceText;
