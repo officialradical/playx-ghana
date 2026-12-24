@@ -2095,30 +2095,45 @@ function stopSpinMusic(){
  buttons.forEach(b=>b.disabled=true);
  $('spinResult').textContent='Bottle spinning...';
 
+ const startRotation=Number(bottle.dataset.rotation||0);
+ const spinStarted=Date.now();
+ let liveSpin=null;
+ let finishTimer=null;
+
+ // Start the bottle moving on the same tap, without waiting for the server.
+ liveSpin=bottle.animate(
+  [
+   {transform:'rotate('+startRotation+'deg)'},
+   {transform:'rotate('+(startRotation+360)+'deg)'}
+  ],
+  {duration:520,easing:'linear',iterations:Infinity}
+ );
+
  try{
-  // Restore yesterday's original CSS-transition roll while keeping
-  // today's secure real-wallet result from the server.
   const result=await playRealWalletGame('spin',choice,stake);
   if(!document.body.classList.contains('spin-active'))return;
 
   const outcome=result.outcome;
   const angle={UP:270,MIDDLE:0,DOWN:90}[outcome];
-  const currentRotation=Number(bottle.dataset.rotation||0);
-  const currentAngle=((currentRotation%360)+360)%360;
-  const extraTurns=5*360;
-  const adjustment=((angle-currentAngle+360)%360);
-  const next=currentRotation+extraTurns+adjustment;
+
+  // Preserve the exact forward rotation already made while the result loaded.
+  const elapsed=Date.now()-spinStarted;
+  const liveRotation=startRotation+(elapsed/520)*360;
+  liveSpin.cancel();
+  bottle.style.transition='none';
+  bottle.style.transform='rotate('+liveRotation+'deg)';
+  void bottle.offsetWidth;
+
+  // Continue with the familiar five-turn roll and land in the server result.
+  const liveAngle=((liveRotation%360)+360)%360;
+  const adjustment=((angle-liveAngle+360)%360);
+  const next=liveRotation+(5*360)+adjustment;
 
   let finished=false;
-  let fallbackTimer;
-  const onEnd=e=>{
-   if(e.target!==bottle||e.propertyName!=='transform'||finished)return;
-   finishSpin();
-  };
   const finishSpin=()=>{
    if(finished)return;
    finished=true;
-   clearTimeout(fallbackTimer);
+   clearTimeout(finishTimer);
    bottle.removeEventListener('transitionend',onEnd);
    bottle.dataset.rotation=String(next);
    stopSpinMusic();
@@ -2129,11 +2144,15 @@ function stopSpinMusic(){
    spinning=false;
    buttons.forEach(b=>b.disabled=false);
   };
-
+  const onEnd=e=>{
+   if(e.target===bottle&&e.propertyName==='transform')finishSpin();
+  };
   bottle.addEventListener('transitionend',onEnd);
+  bottle.style.transition='transform 3s cubic-bezier(.12,.7,.15,1)';
   bottle.style.transform='rotate('+next+'deg)';
-  fallbackTimer=setTimeout(finishSpin,3200);
+  finishTimer=setTimeout(finishSpin,3200);
  }catch(error){
+  if(liveSpin)liveSpin.cancel();
   stopSpinMusic();
   $('spinResult').textContent=error.message;
   if(document.body.classList.contains('spin-active'))alert(error.message);
