@@ -2520,6 +2520,16 @@ async function loadPracticeBalance(user){
   walletLoadingUserId = user.id;
 
   try {
+    const {data:sessionData,error:sessionError} =
+      await playxAuth.auth.getSession();
+
+    if(sessionError) throw sessionError;
+
+    const sessionUser = sessionData.session?.user;
+    if(!sessionUser || sessionUser.id !== user.id){
+      throw new Error('Your login session is not ready. Please log in again.');
+    }
+
     const {data,error} = await playxAuth.rpc(
       'playx_get_practice_balance'
     );
@@ -2527,26 +2537,20 @@ async function loadPracticeBalance(user){
     if(error) throw error;
 
     const actualBalance = Number(data);
-
     if(!Number.isFinite(actualBalance) || actualBalance < 0){
       throw new Error('Invalid wallet balance returned.');
     }
 
     serverBalance = actualBalance;
     credits = actualBalance;
-
-    localStorage.setItem(
-      'playxPracticeCredits',
-      String(actualBalance)
-    );
-
+    localStorage.setItem('playxPracticeCredits',String(actualBalance));
     renderWallet();
 
   } catch(error) {
     console.error('WALLET LOADING ERROR:', error);
     alert('Wallet loading failed: ' + (error.message || error));
   } finally {
-    walletLoadingUserId = null;
+    if(walletLoadingUserId === user.id) walletLoadingUserId = null;
   }
 }
 
@@ -2580,11 +2584,7 @@ function showLoggedUser(user){
  $('headerUsername').textContent=username;
  $('headerUsername').classList.remove('hidden');
  $('headerBalance').classList.remove('hidden');
-credits = 0;
-serverBalance = null;
 renderWallet();
-
-
 loadPracticeBalance(user);
 }
 
