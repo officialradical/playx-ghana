@@ -2597,53 +2597,75 @@ const playxAuth=window.supabase.createClient(
 
 
 
+let walletLoadPromise = null;
+let walletLoadPromiseUserId = null;
+
 async function loadPracticeBalance(user){
-  if(!user) return;
-  if(playxCurrentUser?.id !== user.id) return;
-  if(walletLoadingUserId === user.id) return;
+  if(!user || playxCurrentUser?.id !== user.id) return;
+
+  // Reuse an in-flight request so auth restoration cannot start competing reads.
+  if(walletLoadPromise && walletLoadPromiseUserId === user.id){
+    return walletLoadPromise;
+  }
 
   walletLoadingUserId = user.id;
+  walletLoadPromiseUserId = user.id;
 
-  try {
-    // A failed earlier game write must never block a fresh database balance read.
-    await Promise.resolve(walletWriteQueue).catch(error=>{
-      console.error('Previous wallet write failed:',error);
-    });
-    if(playxCurrentUser?.id !== user.id) return;
+  walletLoadPromise = (async()=>{
+    try {
+      // Confirm Supabase has restored the same customer's session before reading.
+      const {data:sessionData,error:sessionError} = await playxAuth.auth.getSession();
+      if(sessionError) throw sessionError;
+      if(playxCurrentUser?.id !== user.id) return;
 
-    // Read the signed-in customer's authoritative balance from Supabase.
-    const {data,error} = await playxAuth.rpc('playx_get_practice_balance');
-    if(error) throw error;
-    if(playxCurrentUser?.id !== user.id) return;
+      const sessionUserId = sessionData.session?.user?.id;
+      if(sessionUserId !== user.id){
+        throw new Error('The signed-in session is not ready for this account. Please wait and try again.');
+      }
 
-    const actualBalance = Number(data);
-    if(!Number.isFinite(actualBalance) || actualBalance < 0){
-      throw new Error('Invalid wallet balance returned.');
+      // Read the balance for auth.uid(); the RPC is the authoritative wallet source.
+      const {data,error} = await playxAuth.rpc('playx_get_practice_balance');
+      if(error) throw error;
+      if(playxCurrentUser?.id !== user.id) return;
+
+      const actualBalance = Number(data);
+      if(!Number.isFinite(actualBalance) || actualBalance < 0){
+        throw new Error('Supabase returned an invalid wallet balance.');
+      }
+
+      serverBalance = actualBalance;
+      credits = actualBalance;
+      localStorage.setItem('playxPracticeCredits',String(actualBalance));
+      renderWallet();
+    } catch(error) {
+      console.error('WALLET LOADING ERROR:', error);
+      console.error('Could not load the authenticated wallet balance:', error.message || error);
+      // Keep the last displayed value; never replace a real balance with GH₵0.00 on a read error.
+    } finally {
+      if(walletLoadingUserId === user.id) walletLoadingUserId = null;
+      if(walletLoadPromiseUserId === user.id){
+        walletLoadPromise = null;
+        walletLoadPromiseUserId = null;
+      }
     }
+  })();
 
-    serverBalance = actualBalance;
-    credits = actualBalance;
-    localStorage.setItem('playxPracticeCredits',String(actualBalance));
-    renderWallet();
-
-  } catch(error) {
-    console.error('WALLET LOADING ERROR:', error);
-    console.error('Could not load the authenticated wallet balance:', error.message || error);
-  } finally {
-    if(walletLoadingUserId === user.id) walletLoadingUserId = null;
-  }
+  return walletLoadPromise;
 }
-
-
- 
 
 function showLoggedUser(user){
  if(!user)return;
 
- if(
-   playxCurrentUser?.id === user.id &&
-   (serverBalance !== null || walletLoadingUserId === user.id)
- ) return;
+ const sameUser = playxCurrentUser?.id === user.id;
+ if(sameUser && (serverBalance !== null || walletLoadingUserId === user.id)) return;
+
+ // Only clear the display when switching to a different customer.
+ if(!sameUser){
+   credits = 0;
+   serverBalance = null;
+   localStorage.setItem('playxPracticeCredits','0');
+   renderWallet();
+ }
 
  playxCurrentUser=user;
  loadWithdrawPhone();
@@ -2665,12 +2687,6 @@ function showLoggedUser(user){
  $('headerUsername').classList.remove('hidden');
  $('headerBalance').classList.remove('hidden');
 
- // Clear cached balance from any previously signed-in customer.
- // The authenticated balance is loaded immediately below from Supabase.
- credits = 0;
- serverBalance = null;
- localStorage.setItem('playxPracticeCredits','0');
- renderWallet();
  watchCustomerWallet(user);
  loadPracticeBalance(user);
  startWalletPolling(user);
