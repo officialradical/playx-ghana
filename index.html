@@ -2597,8 +2597,14 @@ function showLoggedUser(user){
  $('headerUsername').textContent=username;
  $('headerUsername').classList.remove('hidden');
  $('headerBalance').classList.remove('hidden');
-renderWallet();
-loadPracticeBalance(user);
+
+ // Clear cached balance from any previously signed-in customer.
+ // The authenticated balance is loaded immediately below from Supabase.
+ credits = 0;
+ serverBalance = null;
+ localStorage.setItem('playxPracticeCredits','0');
+ renderWallet();
+ loadPracticeBalance(user);
 }
 
 /* PRACTICE WITHDRAWAL FORM */
