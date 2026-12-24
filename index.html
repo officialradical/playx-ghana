@@ -2975,18 +2975,32 @@ async function logoutUser(){
 }
 
 /* AUTH SESSION */
+let authSessionReady = false;
+
 playxAuth.auth.onAuthStateChange((event,session)=>{
- setTimeout(()=>{
-  if(session&&session.user){
-   showLoggedUser(session.user);
-  }else{
-   showLoggedOut();
-  }
- },0);
+ if(session?.user){
+  authSessionReady = true;
+  showLoggedUser(session.user);
+  return;
+ }
+
+ // Do not treat a temporary/initial empty session event as a logout.
+ // Only an explicit sign-out should immediately show the login screen.
+ if(event === 'SIGNED_OUT'){
+  authSessionReady = true;
+  showLoggedOut();
+ }
 });
 
 playxAuth.auth.getSession().then(({data,error})=>{
- if(!error&&data.session){
+ if(error){
+  console.error('Could not restore login session:',error.message);
+  return;
+ }
+
+ authSessionReady = true;
+
+ if(data.session?.user){
   showLoggedUser(data.session.user);
  }else{
   showLoggedOut();
