@@ -1659,6 +1659,7 @@ function renderWallet(){
 }
 
 let serverBalance = null;
+let walletLoadingUserId = null;
 let walletWriteQueue = Promise.resolve();
 
 async function persist(){
@@ -2514,22 +2515,21 @@ const playxAuth=window.supabase.createClient(
 
 async function loadPracticeBalance(user){
   if(!user) return;
+  if(walletLoadingUserId === user.id) return;
+
+  walletLoadingUserId = user.id;
 
   try {
-    console.log('Loading wallet for:', user.id);
-
     const {data,error} = await playxAuth.rpc(
       'playx_get_practice_balance'
     );
 
-    if(error){
-      throw error;
-    }
+    if(error) throw error;
 
     const actualBalance = Number(data);
 
     if(!Number.isFinite(actualBalance) || actualBalance < 0){
-      throw new Error('Invalid wallet balance returned: ' + data);
+      throw new Error('Invalid wallet balance returned.');
     }
 
     serverBalance = actualBalance;
@@ -2542,26 +2542,24 @@ async function loadPracticeBalance(user){
 
     renderWallet();
 
-    console.log('Wallet loaded successfully:', actualBalance);
-
   } catch(error) {
     console.error('WALLET LOADING ERROR:', error);
-
-    $('accountWalletBalance').textContent = 'Unavailable';
-    $('headerBalance').textContent = 'Unavailable';
-    $('walletBalance').textContent = 'Unavailable';
-    $('spinBalance').textContent = 'Unavailable';
-
     alert('Wallet loading failed: ' + (error.message || error));
+  } finally {
+    walletLoadingUserId = null;
   }
 }
-
 
 
  
 
 function showLoggedUser(user){
  if(!user)return;
+
+ if(
+   playxCurrentUser?.id === user.id &&
+   (serverBalance !== null || walletLoadingUserId === user.id)
+ ) return;
 
  playxCurrentUser=user;
  loadWithdrawPhone();
