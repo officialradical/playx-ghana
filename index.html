@@ -2100,7 +2100,7 @@ function stopSpinMusic(){
 
   // Let the roll finish cleanly, without a slow-motion ending.
   const elapsed=Date.now()-spinStarted;
-  const remaining=Math.max(0,3200-elapsed);
+  const remaining=Math.max(0,2000-elapsed);
   if(remaining) await new Promise(resolve=>setTimeout(resolve,remaining));
   if(!document.body.classList.contains('spin-active')) return;
 
