@@ -257,7 +257,7 @@ top:39%;
  background-size:contain;
  transform-origin:50% 50%;
  transform:rotate(0deg);
- transition:transform 2.8s cubic-bezier(.12,.7,.15,1);
+ transition:transform 3s cubic-bezier(.12,.7,.15,1);
  filter:drop-shadow(0 5px 4px #251407);
 }
 .spin-caption{text-align:center;color:#e1c7b2;font-size:11px;font-weight:bold}
@@ -2078,67 +2078,50 @@ function stopSpinMusic(){
  const bottle=$('bottle');
  const buttons=document.querySelectorAll('.spin-actions button');
  buttons.forEach(b=>b.disabled=true);
- $('spinResult').textContent='Spinning...';
-
- const current=Number(bottle.dataset.rotation||0);
- const spinStarted=Date.now();
- let liveSpin=null;
- let settle=null;
+ $('spinResult').textContent='Bottle spinning...';
 
  try{
-  // Start the roll immediately, just like the reference video.
-  liveSpin=bottle.animate(
-   [
-    {transform:'rotate('+current+'deg)'},
-    {transform:'rotate('+(current+360)+'deg)'}
-   ],
-   {duration:520,easing:'linear',iterations:Infinity}
-  );
-
+  // Restore yesterday's original CSS-transition roll while keeping
+  // today's secure real-wallet result from the server.
   const result=await playRealWalletGame('spin',choice,stake);
-  if(!document.body.classList.contains('spin-active')) return;
+  if(!document.body.classList.contains('spin-active'))return;
 
-  // Track the full rotation angle from elapsed time, not a normalized
-  // matrix angle. This prevents a backwards jump when the animation is cancelled.
-  const elapsed=Date.now()-spinStarted;
-  const remaining=Math.max(0,2000-elapsed);
-  const liveAngle=current+(elapsed/520)*360;
   const outcome=result.outcome;
-  const angle={UP:-90,MIDDLE:0,DOWN:90}[outcome];
-  const normalized=((liveAngle%360)+360)%360;
-  const finalRotation=liveAngle+((angle-normalized+360)%360);
+  const angle={UP:270,MIDDLE:0,DOWN:90}[outcome];
+  const currentRotation=Number(bottle.dataset.rotation||0);
+  const currentAngle=((currentRotation%360)+360)%360;
+  const extraTurns=5*360;
+  const adjustment=((angle-currentAngle+360)%360);
+  const next=currentRotation+extraTurns+adjustment;
 
-  // Disable the CSS transition before replacing the live animation frame.
-  bottle.style.transition='none';
-  liveSpin.cancel();
-  bottle.style.transform='rotate('+liveAngle+'deg)';
-  void bottle.offsetWidth;
+  let finished=false;
+  let fallbackTimer;
+  const onEnd=e=>{
+   if(e.target!==bottle||e.propertyName!=='transform'||finished)return;
+   finishSpin();
+  };
+  const finishSpin=()=>{
+   if(finished)return;
+   finished=true;
+   clearTimeout(fallbackTimer);
+   bottle.removeEventListener('transitionend',onEnd);
+   bottle.dataset.rotation=String(next);
+   stopSpinMusic();
+   $('spinResult').textContent=result.won?
+    'YOU WIN! You chose '+choice+' · Bottle landed on '+outcome+' · +'+fmt(result.payout):
+    'NOT THIS TIME · You chose '+choice+' · Bottle landed on '+outcome+' · -'+fmt(stake);
+   if(result.won){showWinnerNotification('Spin Da Bottle',result.payout);showWinPopup();}
+   spinning=false;
+   buttons.forEach(b=>b.disabled=false);
+  };
 
-  // Continue forward only, with a short clean finish; never reverse.
-  settle=bottle.animate(
-   [
-    {transform:'rotate('+liveAngle+'deg)'},
-    {transform:'rotate('+finalRotation+'deg)'}
-   ],
-   {duration:Math.max(160,Math.min(remaining||260,650)),easing:'linear',fill:'forwards'}
-  );
-  await settle.finished;
-  bottle.dataset.rotation=String(finalRotation);
-  bottle.style.transform='rotate('+finalRotation+'deg)';
-  settle.cancel();
-
-  // Reveal UP / DOWN / MIDDLE only after the bottle has stopped.
-  $('spinResult').textContent=result.won?
-   'YOU WIN! You chose '+choice+' · Bottle landed on '+outcome+' · +'+fmt(result.payout):
-   'NOT THIS TIME · You chose '+choice+' · Bottle landed on '+outcome+' · -'+fmt(stake);
-  if(result.won){showWinnerNotification('Spin Da Bottle',result.payout);showWinPopup();}
+  bottle.addEventListener('transitionend',onEnd);
+  bottle.style.transform='rotate('+next+'deg)';
+  fallbackTimer=setTimeout(finishSpin,3200);
  }catch(error){
-  $('spinResult').textContent=error.message;
-  if(document.body.classList.contains('spin-active')) alert(error.message);
- }finally{
-  if(liveSpin)liveSpin.cancel();
-  if(settle)settle.cancel();
   stopSpinMusic();
+  $('spinResult').textContent=error.message;
+  if(document.body.classList.contains('spin-active'))alert(error.message);
   spinning=false;
   buttons.forEach(b=>b.disabled=false);
  }
