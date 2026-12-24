@@ -2080,7 +2080,18 @@ function stopSpinMusic(){
  const bottle=$('bottle');
  const buttons=document.querySelectorAll('.spin-actions button');
  buttons.forEach(b=>b.disabled=true);
- $('spinResult').textContent='Checking wallet and spinning...';
+ $('spinResult').textContent='Spinning...';
+ const currentRotation=Number(bottle.dataset.rotation||0);
+
+ // Start the bottle moving immediately while the wallet result is checked.
+ const continuousSpin=bottle.animate(
+  [
+   {transform:'rotate('+currentRotation+'deg)'},
+   {transform:'rotate('+(currentRotation+360)+'deg)'}
+  ],
+  {duration:900,easing:'linear',iterations:Infinity}
+ );
+
  try{
   const result=await playRealWalletGame('spin',choice,stake);
 
@@ -2089,29 +2100,26 @@ function stopSpinMusic(){
 
   const outcome=result.outcome;
   const angle={UP:270,MIDDLE:0,DOWN:90}[outcome];
-  const currentRotation=Number(bottle.dataset.rotation||0);
   const currentAngle=((currentRotation%360)+360)%360;
-  // Build in several full turns, then ease gently into the exact result.
-  const next=currentRotation+7*360+((angle-currentAngle+360)%360);
+  const target=currentRotation+Math.ceil((currentRotation+360-currentRotation)/360)*360+((angle-currentAngle+360)%360);
 
-  // A longer, controlled ease-out makes the bottle feel like it is rolling,
-  // rather than snapping or stopping abruptly on mobile.
-  const motion=bottle.animate(
+  // Ease out from the live spin into the server-confirmed result.
+  const liveRotation=currentRotation+360;
+  continuousSpin.cancel();
+  const settle=bottle.animate(
    [
-    {transform:'rotate('+currentRotation+'deg)',offset:0},
-    {transform:'rotate('+(currentRotation+360*2)+'deg)',offset:0.28},
-    {transform:'rotate('+(currentRotation+360*4)+'deg)',offset:0.56},
-    {transform:'rotate('+(currentRotation+360*6)+'deg)',offset:0.82},
-    {transform:'rotate('+next+'deg)',offset:1}
+    {transform:'rotate('+liveRotation+'deg)'},
+    {transform:'rotate('+(target+360)+'deg)'},
+    {transform:'rotate('+target+'deg)'}
    ],
-   {duration:4800,easing:'cubic-bezier(.08,.72,.12,1)',fill:'forwards'}
+   {duration:950,easing:'cubic-bezier(.12,.7,.15,1)',fill:'forwards'}
   );
   try{
-   await motion.finished;
+   await settle.finished;
   }finally{
-   bottle.dataset.rotation=String(next);
-   bottle.style.transform='rotate('+next+'deg)';
-   motion.cancel();
+   bottle.dataset.rotation=String(target);
+   bottle.style.transform='rotate('+target+'deg)';
+   settle.cancel();
   }
 
   $('spinResult').textContent=result.won?
@@ -2122,6 +2130,7 @@ function stopSpinMusic(){
   $('spinResult').textContent=error.message;
   if(document.body.classList.contains('spin-active')) alert(error.message);
  }finally{
+  continuousSpin.cancel();
   stopSpinMusic();
   spinning=false;
   buttons.forEach(b=>b.disabled=false);
