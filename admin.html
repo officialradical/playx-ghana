@@ -61,6 +61,7 @@ h2{margin-top:5px}
 <button data-page="home" class="active">📊 Dashboard</button>
 <button data-page="users">👥 Registered Users</button>
 <button data-page="wallets">💳 Practice Wallets</button>
+<button data-page="realwallets">💰 Customer Real Wallets</button>
 <button data-page="withdrawals">📥 Withdrawal Requests</button>
 <button data-page="sports">⚽ Sports Selections</button>
 <button data-page="settings">⚙️ Website Settings</button>
@@ -97,6 +98,14 @@ h2{margin-top:5px}
 <button class="red" onclick="adjustWallet('remove')">− Remove Balance</button>
 </div>
 <div id="walletList"></div>
+</section>
+
+<section id="page-realwallets" class="panel hidden">
+<h2>Customer Real Wallets</h2>
+<p class="small">Live customer wallet balances from the real wallet ledger. Read-only view: this page does not add, remove, or transfer customer money.</p>
+<button onclick="loadRealWallets()">Refresh Customer Wallets</button>
+<div id="realWalletSummary" class="card">Total customer wallet balance: —</div>
+<div id="realWalletList"></div>
 </section>
 
 <section id="page-withdrawals" class="panel hidden">
@@ -225,6 +234,7 @@ document.querySelectorAll('[data-page]').forEach(button=>{
   $('page-'+button.dataset.page).classList.remove('hidden');
   if(button.dataset.page==='users')loadUsers();
   if(button.dataset.page==='wallets')loadWallets();
+  if(button.dataset.page==='realwallets')loadRealWallets();
   if(button.dataset.page==='withdrawals')loadWithdrawals();
  });
 });
@@ -264,6 +274,30 @@ async function loadWallets(){
    </div>`;
   }).join('')||'No wallets found.';
  }catch(e){$('walletList').textContent=e.message}
+}
+
+async function loadRealWallets(){
+ $('realWalletList').textContent='Loading customer wallets...';
+ $('realWalletSummary').textContent='Loading total...';
+ try{
+  if(!users.length) await loadUsers();
+  const result=await callAdmin('real_wallets');
+  const realWallets=result.wallets||[];
+  const total=realWallets.reduce((sum,w)=>sum+Number(w.balance||0),0);
+  $('realWalletSummary').textContent='Total customer wallet balance: '+money(total)+' · '+realWallets.length+' wallet(s)';
+  $('realWalletList').innerHTML=realWallets.map(w=>{
+   const user=users.find(u=>u.id===w.user_id);
+   return `<div class="card">
+    <strong>${escapeHTML(user?.email||'Customer')}</strong>
+    <p>Real wallet balance: <strong class="badge">${money(w.balance)}</strong></p>
+    <p class="small">User ID: ${escapeHTML(w.user_id)}</p>
+    <p class="small">Last updated: ${escapeHTML(w.updated_at||'—')}</p>
+   </div>`;
+  }).join('')||'No customer real wallets found.';
+ }catch(e){
+  $('realWalletSummary').textContent='Could not load customer wallets.';
+  $('realWalletList').textContent=e.message;
+ }
 }
 
 async function adjustWallet(operation){
