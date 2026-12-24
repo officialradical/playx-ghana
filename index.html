@@ -2098,29 +2098,29 @@ function stopSpinMusic(){
   const result=await playRealWalletGame('spin',choice,stake);
   if(!document.body.classList.contains('spin-active')) return;
 
-  // Read the bottle's exact live angle before easing into the final result.
-  const matrix=new DOMMatrixReadOnly(getComputedStyle(bottle).transform);
-  const liveAngle=Math.atan2(matrix.b,matrix.a)*180/Math.PI;
+  // Track the full rotation angle from elapsed time, not a normalized
+  // matrix angle. This prevents a backwards jump when the animation is cancelled.
   const elapsed=Date.now()-spinStarted;
-  const remaining=Math.max(180,2000-elapsed);
+  const remaining=Math.max(0,2000-elapsed);
+  const liveAngle=current+(elapsed/520)*360;
   const outcome=result.outcome;
   const angle={UP:-90,MIDDLE:0,DOWN:90}[outcome];
   const normalized=((liveAngle%360)+360)%360;
-  const finalRotation=liveAngle+720+((angle-normalized+360)%360);
+  const finalRotation=liveAngle+((angle-normalized+360)%360);
 
+  // Disable the CSS transition before replacing the live animation frame.
+  bottle.style.transition='none';
   liveSpin.cancel();
   bottle.style.transform='rotate('+liveAngle+'deg)';
   void bottle.offsetWidth;
 
-  // A smooth, video-style roll that eases out over the remaining time.
+  // Continue forward only, with a short clean finish; never reverse.
   settle=bottle.animate(
    [
     {transform:'rotate('+liveAngle+'deg)'},
-    {transform:'rotate('+(liveAngle+360)+'deg)',offset:0.38},
-    {transform:'rotate('+(liveAngle+720)+'deg)',offset:0.72},
-    {transform:'rotate('+finalRotation+'deg)',offset:1}
+    {transform:'rotate('+finalRotation+'deg)'}
    ],
-   {duration:remaining,easing:'cubic-bezier(.16,.72,.18,1)',fill:'forwards'}
+   {duration:Math.max(160,Math.min(remaining||260,650)),easing:'linear',fill:'forwards'}
   );
   await settle.finished;
   bottle.dataset.rotation=String(finalRotation);
