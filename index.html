@@ -2599,20 +2599,21 @@ const playxAuth=window.supabase.createClient(
 
 async function loadPracticeBalance(user){
   if(!user) return;
+  if(playxCurrentUser?.id !== user.id) return;
   if(walletLoadingUserId === user.id) return;
 
   walletLoadingUserId = user.id;
 
   try {
-    // Wait for pending game balance writes before asking Supabase for the latest value.
-    await walletWriteQueue;
+    // A failed earlier game write must never block a fresh database balance read.
+    await Promise.resolve(walletWriteQueue).catch(error=>{
+      console.error('Previous wallet write failed:',error);
+    });
     if(playxCurrentUser?.id !== user.id) return;
 
-    // Use the SECURITY DEFINER RPC so customers can read their own balance
-    // without depending on direct SELECT permissions on the wallet table.
+    // Read the signed-in customer's authoritative balance from Supabase.
     const {data,error} = await playxAuth.rpc('playx_get_practice_balance');
     if(error) throw error;
-
     if(playxCurrentUser?.id !== user.id) return;
 
     const actualBalance = Number(data);
