@@ -1677,6 +1677,10 @@ function startWalletPolling(user){
   if(walletLoadingUserId === user.id) return;
 
   try{
+   // Wait for queued game stake/winnings writes before polling the database.
+   await walletWriteQueue;
+   if(playxCurrentUser?.id !== user.id) return;
+
    const {data,error} = await playxAuth.rpc('playx_get_practice_balance');
    if(error) throw error;
 
@@ -2599,8 +2603,11 @@ async function loadPracticeBalance(user){
   walletLoadingUserId = user.id;
 
   try {
+    // Finish queued game stake/winnings writes before reading the wallet.
+    await walletWriteQueue;
+    if(playxCurrentUser?.id !== user.id) return;
+
     // Read the signed-in customer's own wallet row directly.
-    // This avoids showing a stale/default value when the RPC response is delayed.
     const {data:walletRow,error:walletError} = await playxAuth
       .from('playx_practice_wallets')
       .select('balance')
