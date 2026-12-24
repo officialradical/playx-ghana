@@ -257,9 +257,7 @@ top:39%;
  background-size:contain;
  transform-origin:50% 50%;
  transform:rotate(0deg);
- transition:none;
- will-change:transform;
- backface-visibility:hidden;
+ transition:transform 2.8s cubic-bezier(.12,.7,.15,1);
  filter:drop-shadow(0 5px 4px #251407);
 }
 .spin-caption{text-align:center;color:#e1c7b2;font-size:11px;font-weight:bold}
@@ -2080,47 +2078,24 @@ function stopSpinMusic(){
  const bottle=$('bottle');
  const buttons=document.querySelectorAll('.spin-actions button');
  buttons.forEach(b=>b.disabled=true);
- $('spinResult').textContent='Spinning...';
- const currentRotation=Number(bottle.dataset.rotation||0);
-
- // Start the bottle moving immediately while the wallet result is checked.
- const continuousSpin=bottle.animate(
-  [
-   {transform:'rotate('+currentRotation+'deg)'},
-   {transform:'rotate('+(currentRotation+360)+'deg)'}
-  ],
-  {duration:900,easing:'linear',iterations:Infinity}
- );
-
+ $('spinResult').textContent='Bottle spinning...';
  try{
   const result=await playRealWalletGame('spin',choice,stake);
-
-  // The player may have closed the game while the server was settling.
   if(!document.body.classList.contains('spin-active')) return;
 
   const outcome=result.outcome;
-  const angle={UP:270,MIDDLE:0,DOWN:90}[outcome];
-  const currentAngle=((currentRotation%360)+360)%360;
-  const target=currentRotation+Math.ceil((currentRotation+360-currentRotation)/360)*360+((angle-currentAngle+360)%360);
-
-  // Ease out from the live spin into the server-confirmed result.
-  const liveRotation=currentRotation+360;
-  continuousSpin.cancel();
-  const settle=bottle.animate(
-   [
-    {transform:'rotate('+liveRotation+'deg)'},
-    {transform:'rotate('+(target+360)+'deg)'},
-    {transform:'rotate('+target+'deg)'}
-   ],
-   {duration:950,easing:'cubic-bezier(.12,.7,.15,1)',fill:'forwards'}
-  );
-  try{
-   await settle.finished;
-  }finally{
-   bottle.dataset.rotation=String(target);
-   bottle.style.transform='rotate('+target+'deg)';
-   settle.cancel();
-  }
+  // Restore the original bottle roll: three full turns, then ease into
+  // the server-confirmed direction using the original CSS transition.
+  const angle={UP:-90,MIDDLE:0,DOWN:90}[outcome];
+  const current=Number(bottle.dataset.rotation||0);
+  const next=current+1080+angle;
+  bottle.style.transition='none';
+  bottle.style.transform='rotate('+current+'deg)';
+  void bottle.offsetWidth;
+  bottle.style.transition='transform 2.8s cubic-bezier(.12,.7,.15,1)';
+  bottle.style.transform='rotate('+next+'deg)';
+  await new Promise(resolve=>setTimeout(resolve,2900));
+  bottle.dataset.rotation=String(next);
 
   $('spinResult').textContent=result.won?
    'YOU WIN! You chose '+choice+' · Bottle landed on '+outcome+' · +'+fmt(result.payout):
@@ -2130,7 +2105,6 @@ function stopSpinMusic(){
   $('spinResult').textContent=error.message;
   if(document.body.classList.contains('spin-active')) alert(error.message);
  }finally{
-  continuousSpin.cancel();
   stopSpinMusic();
   spinning=false;
   buttons.forEach(b=>b.disabled=false);
