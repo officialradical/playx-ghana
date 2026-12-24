@@ -1661,6 +1661,36 @@ function renderWallet(){
 let serverBalance = null;
 let walletLoadingUserId = null;
 let walletWriteQueue = Promise.resolve();
+let walletRealtimeChannel = null;
+
+function watchCustomerWallet(user){
+ if(!user) return;
+ if(walletRealtimeChannel){
+  playxAuth.removeChannel(walletRealtimeChannel);
+  walletRealtimeChannel = null;
+ }
+ walletRealtimeChannel = playxAuth
+  .channel('playx-wallet-' + user.id)
+  .on('postgres_changes',{
+   event:'*',
+   schema:'public',
+   table:'playx_practice_wallets',
+   filter:'user_id=eq.' + user.id
+  },(payload)=>{
+   const newBalance = Number(payload.new?.balance);
+   if(!Number.isFinite(newBalance) || newBalance < 0) return;
+   if(playxCurrentUser?.id !== user.id) return;
+   serverBalance = newBalance;
+   credits = newBalance;
+   localStorage.setItem('playxPracticeCredits',String(newBalance));
+   renderWallet();
+  })
+  .subscribe((status)=>{
+   if(status === 'CHANNEL_ERROR' || status === 'TIMED_OUT'){
+    console.error('Wallet live updates unavailable:',status);
+   }
+  });
+}
 
 async function persist(){
  localStorage.setItem('playxPracticeCredits',String(credits));
@@ -2604,6 +2634,7 @@ function showLoggedUser(user){
  serverBalance = null;
  localStorage.setItem('playxPracticeCredits','0');
  renderWallet();
+ watchCustomerWallet(user);
  loadPracticeBalance(user);
 }
 
@@ -2680,6 +2711,10 @@ async function submitPracticeWithdrawal() {
 
 
 function showLoggedOut(){
+ if(walletRealtimeChannel){
+  playxAuth.removeChannel(walletRealtimeChannel);
+  walletRealtimeChannel = null;
+ }
  playxCurrentUser=null;
  serverBalance = null;
 $('loginPanel').classList.add('hidden');
