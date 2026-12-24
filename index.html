@@ -1814,6 +1814,9 @@ function showPage(id){
     loadRealWalletBalance(playxCurrentUser);
   }
 
+  // Stop spin music immediately whenever the customer leaves the game.
+  if(id !== 'spin') stopSpinMusic();
+
   // Full-screen game modes
   document.body.classList.toggle('spin-active', id === 'spin');
   document.body.classList.toggle('aviator-active', id === 'aviator');
@@ -2019,8 +2022,14 @@ function playBottleSound(){
 }
 
 function stopSpinMusic(){
-  clearInterval(musicTimer);
-  musicTimer = null;
+  if(musicTimer){
+    clearInterval(musicTimer);
+    musicTimer = null;
+  }
+  // Suspend the audio context too, stopping any note already in progress.
+  if(spinAudio && spinAudio.state === 'running'){
+    spinAudio.suspend().catch(()=>{});
+  }
 }
 
 
@@ -2049,8 +2058,14 @@ function playBottleSound(){
 }
 
 function stopSpinMusic(){
-  clearInterval(musicTimer);
-  musicTimer = null;
+  if(musicTimer){
+    clearInterval(musicTimer);
+    musicTimer = null;
+  }
+  // Suspend the audio context too, stopping any note already in progress.
+  if(spinAudio && spinAudio.state === 'running'){
+    spinAudio.suspend().catch(()=>{});
+  }
 }
  async function playSpin(choice){
  if(spinning)return;
@@ -2066,30 +2081,41 @@ function stopSpinMusic(){
  $('spinResult').textContent='Checking wallet and spinning...';
  try{
   const result=await playRealWalletGame('spin',choice,stake);
+
+  // The player may have closed the game while the server was settling.
+  if(!document.body.classList.contains('spin-active')) return;
+
   const outcome=result.outcome;
   const angle={UP:270,MIDDLE:0,DOWN:90}[outcome];
   const currentRotation=Number(bottle.dataset.rotation||0);
   const currentAngle=((currentRotation%360)+360)%360;
   const next=currentRotation+5*360+((angle-currentAngle+360)%360);
-  bottle.dataset.rotation=String(next);
-  bottle.style.transform='rotate('+next+'deg)';
-  await new Promise(resolve=>{
-   let done=false;
-   const finish=()=>{if(done)return;done=true;bottle.removeEventListener('transitionend',onEnd);clearTimeout(timer);resolve();};
-   const onEnd=e=>{if(e.target===bottle&&e.propertyName==='transform')finish();};
-   const timer=setTimeout(finish,3300);
-   bottle.addEventListener('transitionend',onEnd);
-  });
-  stopSpinMusic();
+
+  // Use the Web Animations API for a reliable visible spin on mobile.
+  const motion=bottle.animate(
+   [
+    {transform:'rotate('+currentRotation+'deg)'},
+    {transform:'rotate('+next+'deg)'}
+   ],
+   {duration:3200,easing:'cubic-bezier(.12,.7,.15,1)',fill:'forwards'}
+  );
+  try{
+   await motion.finished;
+  }finally{
+   bottle.dataset.rotation=String(next);
+   bottle.style.transform='rotate('+next+'deg)';
+   motion.cancel();
+  }
+
   $('spinResult').textContent=result.won?
    'YOU WIN! You chose '+choice+' · Bottle landed on '+outcome+' · +'+fmt(result.payout):
    'NOT THIS TIME · You chose '+choice+' · Bottle landed on '+outcome+' · -'+fmt(stake);
   if(result.won){showWinnerNotification('Spin Da Bottle',result.payout);showWinPopup();}
  }catch(error){
-  stopSpinMusic();
   $('spinResult').textContent=error.message;
-  alert(error.message);
+  if(document.body.classList.contains('spin-active')) alert(error.message);
  }finally{
+  stopSpinMusic();
   spinning=false;
   buttons.forEach(b=>b.disabled=false);
  }
