@@ -1722,6 +1722,11 @@ function showPage(id){
   // Show only the selected section
   page.classList.remove('hidden');
 
+  // Keep the header balance in sync with the visible wallet balance.
+  if(id === 'wallet' && $('headerBalance') && $('walletBalance')){
+    $('headerBalance').textContent = $('walletBalance').textContent;
+  }
+
   // Full-screen game modes
   document.body.classList.toggle('spin-active', id === 'spin');
   document.body.classList.toggle('aviator-active', id === 'aviator');
