@@ -2106,7 +2106,7 @@ function stopSpinMusic(){
    {transform:'rotate('+startRotation+'deg)'},
    {transform:'rotate('+(startRotation+360)+'deg)'}
   ],
-  {duration:520,easing:'linear',iterations:Infinity}
+  {duration:300,easing:'linear',iterations:Infinity}
  );
 
  try{
@@ -2118,7 +2118,7 @@ function stopSpinMusic(){
 
   // Preserve the exact forward rotation already made while the result loaded.
   const elapsed=Date.now()-spinStarted;
-  const liveRotation=startRotation+(elapsed/520)*360;
+  const liveRotation=startRotation+(elapsed/300)*360;
   liveSpin.cancel();
   bottle.style.transition='none';
   bottle.style.transform='rotate('+liveRotation+'deg)';
@@ -2149,9 +2149,9 @@ function stopSpinMusic(){
    if(e.target===bottle&&e.propertyName==='transform')finishSpin();
   };
   bottle.addEventListener('transitionend',onEnd);
-  bottle.style.transition='transform 1.6s cubic-bezier(.16,.78,.24,1)';
+  bottle.style.transition='transform 1.8s cubic-bezier(.08,.72,.18,1)';
   bottle.style.transform='rotate('+next+'deg)';
-  finishTimer=setTimeout(finishSpin,1800);
+  finishTimer=setTimeout(finishSpin,2000);
  }catch(error){
   if(liveSpin)liveSpin.cancel();
   stopSpinMusic();
