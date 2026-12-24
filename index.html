@@ -1648,14 +1648,24 @@ function escapeHtml(v){
 
 /* WALLET DISPLAY */
 function renderWallet(){
- $('spinBalance').textContent=fmt(credits);
- $('walletBalance').textContent=fmt(credits);
- $('accountWalletBalance').textContent=fmt(credits);
- $('sportsAvailable').textContent=fmt(credits);
+ const balanceText = fmt(credits);
 
- if($('headerBalance')){
-  $('headerBalance').textContent=fmt(credits);
- }
+ // Some pages intentionally do not contain every wallet display.
+ // Update only elements that exist on the current page.
+ const spinBalanceEl = $('spinBalance');
+ if(spinBalanceEl) spinBalanceEl.textContent = balanceText;
+
+ const walletBalanceEl = $('walletBalance');
+ if(walletBalanceEl) walletBalanceEl.textContent = balanceText;
+
+ const accountWalletBalanceEl = $('accountWalletBalance');
+ if(accountWalletBalanceEl) accountWalletBalanceEl.textContent = balanceText;
+
+ const sportsAvailableEl = $('sportsAvailable');
+ if(sportsAvailableEl) sportsAvailableEl.textContent = balanceText;
+
+ const headerBalanceEl = $('headerBalance');
+ if(headerBalanceEl) headerBalanceEl.textContent = balanceText;
 }
 
 let serverBalance = null;
