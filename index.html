@@ -1662,6 +1662,36 @@ let serverBalance = null;
 let walletLoadingUserId = null;
 let walletWriteQueue = Promise.resolve();
 let walletRealtimeChannel = null;
+let walletPollTimer = null;
+
+function startWalletPolling(user){
+ if(walletPollTimer){
+  clearInterval(walletPollTimer);
+  walletPollTimer = null;
+ }
+ if(!user) return;
+
+ // Fallback for projects where Supabase Realtime is not enabled.
+ walletPollTimer = setInterval(async()=>{
+  if(playxCurrentUser?.id !== user.id) return;
+  if(walletLoadingUserId === user.id) return;
+
+  try{
+   const {data,error} = await playxAuth.rpc('playx_get_practice_balance');
+   if(error) throw error;
+
+   const latestBalance = Number(data);
+   if(!Number.isFinite(latestBalance) || latestBalance < 0) return;
+
+   serverBalance = latestBalance;
+   credits = latestBalance;
+   localStorage.setItem('playxPracticeCredits',String(latestBalance));
+   renderWallet();
+  }catch(error){
+   console.error('Automatic wallet refresh failed:',error.message || error);
+  }
+ },3000);
+}
 
 function watchCustomerWallet(user){
  if(!user) return;
@@ -2636,6 +2666,7 @@ function showLoggedUser(user){
  renderWallet();
  watchCustomerWallet(user);
  loadPracticeBalance(user);
+ startWalletPolling(user);
 }
 
 /* PRACTICE WITHDRAWAL FORM */
@@ -2711,6 +2742,10 @@ async function submitPracticeWithdrawal() {
 
 
 function showLoggedOut(){
+ if(walletPollTimer){
+  clearInterval(walletPollTimer);
+  walletPollTimer = null;
+ }
  if(walletRealtimeChannel){
   playxAuth.removeChannel(walletRealtimeChannel);
   walletRealtimeChannel = null;
