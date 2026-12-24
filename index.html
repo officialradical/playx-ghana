@@ -3281,14 +3281,30 @@ async function submitZenpayPayment() {
     for (let i = 0; i < 60; i++) {
       await new Promise(resolve => setTimeout(resolve, 5000));
 
+      const {data: statusSessionData, error: statusSessionError} = await playxAuth.auth.getSession();
+      if (statusSessionError || !statusSessionData.session?.access_token) {
+        throw new Error("Please log in again to confirm your payment.");
+      }
+
       const statusResponse = await fetch(
         ZENPAY_API + "/api/payments/" +
-        encodeURIComponent(reference)
+        encodeURIComponent(reference),
+        {
+          headers: {
+            "Authorization": "Bearer " + statusSessionData.session.access_token
+          }
+        }
       );
 
       const status = await statusResponse.json();
+      if (!statusResponse.ok) {
+        throw new Error(status.error || "Unable to confirm payment status.");
+      }
 
       if (status.status === "paid") {
+        if (!Number.isFinite(Number(status.amount)) || Number(status.amount) <= 0) {
+          throw new Error("Payment was confirmed, but the amount could not be verified. Contact support with reference: " + reference);
+        }
         await loadRealWalletBalance(playxCurrentUser);
         message.textContent = "Payment successful! GH₵ " + Number(status.amount).toFixed(2) + " has been added to your wallet. Reference: " + reference;
         return;
