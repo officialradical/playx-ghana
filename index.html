@@ -2081,42 +2081,53 @@ function stopSpinMusic(){
  $('spinResult').textContent='Spinning...';
 
  const current=Number(bottle.dataset.rotation||0);
- let result=null;
- let liveRotation=current;
  const spinStarted=Date.now();
-
- // Keep the bottle rotating at a steady, lively speed.
- const liveSpin=bottle.animate(
-  [
-   {transform:'rotate('+current+'deg)'},
-   {transform:'rotate('+(current+360)+'deg)'}
-  ],
-  {duration:650,easing:'linear',iterations:Infinity}
- );
+ let liveSpin=null;
+ let settle=null;
 
  try{
-  result=await playRealWalletGame('spin',choice,stake);
+  // Start the roll immediately, just like the reference video.
+  liveSpin=bottle.animate(
+   [
+    {transform:'rotate('+current+'deg)'},
+    {transform:'rotate('+(current+360)+'deg)'}
+   ],
+   {duration:520,easing:'linear',iterations:Infinity}
+  );
+
+  const result=await playRealWalletGame('spin',choice,stake);
   if(!document.body.classList.contains('spin-active')) return;
 
-  // Let the roll finish cleanly, without a slow-motion ending.
+  // Read the bottle's exact live angle before easing into the final result.
+  const matrix=new DOMMatrixReadOnly(getComputedStyle(bottle).transform);
+  const liveAngle=Math.atan2(matrix.b,matrix.a)*180/Math.PI;
   const elapsed=Date.now()-spinStarted;
-  const remaining=Math.max(0,2000-elapsed);
-  if(remaining) await new Promise(resolve=>setTimeout(resolve,remaining));
-  if(!document.body.classList.contains('spin-active')) return;
-
+  const remaining=Math.max(180,2000-elapsed);
   const outcome=result.outcome;
   const angle={UP:-90,MIDDLE:0,DOWN:90}[outcome];
-  const turns=Math.ceil((Date.now()-spinStarted)/650);
-  liveRotation=current+turns*360;
-  liveSpin.cancel();
+  const normalized=((liveAngle%360)+360)%360;
+  const finalRotation=liveAngle+720+((angle-normalized+360)%360);
 
-  // Stop sharply at the final position, then reveal the outcome.
-  const finalRotation=liveRotation+((angle-(((liveRotation%360)+360)%360)+360)%360);
-  bottle.style.transition='none';
-  bottle.style.transform='rotate('+finalRotation+'deg)';
-  bottle.dataset.rotation=String(finalRotation);
+  liveSpin.cancel();
+  bottle.style.transform='rotate('+liveAngle+'deg)';
   void bottle.offsetWidth;
 
+  // A smooth, video-style roll that eases out over the remaining time.
+  settle=bottle.animate(
+   [
+    {transform:'rotate('+liveAngle+'deg)'},
+    {transform:'rotate('+(liveAngle+360)+'deg)',offset:0.38},
+    {transform:'rotate('+(liveAngle+720)+'deg)',offset:0.72},
+    {transform:'rotate('+finalRotation+'deg)',offset:1}
+   ],
+   {duration:remaining,easing:'cubic-bezier(.16,.72,.18,1)',fill:'forwards'}
+  );
+  await settle.finished;
+  bottle.dataset.rotation=String(finalRotation);
+  bottle.style.transform='rotate('+finalRotation+'deg)';
+  settle.cancel();
+
+  // Reveal UP / DOWN / MIDDLE only after the bottle has stopped.
   $('spinResult').textContent=result.won?
    'YOU WIN! You chose '+choice+' · Bottle landed on '+outcome+' · +'+fmt(result.payout):
    'NOT THIS TIME · You chose '+choice+' · Bottle landed on '+outcome+' · -'+fmt(stake);
@@ -2125,7 +2136,8 @@ function stopSpinMusic(){
   $('spinResult').textContent=error.message;
   if(document.body.classList.contains('spin-active')) alert(error.message);
  }finally{
-  liveSpin.cancel();
+  if(liveSpin)liveSpin.cancel();
+  if(settle)settle.cancel();
   stopSpinMusic();
   spinning=false;
   buttons.forEach(b=>b.disabled=false);
