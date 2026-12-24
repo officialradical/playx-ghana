@@ -1647,25 +1647,28 @@ function escapeHtml(v){
 }
 
 /* WALLET DISPLAY */
+let realWalletBalance = 0;
+
 function renderWallet(){
- const balanceText = fmt(credits);
+ const practiceBalanceText = fmt(credits);
+ const realBalanceText = fmt(realWalletBalance);
 
- // Some pages intentionally do not contain every wallet display.
- // Update only elements that exist on the current page.
+ // Game and sports practice credits remain separate from deposited funds.
  const spinBalanceEl = $('spinBalance');
- if(spinBalanceEl) spinBalanceEl.textContent = balanceText;
-
- const walletBalanceEl = $('walletBalance');
- if(walletBalanceEl) walletBalanceEl.textContent = balanceText;
-
- const accountWalletBalanceEl = $('accountWalletBalance');
- if(accountWalletBalanceEl) accountWalletBalanceEl.textContent = balanceText;
+ if(spinBalanceEl) spinBalanceEl.textContent = practiceBalanceText;
 
  const sportsAvailableEl = $('sportsAvailable');
- if(sportsAvailableEl) sportsAvailableEl.textContent = balanceText;
+ if(sportsAvailableEl) sportsAvailableEl.textContent = practiceBalanceText;
+
+ // Customer-facing wallet displays show the real deposited wallet.
+ const walletBalanceEl = $('walletBalance');
+ if(walletBalanceEl) walletBalanceEl.textContent = realBalanceText;
+
+ const accountWalletBalanceEl = $('accountWalletBalance');
+ if(accountWalletBalanceEl) accountWalletBalanceEl.textContent = realBalanceText;
 
  const headerBalanceEl = $('headerBalance');
- if(headerBalanceEl) headerBalanceEl.textContent = balanceText;
+ if(headerBalanceEl) headerBalanceEl.textContent = realBalanceText;
 }
 
 let serverBalance = null;
@@ -1673,6 +1676,7 @@ let walletLoadingUserId = null;
 let walletWriteQueue = Promise.resolve();
 let walletRealtimeChannel = null;
 let walletPollTimer = null;
+let realWalletPollTimer = null;
 
 function startWalletPolling(user){
  if(walletPollTimer){
@@ -1805,7 +1809,7 @@ function showPage(id){
   // Refresh from Supabase whenever the customer opens Wallet.
   // The authenticated database balance will then update the header and wallet page together.
   if(id === 'wallet' && playxCurrentUser){
-    loadPracticeBalance(playxCurrentUser);
+    loadRealWalletBalance(playxCurrentUser);
   }
 
   // Full-screen game modes
@@ -2663,6 +2667,43 @@ async function loadPracticeBalance(user){
   return walletLoadPromise;
 }
 
+async function loadRealWalletBalance(user){
+ if(!user || playxCurrentUser?.id !== user.id) return;
+ try{
+  const {data:sessionData,error:sessionError} = await playxAuth.auth.getSession();
+  if(sessionError) throw sessionError;
+  if(sessionData.session?.user?.id !== user.id) return;
+
+  const {data,error} = await playxAuth.rpc('playx_get_real_wallet_balance');
+  if(error) throw error;
+  if(playxCurrentUser?.id !== user.id) return;
+
+  const balance = Number(data);
+  if(!Number.isFinite(balance) || balance < 0){
+   throw new Error('Supabase returned an invalid real wallet balance.');
+  }
+
+  realWalletBalance = balance;
+  renderWallet();
+ }catch(error){
+  console.error('Could not load real wallet balance:',error.message || error);
+ }
+}
+
+function startRealWalletPolling(user){
+ if(realWalletPollTimer){
+  clearInterval(realWalletPollTimer);
+  realWalletPollTimer = null;
+ }
+ if(!user) return;
+
+ realWalletPollTimer = setInterval(()=>{
+  if(playxCurrentUser?.id === user.id){
+   loadRealWalletBalance(user);
+  }
+ },5000);
+}
+
 function showLoggedUser(user){
  if(!user)return;
 
@@ -2700,6 +2741,8 @@ function showLoggedUser(user){
  watchCustomerWallet(user);
  loadPracticeBalance(user);
  startWalletPolling(user);
+ loadRealWalletBalance(user);
+ startRealWalletPolling(user);
 }
 
 /* PRACTICE WITHDRAWAL FORM */
@@ -2775,6 +2818,12 @@ async function submitPracticeWithdrawal() {
 
 
 function showLoggedOut(){
+ if(realWalletPollTimer){
+  clearInterval(realWalletPollTimer);
+  realWalletPollTimer = null;
+ }
+ realWalletBalance = 0;
+ renderWallet();
  if(walletPollTimer){
   clearInterval(walletPollTimer);
   walletPollTimer = null;
