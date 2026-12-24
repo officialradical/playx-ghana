@@ -1787,6 +1787,12 @@ function showPage(id){
     $('headerBalance').textContent = $('walletBalance').textContent;
   }
 
+  // Refresh the authenticated wallet whenever the customer opens Wallet.
+  // This makes admin balance adjustments appear without requiring a page reload.
+  if(id === 'wallet' && playxCurrentUser){
+    loadPracticeBalance(playxCurrentUser);
+  }
+
   // Full-screen game modes
   document.body.classList.toggle('spin-active', id === 'spin');
   document.body.classList.toggle('aviator-active', id === 'aviator');
