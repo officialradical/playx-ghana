@@ -2124,10 +2124,11 @@ function stopSpinMusic(){
   bottle.style.transform='rotate('+liveRotation+'deg)';
   void bottle.offsetWidth;
 
-  // Continue with the familiar five-turn roll and land in the server result.
+  // Keep the spin fast, then use a short controlled forward finish.
+  // Three extra turns give the bottle a lively roll without dragging out landing.
   const liveAngle=((liveRotation%360)+360)%360;
   const adjustment=((angle-liveAngle+360)%360);
-  const next=liveRotation+(5*360)+adjustment;
+  const next=liveRotation+(3*360)+adjustment;
 
   let finished=false;
   const finishSpin=()=>{
@@ -2148,9 +2149,9 @@ function stopSpinMusic(){
    if(e.target===bottle&&e.propertyName==='transform')finishSpin();
   };
   bottle.addEventListener('transitionend',onEnd);
-  bottle.style.transition='transform 3s cubic-bezier(.12,.7,.15,1)';
+  bottle.style.transition='transform 1.6s cubic-bezier(.16,.78,.24,1)';
   bottle.style.transform='rotate('+next+'deg)';
-  finishTimer=setTimeout(finishSpin,3200);
+  finishTimer=setTimeout(finishSpin,1800);
  }catch(error){
   if(liveSpin)liveSpin.cancel();
   stopSpinMusic();
