@@ -2599,21 +2599,17 @@ async function loadPracticeBalance(user){
   walletLoadingUserId = user.id;
 
   try {
-    const {data:sessionData,error:sessionError} =
-      await playxAuth.auth.getSession();
-
-    if(sessionError) throw sessionError;
-
-    const sessionUser = sessionData.session?.user;
-    if(!sessionUser || sessionUser.id !== user.id){
-      throw new Error('Your login session is not ready. Please log in again.');
-    }
-
+    // The RPC uses the authenticated Supabase session automatically.
+    // Do not call auth.getSession() here: this function can be started by
+    // onAuthStateChange, where another auth call can stall wallet loading.
     const {data,error} = await playxAuth.rpc(
       'playx_get_practice_balance'
     );
 
     if(error) throw error;
+
+    // Ignore a late response if a different customer has logged in.
+    if(playxCurrentUser?.id !== user.id) return;
 
     const actualBalance = Number(data);
     if(!Number.isFinite(actualBalance) || actualBalance < 0){
@@ -2627,7 +2623,7 @@ async function loadPracticeBalance(user){
 
   } catch(error) {
     console.error('WALLET LOADING ERROR:', error);
-    alert('Wallet loading failed: ' + (error.message || error));
+    console.error('Could not load the authenticated wallet balance:', error.message || error);
   } finally {
     if(walletLoadingUserId === user.id) walletLoadingUserId = null;
   }
@@ -3062,7 +3058,8 @@ let authSessionReady = false;
 playxAuth.auth.onAuthStateChange((event,session)=>{
  if(session?.user){
   authSessionReady = true;
-  showLoggedUser(session.user);
+  // Run UI and wallet requests after the auth callback has finished.
+  setTimeout(()=>showLoggedUser(session.user),0);
   return;
  }
 
@@ -3070,7 +3067,7 @@ playxAuth.auth.onAuthStateChange((event,session)=>{
  // Only an explicit sign-out should immediately show the login screen.
  if(event === 'SIGNED_OUT'){
   authSessionReady = true;
-  showLoggedOut();
+  setTimeout(showLoggedOut,0);
  }
 });
 
