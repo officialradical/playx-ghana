@@ -2604,27 +2604,18 @@ async function loadPracticeBalance(user){
   walletLoadingUserId = user.id;
 
   try {
-    // Finish queued game stake/winnings writes before reading the wallet.
+    // Wait for pending game balance writes before asking Supabase for the latest value.
     await walletWriteQueue;
     if(playxCurrentUser?.id !== user.id) return;
 
-    // Read the signed-in customer's own wallet row directly.
-    const {data:walletRow,error:walletError} = await playxAuth
-      .from('playx_practice_wallets')
-      .select('balance')
-      .eq('user_id',user.id)
-      .maybeSingle();
+    // Use the SECURITY DEFINER RPC so customers can read their own balance
+    // without depending on direct SELECT permissions on the wallet table.
+    const {data,error} = await playxAuth.rpc('playx_get_practice_balance');
+    if(error) throw error;
 
-    if(walletError) throw walletError;
-
-    // Ignore a late response if a different customer has logged in.
     if(playxCurrentUser?.id !== user.id) return;
 
-    if(!walletRow){
-      throw new Error('No wallet record exists for this customer yet.');
-    }
-
-    const actualBalance = Number(walletRow.balance);
+    const actualBalance = Number(data);
     if(!Number.isFinite(actualBalance) || actualBalance < 0){
       throw new Error('Invalid wallet balance returned.');
     }
