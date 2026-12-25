@@ -1623,7 +1623,18 @@ body.spin-active .spin-screen{
       <svg class="aviator-flight-graph" viewBox="0 0 700 300" preserveAspectRatio="none" aria-hidden="true"><path id="aviatorFlightPath" d="M0 295 C150 292 230 260 330 220 S520 95 700 10" fill="none" stroke="#ff4356" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 10" opacity=".72"/></svg>
       <div id="aviatorRoundCountdown" aria-live="polite"></div>
       <div id="aviatorMultiplier">1.00x</div>
-      <div id="aviatorPlane" aria-hidden="true"><img id="aviatorPlaneImage" alt="PLAYX Aviator red aircraft" /></div>
+      <div id="aviatorPlane" aria-hidden="true"><svg class="aviator-aircraft" viewBox="0 0 320 170" xmlns="http://www.w3.org/2000/svg">
+ <g fill="none" stroke="#f01849" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M18 100 C32 82 47 76 62 80 L82 93 L108 92 L132 68 L166 49 L205 50 L250 63 L270 82 L264 101 L238 112 L195 119 L142 132 L77 139 L35 132 L18 118" fill="#ed1747" stroke-width="5"/>
+  <path d="M111 90 L151 43 L181 37 L216 48 L191 69 L163 91 Z" fill="#ed1747" stroke-width="4"/>
+  <path d="M178 90 L211 112 L170 122 L130 113 Z" fill="#ed1747" stroke-width="3"/>
+  <path d="M40 91 L20 72 L8 76 L24 101 L42 111" fill="#ed1747" stroke-width="4"/>
+  <path d="M250 65 L268 10 L278 5 L286 69 M267 82 L300 91 L303 102 L270 104 M270 105 L282 153 L274 161 L257 112" fill="#ed1747" stroke-width="5"/>
+  <path d="M219 77 L229 92 L244 76 M216 109 L231 94" stroke="#0b0b0d" stroke-width="5"/>
+  <path d="M208 77 L219 97 M219 77 L208 97" stroke="#0b0b0d" stroke-width="4"/>
+  <path d="M25 132 L3 157 L14 163 L46 137" fill="#ed1747" stroke-width="4"/>
+ </g>
+</svg></div>
       <div id="aviatorStatus">READY FOR TAKEOFF</div>
     </div>
 
@@ -3859,16 +3870,7 @@ function addAviatorHistory(result,won){
 }
 updateAviatorDisplay();
 
-// Load the aircraft artwork reliably; make it visible even if the image
-// finishes decoding before the load callback is attached.
-const aviatorPlaneImage=$('aviatorPlaneImage');
-if(aviatorPlaneImage){
- const aircraftSvg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 170"><defs><linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff5276"/><stop offset="1" stop-color="#d90038"/></linearGradient></defs><g fill="url(#body)" stroke="#ff6686" stroke-width="2" stroke-linejoin="round"><path d="M8 105 29 76 68 67 98 40 123 44 145 56 184 48 202 58 211 82 195 99 166 100 130 115 76 130 18 144 8 132 50 120 88 103 117 91 149 80 176 69 188 78 170 91 129 105 88 120 48 132 8 145Z"/><path d="m97 40 19-18 35 6 15 14-28 13-27-3Z"/><path d="m186 47 13-39 12 10-3 36Z"/><path d="m205 61 20 22-7 17-18-22Z"/><path d="M13 105 2 91l1 28 15 11Z"/></g><path d="m141 73 8-14 8 14 15 2-12 9 4 15-15-9-14 8 4-15-11-10z" fill="#b90036" stroke="#ff9ab0" stroke-width="2"/></svg>';
- aviatorPlaneImage.onload=()=>aviatorPlaneImage.classList.add('loaded');
- aviatorPlaneImage.onerror=()=>{aviatorPlaneImage.style.display='none';const msg=$('aviatorMessage');if(msg)msg.textContent='Aircraft image could not be displayed.';};
- aviatorPlaneImage.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(aircraftSvg);
- aviatorPlaneImage.classList.add('loaded');
-}
+// Aircraft is rendered as inline SVG, so it has no external image request or load race.
 /* LOGOUT */
 async function logoutUser(){
  const {error}=await playxAuth.auth.signOut();
