@@ -2229,8 +2229,8 @@ function firstValue(obj,keys){
 
 function getTeamInfo(event,side){
  const keys=side==='home'
-  ?['home_team','homeTeam','home','team1','participant1','competitor1']
-  :['away_team','awayTeam','away','team2','participant2','competitor2'];
+  ?['home_team','homeTeam','home','team1','participant1','competitor1','homeParticipant']
+  :['away_team','awayTeam','away','team2','participant2','competitor2','awayParticipant'];
 
  let team=null;
  for(const key of keys){
@@ -2240,9 +2240,16 @@ function getTeamInfo(event,side){
  if(typeof team==='string')return{name:team,logo:''};
  team=team||{};
 
+ const logoValue=team.logo||team.logo_url||team.logoUrl||team.image||
+  team.image_url||team.imageUrl||team.crest||team.badge||
+  team.team_logo||team.flag||team.icon||'';
+ const logo=typeof logoValue==='string'?logoValue:
+  (logoValue?.url||logoValue?.src||logoValue?.href||logoValue?.default||'');
+
  return{
-  name:team.name||team.title||team.team_name||(side==='home'?'Home team':'Away team'),
-  logo:team.logo||team.image||team.crest||team.logo_url||team.image_url||''
+  name:team.name||team.title||team.team_name||team.shortName||
+   team.displayName||(side==='home'?'Home team':'Away team'),
+  logo
  };
 }
 
@@ -2334,7 +2341,8 @@ function getEventSport(event,group){
 
 function safeLogo(url){
  try{
-  const parsed=new URL(url);
+  if(!url||typeof url!=='string')return '';
+  const parsed=new URL(url,window.location.href);
   return ['https:','http:'].includes(parsed.protocol)?parsed.href:'';
  }catch(e){return ''}
 }
