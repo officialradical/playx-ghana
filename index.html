@@ -107,6 +107,20 @@ label{display:block;margin-top:10px}
 .sports-stake-options button{background:#111a26;color:#f4f6f8;border:1px solid #8d1b37;border-radius:9px;padding:12px 4px;font-weight:800;font-size:13px}
 .sports-stake-options button.active{background:#ffca16;color:#160b0d;border-color:#ffe36a;box-shadow:0 0 0 2px rgba(255,202,22,.18)}
 .sports-stake-summary{color:#cbd5df;font-size:14px;margin:8px 0 14px}
+.sports-bet-dock{position:fixed;left:10px;right:10px;bottom:calc(68px + env(safe-area-inset-bottom));z-index:29;background:#16090e;border:1px solid #b51f43;border-radius:14px;padding:10px;box-shadow:0 -5px 24px rgba(0,0,0,.42)}
+.sports-dock-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.sports-dock-top strong{display:block;color:#ffd21a;font-size:13px}
+.sports-dock-top small{display:block;color:#c7cbd2;font-size:11px;margin-top:2px}
+.sports-dock-top button{background:#2b111a;color:#fff;border:1px solid #8e1b37;border-radius:8px;padding:9px;font-size:11px;font-weight:800}
+.sports-dock-top button span{color:#ffd21a;margin-left:4px}
+.sports-dock-controls{display:grid;grid-template-columns:minmax(0,1fr) 105px;gap:8px;align-items:end}
+.sports-dock-controls label{grid-column:1/-1;color:#d9dce2;font-size:11px;margin:0}
+.sports-dock-controls input{margin:0;background:#090609;border:1px solid #8e1b37;color:#fff;font-weight:800;padding:10px}
+.sports-dock-confirm{height:42px;background:#ffca16;color:#160b0d;border-radius:8px;font-weight:900}
+.sports-placed-panel{max-height:190px;overflow:auto;margin-top:9px;padding-top:9px;border-top:1px solid #642038;color:#ffd21a;font-size:12px}
+.sports-placed-panel .selection-item{font-size:12px}
+#sports{padding-bottom:230px}
+@media(min-width:700px){.sports-bet-dock{left:auto;right:20px;width:420px}.sports-dock-controls{grid-template-columns:minmax(0,1fr) 120px}}
 .sports-stake-summary strong{color:#ffcf19;font-size:18px}
 #sportsStake{width:100%;box-sizing:border-box;background:#10070a;color:white;border:1px solid #8d1b37;border-radius:9px;padding:13px;font-size:18px;font-weight:800}
 @media(min-width:520px){.sports-stake-options{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -1195,6 +1209,22 @@ textarea {
 <div class="card">
 <h3>MY SAVED SELECTIONS</h3>
 <div id="savedSportsSelections" class="muted">No saved selections yet.</div>
+</div>
+
+<div class="sports-bet-dock" id="sportsBetDock">
+ <div class="sports-dock-top">
+  <div><strong>MY BET SLIP</strong><small id="sportsDockCount">0 selections</small></div>
+  <button type="button" onclick="toggleSportsPlacedBets()">MY PLACED BETS <span id="sportsPlacedCount">0</span></button>
+ </div>
+ <div class="sports-dock-controls">
+  <label for="sportsDockStake">Practice stake (GH₵)</label>
+  <input id="sportsDockStake" type="number" min="5" max="10000" step="1" value="5" oninput="syncDockStake()">
+  <button type="button" class="sports-dock-confirm" onclick="confirmSportsSelection()">CONFIRM</button>
+ </div>
+ <div class="sports-placed-panel hidden" id="sportsPlacedPanel">
+  <strong>MY PLACED PRACTICE BETS</strong>
+  <div id="sportsDockPlacedList" class="muted">No placed bets yet.</div>
+ </div>
 </div>
 </section>
 
@@ -2548,6 +2578,8 @@ function renderSportsSlip(){
  `).join('');
 
  $('sportsSlipMessage').textContent='Your practice selection is ready.';
+ const dockCount=$('sportsDockCount');
+ if(dockCount)dockCount.textContent=pendingSportsSelections.length+' selections';
 }
 
 function removeSportsSelection(index){
@@ -2572,6 +2604,40 @@ function syncSportsStakeButtons(){
  document.querySelectorAll('#sportsStakeOptions button').forEach(button=>{
   button.classList.toggle('active',Number(button.dataset.stake)===amount);
  });
+}
+
+function syncDockStake(){
+ const dock=$('sportsDockStake');
+ const main=$('sportsStake');
+ if(!dock||!main)return;
+ main.value=dock.value;
+ syncSportsStakeButtons();
+}
+
+function toggleSportsPlacedBets(){
+ const panel=$('sportsPlacedPanel');
+ if(!panel)return;
+ panel.classList.toggle('hidden');
+ renderSportsDockPlacedBets();
+}
+
+function renderSportsDockPlacedBets(){
+ const list=$('sportsDockPlacedList');
+ if(!list)return;
+ const count=$('sportsPlacedCount');
+ if(count)count.textContent=String(selectedPracticePicks.length);
+ if(!selectedPracticePicks.length){
+  list.textContent='No placed practice bets yet.';
+  return;
+ }
+ list.innerHTML=selectedPracticePicks.slice().reverse().map(item=>`
+  <div class="selection-item">
+   <div><strong>${escapeHtml(item.team)}</strong><br>
+   <small>${escapeHtml(item.choice||'')} · Odds: ${escapeHtml(item.odd||'—')}</small><br>
+   <small>Practice stake: ${fmt(item.stake)}</small><br>
+   <small>${escapeHtml(item.date||'')}</small></div>
+  </div>`
+ ).join('');
 }
 
 function confirmSportsSelection(){
@@ -2614,6 +2680,11 @@ function confirmSportsSelection(){
  renderSavedSportsSelections();
 
  $('sportsSlipMessage').textContent='Practice selection saved successfully.';
+ const dock=$('sportsDockStake');
+ if(dock)dock.value=$('sportsStake').value;
+ renderSportsDockPlacedBets();
+ const dockCount=$('sportsDockCount');
+ if(dockCount)dockCount.textContent=pendingSportsSelections.length+' selections';
 }
 
 function renderSavedSportsSelections(){
