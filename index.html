@@ -1407,8 +1407,8 @@ body.spin-active .spin-screen{
 #aviatorPlaneImage{display:block!important;width:100%!important;height:auto!important;max-height:72px!important;object-fit:contain!important}
 /* Neat aircraft placement: center on path, preserve proportions, no clipping. */
 #aviatorStage{overflow:hidden!important}
-#aviatorPlane{width:clamp(66px,16vw,96px)!important;max-width:96px!important;line-height:0!important;will-change:left,top,transform!important}
-#aviatorPlaneImage{width:100%!important;height:auto!important;max-height:60px!important;object-fit:contain!important;object-position:center!important;display:block!important}
+#aviatorPlane{width:clamp(88px,23vw,132px)!important;max-width:132px!important;line-height:0!important;will-change:left,top,transform!important;transform-origin:50% 50%!important}
+#aviatorPlaneImage{width:100%!important;height:auto!important;max-height:88px!important;object-fit:contain!important;object-position:center!important;display:block!important}
 </style>
 </head>
 <body>
@@ -3775,7 +3775,7 @@ function launchAviatorFlight(){
  $('aviatorCashoutButton').disabled=false;
  $('aviatorCashoutButton').textContent='CASH OUT · GH₵'+aviatorStakeAmount.toFixed(2);
  $('aviatorStage').classList.add('aviator-flying');
- const trail=$('aviatorFlightPath');if(trail)trail.setAttribute('d','M 18 286 C 18 286, 18 286, 18 286');
+ const trail=$('aviatorFlightPath');if(trail)trail.setAttribute('d','M 92 252 C 92 252, 92 252, 92 252');
  aviatorFrame=requestAnimationFrame(updateAviatorFlight);
 }
 function updateAviatorFlight(now){
@@ -3790,9 +3790,11 @@ function updateAviatorFlight(now){
  }
  if(aviatorMultiplier>=aviatorCrashPoint){aviatorMultiplier=aviatorCrashPoint;finishAviatorCrash();return;}
  $('aviatorMultiplier').textContent=aviatorMultiplier.toFixed(2)+'x';
- const progress=Math.min(1,elapsed/18000);
- // Use one cubic flight curve for BOTH the plane and the visible trail.
- const p0={x:22,y:282},p1={x:115,y:278},p2={x:430,y:96},p3={x:645,y:18};
+ // Advance the aircraft along the complete arc in step with the live multiplier.
+ // This makes the plane visibly travel across the stage during short and long rounds.
+ const progress=Math.max(0,Math.min(1,Math.log(Math.max(1.001,aviatorMultiplier))/Math.log(Math.max(1.01,aviatorCrashPoint))));
+ // Keep the full aircraft inside the stage, following the same rising curve as its trail.
+ const p0={x:92,y:252},p1={x:150,y:258},p2={x:430,y:105},p3={x:615,y:38};
  const mix=(a,b,t)=>({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t});
  const a=mix(p0,p1,progress),b=mix(p1,p2,progress),c=mix(p2,p3,progress);
  const d=mix(a,b,progress),e=mix(b,c,progress),point=mix(d,e,progress);
