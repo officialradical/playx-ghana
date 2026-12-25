@@ -60,7 +60,9 @@ h2{margin-top:8px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .tile{background:#252c3a;border:1px solid #41495a;border-radius:12px;padding:16px;min-height:105px;cursor:pointer}
 .tile b{display:block;margin-top:8px}
-.game-logo{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;display:block;margin-bottom:10px}
+.game-logo{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;display:block;margin:0 auto 10px;max-width:100%}
+.aviator-tile .game-logo{aspect-ratio:1/1;object-fit:cover}
+.aviator-tile b{text-align:left}
 .primary{background:#21d977;color:#07150d;padding:14px;border-radius:9px;width:100%;margin:5px 0}
 .secondary{background:#394354;color:white;padding:12px;border-radius:9px;margin:4px 0}
 .notice{background:#302c25;color:#f1d5ae;padding:12px;border-left:3px solid #e5a344;border-radius:5px;font-size:13px;line-height:1.5}
@@ -1601,6 +1603,7 @@ body.spin-active .spin-screen{
 <div class="grid">
  <div class="tile aviator-tile" onclick="showPage('aviator')">
   <img src="./assets/aviator-game-logo.jpg" class="game-logo" alt="Aviator">
+  <b>Aviator</b>
 </div>
 <div class="tile" onclick="showPage('spin')"><img src="./spin-bottlel.jpg" class="game-logo" alt="Spin Da Bottle"><b>Spin Da Bottle</b></div>
 <div class="tile" onclick="showPage('dice')"><img src="./lucky-dice.jpg" class="game-logo" alt="Lucky Dice"><b>Lucky Dice</b></div>
