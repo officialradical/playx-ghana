@@ -2827,23 +2827,30 @@ function renderSportsSlip(){
  const list=$('selectionList');
  if(!list)return;
 
- $('sportsAvailable').textContent=fmt(credits);
+ const available=$('sportsAvailable');
+ if(available)available.textContent=fmt(credits);
 
  if(!pendingSportsSelections.length){
   list.innerHTML='No selections yet.';
   return;
  }
 
- list.innerHTML=pendingSportsSelections.map((item,index)=>`
+ list.innerHTML=pendingSportsSelections.map((item,index)=>{
+  const found=findSportsEvent(item.matchId);
+  const home=found?getTeamInfo(found.event,'home').name:'';
+  const away=found?getTeamInfo(found.event,'away').name:'';
+  const fixture=home&&away?home+' vs '+away:'Match '+item.matchId;
+  const marketLabel=item.market&&item.market!=='1X2'?item.market.replaceAll('_',' ')+(item.line?' '+item.line:''):'1X2';
+  return `
   <div class="selection-item">
    <div>
-    <strong class="green">${escapeHtml(item.team)}</strong><br>
-    <small>Match: ${escapeHtml(item.matchId)}</small><br>
-    <small>Selection: ${escapeHtml(item.choice)} · Odds: ${escapeHtml(item.odd)}</small>
+    <strong class="green">${escapeHtml(fixture)}</strong><br>
+    <small>${escapeHtml(marketLabel)} · ${escapeHtml(item.choice)}</small><br>
+    <small>Odds: ${escapeHtml(item.odd)}</small>
    </div>
    <button onclick="removeSportsSelection(${index})">Remove</button>
-  </div>
- `).join('');
+  </div>`;
+ }).join('');
 
  $('sportsSlipMessage').textContent='Your selection is ready.';
  updateSportsDockCount();
