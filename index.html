@@ -2267,11 +2267,23 @@ async function playRealWalletGame(game, choice, stake){
   }
   return 'playx-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+'-'+Math.random().toString(36).slice(2);
  })();
- const response=await fetch(ZENPAY_API+'/api/games/play',{
-  method:'POST',
-  headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},
-  body:JSON.stringify({game,choice,stake,requestId})
- });
+ // Stop waiting if the game service does not answer, so the bottle cannot spin forever.
+ const controller=new AbortController();
+ const requestTimeout=setTimeout(()=>controller.abort(),15000);
+ let response;
+ try{
+  response=await fetch(ZENPAY_API+'/api/games/play',{
+   method:'POST',
+   headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},
+   body:JSON.stringify({game,choice,stake,requestId}),
+   signal:controller.signal
+  });
+ }catch(fetchError){
+  if(fetchError.name==='AbortError')throw new Error('The game is taking too long. Please try again.');
+  throw fetchError;
+ }finally{
+  clearTimeout(requestTimeout);
+ }
  const result=await response.json().catch(()=>({}));
  if(!response.ok) throw new Error(result.error||'Game could not be settled.');
  realWalletBalance=Number(result.balance);
