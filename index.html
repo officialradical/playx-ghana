@@ -2537,10 +2537,16 @@ function stopSpinMusic(){
   bottle.style.transform='rotate('+next+'deg)';
   finishTimer=setTimeout(finishSpin,1750);
  }catch(error){
-  if(liveSpin)liveSpin.cancel();
+  if(liveSpin){
+   const elapsed=Date.now()-spinStarted;
+   const stoppedRotation=startRotation+(elapsed/1500)*360;
+   liveSpin.cancel();
+   bottle.style.transition='none';
+   bottle.style.transform='rotate('+stoppedRotation+'deg)';
+   bottle.dataset.rotation=String(stoppedRotation);
+  }
   stopSpinMusic();
-  $('spinResult').textContent=error.message;
-  // Keep errors inline; avoid a blocking browser alert while the game is open.
+  $('spinResult').textContent=error.message||'Spin could not be completed. Please try again.';
   spinning=false;
   buttons.forEach(b=>b.disabled=false);
  }
