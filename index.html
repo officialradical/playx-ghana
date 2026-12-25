@@ -849,22 +849,33 @@ body.aviator-active .aviator-screen{
 body.spin-active{padding:0;overflow:hidden}
 body.spin-active>header,body.spin-active>.banner-row,body.spin-active>.category-row,body.spin-active>nav.tabs,body.spin-active>footer,body.spin-active>.bottom-nav{display:none!important}
 body.spin-active main.container{position:fixed;inset:0;width:100vw;max-width:none;height:100vh;height:100dvh;overflow:hidden;padding:0;margin:0}
-body.spin-active .spin-screen{height:100dvh;min-height:100dvh;width:100%;box-sizing:border-box;margin:0;padding:calc(env(safe-area-inset-top) + 10px) 12px calc(env(safe-area-inset-bottom) + 22px);overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;justify-content:flex-start;gap:8px;background-image:url('./playx-wood-background.svg');background-size:cover;background-position:center;background-repeat:repeat-y}
-body.spin-active .spin-board{flex:0 0 auto;width:min(58vw,30vh,270px);margin:8px auto}
-body.spin-active .spin-result{flex:0 0 auto;margin:10px 0 8px}
-body.spin-active .spin-head,body.spin-active .spin-balance,body.spin-active .spin-add,body.spin-active .bet-box,body.spin-active .spin-range,body.spin-active .chips,body.spin-active .minmax,body.spin-active .spin-actions,body.spin-active .spin-note{flex-shrink:0}
-body.spin-active .spin-board{width:min(64vw,34vh,310px);margin:5px auto}
-body.spin-active .bet-box{margin:5px auto}
-body.spin-active .chips{margin:5px 0;padding:6px}
-body.spin-active .chip{padding:8px 2px}
-body.spin-active .spin-actions{margin:5px 0 0}
-body.spin-active .spin-actions button{min-height:68px;padding:10px 2px}
-body.spin-active .spin-caption{font-size:10px}
-body.spin-active .spin-note{padding:2px}
-@media(max-height:700px){
- body.spin-active .spin-board{width:min(48vw,29vh,245px)}
- body.spin-active .spin-balance{margin:5px 0 0;font-size:16px}
- body.spin-active .spin-actions button{min-height:55px;font-size:17px}
+body.spin-active .spin-screen{height:100dvh;min-height:100dvh;width:100%;box-sizing:border-box;margin:0;padding:calc(env(safe-area-inset-top) + 5px) 10px calc(env(safe-area-inset-bottom) + 8px);overflow:hidden;display:flex;flex-direction:column;justify-content:space-evenly;gap:3px;background-image:url('./playx-wood-background.svg');background-size:cover;background-position:center;background-repeat:no-repeat}
+body.spin-active .spin-head,body.spin-active .spin-balance,body.spin-active .spin-add,body.spin-active .spin-board,body.spin-active .spin-caption,body.spin-active .bet-box,body.spin-active .spin-range,body.spin-active .chips,body.spin-active .minmax,body.spin-active .spin-actions,body.spin-active .spin-result,body.spin-active .spin-note{flex:0 0 auto}
+body.spin-active .spin-head h2{font-size:clamp(19px,5vw,27px)}
+body.spin-active .spin-back,body.spin-active .spin-sound-toggle{padding:7px 9px;font-size:11px}
+body.spin-active .spin-balance{font-size:clamp(16px,4.5vw,21px);margin:2px auto}
+body.spin-active .spin-add{font-size:15px;padding:1px 0}
+body.spin-active .spin-board{width:min(43vw,25dvh,215px);margin:2px auto;border-width:7px}
+body.spin-active .orb-label{font-size:clamp(19px,5vw,27px)}
+body.spin-active .spin-caption{font-size:9px;line-height:1.1}
+body.spin-active .bet-box{margin:2px auto}
+body.spin-active .bet-amount{padding:5px 13px;font-size:16px}
+body.spin-active .spin-range{gap:6px;font-size:13px}
+body.spin-active .chips{margin:3px 0;padding:5px;gap:4px}
+body.spin-active .chip{padding:6px 2px;font-size:12px;min-height:32px}
+body.spin-active .minmax{font-size:10px;margin:2px 0}
+body.spin-active .spin-actions{margin:3px 0 0;gap:5px}
+body.spin-active .spin-actions button{min-height:46px;padding:6px 2px;font-size:17px}
+body.spin-active .spin-result{margin:3px 0;padding:8px 10px;font-size:clamp(12px,3.4vw,15px);line-height:1.25}
+body.spin-active .spin-note{font-size:10px;padding:0;text-align:center;line-height:1.1}
+@media(max-height:740px){
+ body.spin-active .spin-board{width:min(38vw,21dvh,175px)}
+ body.spin-active .spin-head h2{font-size:19px}
+ body.spin-active .spin-balance{font-size:16px}
+ body.spin-active .spin-actions button{min-height:40px;font-size:15px}
+ body.spin-active .spin-result{font-size:12px;padding:6px}
+ body.spin-active .chips{margin:2px 0;padding:4px}
+ body.spin-active .chip{min-height:29px;padding:4px 2px}
 }
  .promo-slider {
   width: 100%;
