@@ -49,6 +49,49 @@ async function getFootballFixtures(token: string) {
   }
 
   const fixtures = arr(payload.data, payload.results, payload.fixtures);
+
+  // Pull the 1X2 (Fulltime Result) market in one odds-feed request.
+  // If the account does not include odds access, fixtures still load with unavailable prices.
+  const oddsByFixture = new Map<string, { one: string | null; draw: string | null; two: string | null }>();
+  try {
+    const oddsParams = new URLSearchParams({
+      api_token: token,
+      include: "market;bookmaker",
+      "filters[markets]": "1",
+      per_page: "100",
+    });
+    const oddsResponse = await fetch(
+      `https://api.sportmonks.com/v3/football/odds/pre-match?${oddsParams}`,
+      { headers: { Accept: "application/json" } },
+    );
+    const oddsBody = await oddsResponse.text();
+    let oddsPayload: any;
+    try {
+      oddsPayload = JSON.parse(oddsBody);
+    } catch {
+      throw new Error(`Sportmonks odds returned invalid JSON (HTTP ${oddsResponse.status}).`);
+    }
+    if (!oddsResponse.ok) {
+      throw new Error(oddsPayload?.message || oddsPayload?.error || `Sportmonks odds returned HTTP ${oddsResponse.status}.`);
+    }
+    const oddsRows = arr(oddsPayload.data, oddsPayload.results);
+    for (const odd of oddsRows) {
+      if (Number(odd?.market_id ?? odd?.market?.id) !== 1) continue;
+      const fixtureId = String(odd?.fixture_id ?? odd?.fixture?.id ?? "");
+      if (!fixtureId) continue;
+      const label = String(odd?.label || odd?.name || "").trim().toLowerCase();
+      const value = String(odd?.value ?? "").trim();
+      if (!value || !/^\d+(\.\d+)?$/.test(value) || Number(value) <= 1) continue;
+      const current = oddsByFixture.get(fixtureId) || { one: null, draw: null, two: null };
+      if (["home", "1", "1x2 home"].includes(label)) current.one = value;
+      else if (["draw", "x", "tie"].includes(label)) current.draw = value;
+      else if (["away", "2", "1x2 away"].includes(label)) current.two = value;
+      oddsByFixture.set(fixtureId, current);
+    }
+  } catch (error) {
+    console.error("Sportmonks odds feed unavailable:", error);
+  }
+
   const events = fixtures.map((fixture: any) => {
     const participants = arr(fixture.participants);
     const home = participants.find((team: any) => team?.meta?.location === "home") || participants[0] || {};
@@ -78,11 +121,9 @@ async function getFootballFixtures(token: string) {
       tournament: fixture.league?.name || "Football",
       sport: "football",
       odds: {
-        one: null,
-        draw: null,
-        two: null,
+        ...(oddsByFixture.get(String(fixture.id)) || { one: null, draw: null, two: null }),
         market: "1X2",
-        provider: "Not supplied",
+        provider: "Sportmonks",
         suspended: false,
       },
     };
