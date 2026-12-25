@@ -1,29 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 150" role="img" aria-label="Standalone red propeller aircraft">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" role="img" aria-label="Red propeller aircraft">
 <defs>
- <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff3156"/><stop offset=".55" stop-color="#f00035"/><stop offset="1" stop-color="#a80027"/></linearGradient>
- <linearGradient id="wing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff4567"/><stop offset="1" stop-color="#bd002d"/></linearGradient>
+ <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff6680"/><stop offset=".38" stop-color="#ff1748"/><stop offset="1" stop-color="#a9002c"/></linearGradient>
+ <linearGradient id="wingpaint" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff496a"/><stop offset="1" stop-color="#c60032"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8bd9ff"/><stop offset="1" stop-color="#172b48"/></linearGradient>
 </defs>
-<g fill="url(#wing)" stroke="#ff3156" stroke-width="2.2" stroke-linejoin="round">
- <!-- rear tail fin -->
- <path d="M48 83 L31 45 Q28 38 35 40 L63 61 L77 72Z"/>
+<g stroke="#ff7189" stroke-width="2.2" stroke-linejoin="round">
  <!-- far wing -->
- <path d="M78 83 L122 49 Q143 34 173 35 L195 43 L179 52 L145 61 L109 94Z"/>
- <!-- near wing -->
- <path d="M79 88 L40 119 L15 121 L25 108 L59 81Z"/>
- <!-- horizontal tailplane -->
- <path d="M43 91 L13 82 L4 86 L18 103 L50 105Z"/>
- <!-- main fuselage -->
- <path d="M15 83 Q35 69 63 67 L165 65 Q185 66 198 74 L202 81 L190 89 Q174 96 150 97 L60 104 Q34 104 18 94Z"/>
- <!-- cockpit / canopy -->
- <path d="M125 68 L150 67 Q161 68 171 74 L155 80 L129 80Z" fill="#151e2b" stroke="#ff899c" stroke-width="1.6"/>
- <path d="M131 70 L148 69 L157 74 L145 77 L131 77Z" fill="#24425b" stroke="none"/>
- <!-- landing gear -->
- <path d="M83 99 L76 119 M137 97 L143 116" fill="none" stroke="#f20a39" stroke-width="5" stroke-linecap="round"/>
- <circle cx="73" cy="124" r="8" fill="#161b24" stroke="#ff3156" stroke-width="3"/>
- <circle cx="147" cy="121" r="7" fill="#161b24" stroke="#ff3156" stroke-width="3"/>
+ <path fill="url(#wingpaint)" d="M145 75 L218 24 Q238 12 264 18 L298 31 L283 43 L241 49 L178 91Z"/>
+ <!-- tailplane -->
+ <path fill="url(#wingpaint)" d="M45 91 L8 72 L2 78 L22 105 L61 111Z"/>
+ <!-- vertical tail -->
+ <path fill="url(#paint)" d="M55 91 L42 40 Q40 31 48 35 L86 70 L91 91Z"/>
+ <!-- main wing -->
+ <path fill="url(#wingpaint)" d="M142 88 L78 144 L39 151 L48 137 L107 81Z"/>
+ <!-- fuselage -->
+ <path fill="url(#paint)" d="M34 91 Q55 75 91 70 L277 68 Q306 69 326 81 L333 90 L323 101 Q299 111 267 112 L91 118 Q58 118 38 105Z"/>
+ <!-- cockpit windows -->
+ <path fill="url(#glass)" stroke="#ffd0d9" stroke-width="1.7" d="M211 72 L253 71 Q270 72 283 81 L261 91 L219 91Z"/>
+ <path fill="#18283b" stroke="#ff9bad" stroke-width="1.2" d="M218 75 L237 74 L245 88 L220 88Z"/>
+ <!-- landing struts and wheels -->
+ <path fill="none" stroke="#f5003d" stroke-width="5" stroke-linecap="round" d="M143 111 L132 139 M244 109 L252 136"/>
+ <circle cx="128" cy="146" r="10" fill="#101722" stroke="#ff4d70" stroke-width="3"/>
+ <circle cx="256" cy="143" r="9" fill="#101722" stroke="#ff4d70" stroke-width="3"/>
+ <!-- engine cowling -->
+ <path fill="url(#paint)" d="M313 76 Q328 75 339 82 L344 90 L338 99 Q326 105 312 101Z"/>
 </g>
-<!-- nose spinner and propeller -->
-<path d="M197 72 L207 76 L207 85 L197 89Z" fill="#ff1744" stroke="#ff8295" stroke-width="1.5"/>
-<path d="M208 80 C203 64 207 45 212 39 C217 45 219 64 213 80 C225 89 230 103 226 110 C217 109 210 96 210 84 C197 91 184 91 180 86 C184 78 198 76 208 80Z" fill="#ed0a3a" stroke="#ff5572" stroke-width="2" stroke-linejoin="round"/>
-<circle cx="211" cy="82" r="5" fill="#ffd3dc" stroke="#a90027" stroke-width="2"/>
+<!-- propeller -->
+<path d="M345 89 C333 71 337 48 346 42 C354 49 357 70 350 87 C365 98 371 116 364 122 C354 119 347 105 347 92 C331 101 314 99 310 92 C316 83 332 82 345 89Z" fill="#ed0a3a" stroke="#ff91a5" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="347" cy="90" r="6" fill="#ffd9e0" stroke="#a9002c" stroke-width="2"/>
 </svg>
