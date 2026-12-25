@@ -1154,9 +1154,37 @@ textarea {
 
 
 
+
+/* PLAYX GHANA CHRISTMAS EDITION */
+:root{--px-xmas-red:#b5102a;--px-xmas-gold:#f6c94a;--px-xmas-green:#16864b}
+body{background-image:radial-gradient(ellipse at 50% 0%,rgba(30,112,65,.12),transparent 42%)}
+header{background:linear-gradient(105deg,#a80e25 0%,#5c0919 52%,#a80e25 100%);border-bottom:2px solid var(--px-xmas-gold);box-shadow:0 3px 18px rgba(246,201,74,.18)}
+header:after{content:"✨  🎄  ✨";position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);font-size:12px;letter-spacing:8px;white-space:nowrap;pointer-events:none}
+.promo-slider{border-bottom:1px solid rgba(246,201,74,.55)}
+.home-top-heading strong{color:var(--px-xmas-gold)}
+.home-top-card{border-color:var(--px-xmas-gold);box-shadow:0 0 12px rgba(246,201,74,.09)}
+.hero{border:1px solid rgba(246,201,74,.6);box-shadow:0 0 18px rgba(246,201,74,.12)}
+.tabs{border-bottom:1px solid var(--px-xmas-gold)}
+.tabs button.active{color:var(--px-xmas-gold);border-bottom-color:var(--px-xmas-gold)}
+.xmas-greeting{margin:10px 0 15px;padding:9px 12px;border:1px solid rgba(246,201,74,.55);border-radius:10px;background:linear-gradient(90deg,rgba(129,12,32,.72),rgba(15,82,48,.58));text-align:center;color:#fff;font-size:12px;font-weight:700;letter-spacing:.25px}
+.xmas-greeting span{color:var(--px-xmas-gold)}
+.xmas-snow{position:fixed;inset:0;z-index:90;overflow:hidden;pointer-events:none}
+.xmas-snow i{position:absolute;top:-25px;color:#fff;font-style:normal;text-shadow:0 0 7px rgba(255,255,255,.8);animation:xmas-fall linear infinite;opacity:.8}
+.xmas-snow i:nth-child(1){left:5%;animation-duration:13s;font-size:12px}
+.xmas-snow i:nth-child(2){left:17%;animation-duration:17s;animation-delay:-7s;font-size:9px}
+.xmas-snow i:nth-child(3){left:29%;animation-duration:15s;animation-delay:-3s;font-size:13px}
+.xmas-snow i:nth-child(4){left:43%;animation-duration:19s;animation-delay:-11s;font-size:10px}
+.xmas-snow i:nth-child(5){left:57%;animation-duration:14s;animation-delay:-5s;font-size:12px}
+.xmas-snow i:nth-child(6){left:69%;animation-duration:18s;animation-delay:-9s;font-size:9px}
+.xmas-snow i:nth-child(7){left:81%;animation-duration:16s;animation-delay:-2s;font-size:13px}
+.xmas-snow i:nth-child(8){left:94%;animation-duration:20s;animation-delay:-13s;font-size:10px}
+@keyframes xmas-fall{to{transform:translate3d(18px,110vh,0) rotate(220deg)}}
+@media(prefers-reduced-motion:reduce){.xmas-snow i{animation:none;display:none}}
+
 </style>
 </head>
 <body>
+<div class="xmas-snow" aria-hidden="true"><i>❄</i><i>✦</i><i>❄</i><i>✧</i><i>❄</i><i>✦</i><i>❄</i><i>✧</i></div>
 
 <header>
 <div class="logo">
@@ -1192,6 +1220,7 @@ textarea {
 
 <!-- HOME -->
 <section id="home">
+<div class="xmas-greeting">🎄 <span>MERRY CHRISTMAS</span> · Wishing you joy from PLAYX GHANA 🎁</div>
 <!-- FEATURED TOP MATCHES -->
 <div class="home-top-matches">
  <div class="home-top-heading"><div><strong>Top Matches</strong><small>Featured teams and upcoming games</small></div><button onclick="showPage('sports')">See all ›</button></div>
