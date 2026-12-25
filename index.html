@@ -1307,6 +1307,44 @@ body.spin-active .spin-screen{
 .aviator-loss-result{color:#ff6874!important}
 #aviatorPlane{transition:transform .08s linear}
 @media(max-width:380px){.aviator-action-row{grid-template-columns:1fr}.aviator-action-row button{min-height:50px}}
+
+/* Custom red stunt-plane artwork and smooth crash-game scene */
+#aviatorPlane{
+  position:absolute!important;
+  z-index:4!important;
+  left:5%!important;
+  bottom:15%!important;
+  width:clamp(112px,34vw,170px)!important;
+  height:auto!important;
+  font-size:0!important;
+  line-height:0!important;
+  filter:drop-shadow(0 8px 8px #0009) drop-shadow(0 0 12px #ff344a66);
+  transform-origin:50% 50%;
+  transition:transform .09s linear;
+}
+.aviator-aircraft{display:block;width:100%;height:auto;overflow:visible}
+.aviator-stage{
+  background:
+    radial-gradient(ellipse at 78% 12%,#24425d55,transparent 36%),
+    linear-gradient(160deg,#111c2a 0%,#0b1726 54%,#090e18 100%)!important;
+}
+.aviator-stage:after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:42%;
+  background:linear-gradient(180deg,transparent,#07101caa);
+  pointer-events:none;z-index:1;
+}
+.aviator-stage.aviator-flying{
+  background:
+    radial-gradient(ellipse at 70% 18%,#356c8b66,transparent 38%),
+    linear-gradient(155deg,#183d59,#0a1c30 65%,#08111e)!important;
+}
+.aviator-stage.aviator-flying #aviatorPlane{filter:drop-shadow(0 8px 9px #0009) drop-shadow(0 0 18px #ff4c5eaa)}
+#aviatorMultiplier{z-index:5!important}
+#aviatorStatus{z-index:5!important}
+.aviator-main-panel #aviatorAutoCashout{box-sizing:border-box;width:100%;background:#101319;color:#fff;border:1px solid #414650;border-radius:9px;padding:11px}
+.aviator-quick button:active,.aviator-stake-row button:active{transform:scale(.97);filter:brightness(1.2)}
+.aviator-history span{flex:0 0 auto}
+.aviator-bets-feed{margin-bottom:16px}
 </style>
 </head>
 <body>
@@ -1519,7 +1557,25 @@ body.spin-active .spin-screen{
     <div class="aviator-stage" id="aviatorStage">
       <div class="aviator-rays"></div>
       <div id="aviatorMultiplier">1.00x</div>
-      <div id="aviatorPlane" aria-hidden="true">✈</div>
+      <div id="aviatorPlane" aria-hidden="true">
+        <svg class="aviator-aircraft" viewBox="0 0 180 110" role="img" aria-label="Red aircraft">
+          <defs>
+            <linearGradient id="planeBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9b9b"/><stop offset=".42" stop-color="#ed263b"/><stop offset="1" stop-color="#851020"/></linearGradient>
+            <linearGradient id="planeWing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6470"/><stop offset="1" stop-color="#a50e26"/></linearGradient>
+            <linearGradient id="planeGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9f5ff"/><stop offset="1" stop-color="#247fa7"/></linearGradient>
+          </defs>
+          <ellipse cx="89" cy="91" rx="61" ry="8" fill="#000" opacity=".24"/>
+          <path d="M17 61 L68 52 L82 29 L96 28 L103 51 L157 58 Q168 61 160 68 L103 70 L89 87 L77 87 L78 69 L23 70 Q11 69 17 61Z" fill="url(#planeBody)" stroke="#ffd2d4" stroke-width="2"/>
+          <path d="M48 43 L119 43 L139 51 L119 57 L47 56 L31 50Z" fill="url(#planeWing)" stroke="#ffc4c8" stroke-width="2"/>
+          <path d="M73 73 L116 73 L128 81 L115 87 L68 87 L58 81Z" fill="url(#planeWing)" stroke="#ffc4c8" stroke-width="2"/>
+          <path d="M83 48 L100 48 L111 57 L105 63 L82 62 L73 56Z" fill="url(#planeGlass)" stroke="#fff" stroke-width="1.5"/>
+          <path d="M20 58 L9 50 L10 76 L22 69Z" fill="#d71932" stroke="#ffd2d4" stroke-width="1.5"/>
+          <path d="M165 48 L171 35 M165 48 L174 61" stroke="#ffe6a6" stroke-width="3" stroke-linecap="round"/>
+          <path d="M4 62 H17" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="165" cy="58" r="4" fill="#ffe9b0"/>
+          <path d="M57 55 H69 M117 59 H132" stroke="#fff" stroke-width="2" opacity=".7"/>
+        </svg>
+      </div>
       <div id="aviatorStatus">READY FOR TAKEOFF</div>
     </div>
 
