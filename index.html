@@ -848,7 +848,10 @@ body.aviator-active .aviator-screen{
 body.spin-active{padding:0;overflow:hidden}
 body.spin-active>header,body.spin-active>.banner-row,body.spin-active>.category-row,body.spin-active>nav.tabs,body.spin-active>footer,body.spin-active>.bottom-nav{display:none!important}
 body.spin-active main.container{position:fixed;inset:0;width:100vw;max-width:none;height:100vh;height:100dvh;overflow:hidden;padding:0;margin:0}
-body.spin-active .spin-screen{height:100%;min-height:100%;width:100%;margin:0;padding:calc(env(safe-area-inset-top) + 10px) 12px calc(env(safe-area-inset-bottom) + 10px);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;background-image:url('./playx-wood-background.svg');background-size:cover;background-position:center;background-repeat:no-repeat}
+body.spin-active .spin-screen{height:100dvh;min-height:100dvh;width:100%;box-sizing:border-box;margin:0;padding:calc(env(safe-area-inset-top) + 10px) 12px calc(env(safe-area-inset-bottom) + 22px);overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;justify-content:flex-start;gap:8px;background-image:url('./playx-wood-background.svg');background-size:cover;background-position:center;background-repeat:repeat-y}
+body.spin-active .spin-board{flex:0 0 auto;width:min(58vw,30vh,270px);margin:8px auto}
+body.spin-active .spin-result{flex:0 0 auto;margin:10px 0 8px}
+body.spin-active .spin-head,body.spin-active .spin-balance,body.spin-active .spin-add,body.spin-active .bet-box,body.spin-active .spin-range,body.spin-active .chips,body.spin-active .minmax,body.spin-active .spin-actions,body.spin-active .spin-note{flex-shrink:0}
 body.spin-active .spin-board{width:min(64vw,34vh,310px);margin:5px auto}
 body.spin-active .bet-box{margin:5px auto}
 body.spin-active .chips{margin:5px 0;padding:6px}
@@ -2526,13 +2529,23 @@ function stopSpinMusic(){
   bottle.style.transform='rotate('+next+'deg)';
   finishTimer=setTimeout(finishSpin,2450);
  }catch(error){
+  // Keep the bottle visibly rolling briefly even if the game service errors.
+  // Do not invent or display a game result when the service has failed.
+  const elapsed=Date.now()-spinStarted;
+  const remaining=Math.max(0,1800-elapsed);
+  if(remaining) await new Promise(resolve=>setTimeout(resolve,remaining));
   if(liveSpin){
-   const elapsed=Date.now()-spinStarted;
-   const stoppedRotation=startRotation+(elapsed/spinCycleMs)*360;
+   const totalElapsed=Date.now()-spinStarted;
+   const rollingRotation=startRotation+(totalElapsed/spinCycleMs)*360;
    liveSpin.cancel();
+   const settledRotation=(Math.floor(rollingRotation/360)+1)*360;
    bottle.style.transition='none';
-   bottle.style.transform='rotate('+stoppedRotation+'deg)';
-   bottle.dataset.rotation=String(stoppedRotation);
+   bottle.style.transform='rotate('+rollingRotation+'deg)';
+   void bottle.offsetWidth;
+   bottle.style.transition='transform 650ms cubic-bezier(.12,.72,.18,1)';
+   bottle.style.transform='rotate('+settledRotation+'deg)';
+   await new Promise(resolve=>setTimeout(resolve,700));
+   bottle.dataset.rotation=String(settledRotation);
   }
   stopSpinMusic();
   $('spinResult').textContent=error.message||'Spin could not be completed. Please try again.';
