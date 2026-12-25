@@ -1402,6 +1402,9 @@ body.spin-active .spin-screen{
 }
 #aviatorRoundCountdown:empty{display:none!important}
 #aviatorRoundCountdown:not(:empty){z-index:10!important;background:transparent!important}
+/* Plane is positioned at the live point on the same SVG curve as its trail. */
+#aviatorPlane{position:absolute!important;left:0;top:0;bottom:auto!important;width:clamp(78px,20vw,120px)!important;height:auto!important;z-index:7!important;transform-origin:50% 50%!important;pointer-events:none!important}
+#aviatorPlaneImage{display:block!important;width:100%!important;height:auto!important;max-height:72px!important;object-fit:contain!important}
 </style>
 </head>
 <body>
@@ -3784,16 +3787,19 @@ function updateAviatorFlight(now){
  if(aviatorMultiplier>=aviatorCrashPoint){aviatorMultiplier=aviatorCrashPoint;finishAviatorCrash();return;}
  $('aviatorMultiplier').textContent=aviatorMultiplier.toFixed(2)+'x';
  const progress=Math.min(1,elapsed/18000);
- const x=Math.round(progress*220), y=-Math.round(progress*140);
- $('aviatorPlane').style.transform='translate3d('+x+'px,'+y+'px,0) rotate(-9deg)';
- // Grow the red flight trail only as far as the plane has travelled.
+ // Use one cubic flight curve for BOTH the plane and the visible trail.
+ const p0={x:22,y:282},p1={x:115,y:278},p2={x:430,y:96},p3={x:645,y:18};
+ const mix=(a,b,t)=>({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t});
+ const a=mix(p0,p1,progress),b=mix(p1,p2,progress),c=mix(p2,p3,progress);
+ const d=mix(a,b,progress),e=mix(b,c,progress),point=mix(d,e,progress);
  const trail=$('aviatorFlightPath');
- if(trail){
-  const endX=72+progress*255, endY=265-progress*150;
-  const control1X=72+progress*72, control1Y=265-progress*4;
-  const control2X=72+progress*190, control2Y=265-progress*118;
-  trail.setAttribute('d','M 18 286 C '+control1X+' '+control1Y+', '+control2X+' '+control2Y+', '+endX+' '+endY);
- }
+ if(trail)trail.setAttribute('d','M '+p0.x+' '+p0.y+' C '+a.x+' '+a.y+', '+d.x+' '+d.y+', '+point.x+' '+point.y);
+ const stage=$('aviatorStage'),plane=$('aviatorPlane');
+ const stageW=stage.clientWidth,stageH=stage.clientHeight;
+ plane.style.left=(point.x/700*stageW)+'px';
+ plane.style.top=(point.y/300*stageH)+'px';
+ plane.style.bottom='auto';
+ plane.style.transform='translate(-42%,-52%) rotate(-12deg)';
  $('aviatorCashoutButton').textContent='CASH OUT · GH₵'+(aviatorStakeAmount*aviatorMultiplier).toFixed(2);
  aviatorFrame=requestAnimationFrame(updateAviatorFlight);
 }
