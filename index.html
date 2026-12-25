@@ -94,6 +94,31 @@ body.games-active .bottom-nav{
   display:flex!important;
 }
 
+
+/* Dedicated Me view: show the account section only, keep bottom navigation */
+body.me-active>header,
+body.me-active>.promo-slider,
+body.me-active>.xmas-greeting,
+body.me-active>.banner-row,
+body.me-active>.category-row,
+body.me-active>nav.tabs,
+body.me-active>footer{
+  display:none!important;
+}
+body.me-active main.container{
+  padding-top:calc(env(safe-area-inset-top) + 16px)!important;
+  padding-bottom:calc(88px + env(safe-area-inset-bottom))!important;
+  min-height:100dvh!important;
+}
+body.me-active #account{
+  display:block!important;
+  width:100%!important;
+  margin:0!important;
+}
+body.me-active .bottom-nav{
+  display:flex!important;
+}
+
 /* Dedicated Wallet view: show the wallet section only, keep bottom navigation */
 body.wallet-active>header,
 body.wallet-active>.promo-slider,
@@ -2059,6 +2084,7 @@ function showPage(id){
   document.body.classList.toggle('openbets-active', id === 'openbets');
   document.body.classList.toggle('wallet-active', id === 'wallet');
   document.body.classList.toggle('games-active', id === 'games');
+  document.body.classList.toggle('me-active', id === 'account');
 
   // Hide every main section first
   document.querySelectorAll('main.container > section').forEach(section=>{
