@@ -3753,6 +3753,7 @@ function launchAviatorFlight(){
  $('aviatorCashoutButton').disabled=false;
  $('aviatorCashoutButton').textContent='CASH OUT · GH₵'+aviatorStakeAmount.toFixed(2);
  $('aviatorStage').classList.add('aviator-flying');
+ const trail=$('aviatorFlightPath');if(trail)trail.setAttribute('d','M 18 286 C 18 286, 18 286, 18 286');
  aviatorFrame=requestAnimationFrame(updateAviatorFlight);
 }
 function updateAviatorFlight(now){
@@ -3766,6 +3767,14 @@ function updateAviatorFlight(now){
  const progress=Math.min(1,elapsed/18000);
  const x=Math.round(progress*220), y=-Math.round(progress*140);
  $('aviatorPlane').style.transform='translate3d('+x+'px,'+y+'px,0) rotate(-9deg)';
+ // Grow the red flight trail only as far as the plane has travelled.
+ const trail=$('aviatorFlightPath');
+ if(trail){
+  const endX=72+progress*255, endY=265-progress*150;
+  const control1X=72+progress*72, control1Y=265-progress*4;
+  const control2X=72+progress*190, control2Y=265-progress*118;
+  trail.setAttribute('d','M 18 286 C '+control1X+' '+control1Y+', '+control2X+' '+control2Y+', '+endX+' '+endY);
+ }
  $('aviatorCashoutButton').textContent='CASH OUT · GH₵'+(aviatorStakeAmount*aviatorMultiplier).toFixed(2);
  aviatorFrame=requestAnimationFrame(updateAviatorFlight);
 }
