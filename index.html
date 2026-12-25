@@ -3860,7 +3860,7 @@ updateAviatorDisplay();
 // Load the transparent standalone aircraft artwork.
 const aviatorPlaneImage=$('aviatorPlaneImage');
 if(aviatorPlaneImage){
- aviatorPlaneImage.src='/assets/aviator-plane.svg';
+ aviatorPlaneImage.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20170%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22p%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23ff4770%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d90038%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20fill%3D%22url(%23p)%22%20stroke%3D%22%23ff5477%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8%20105%2029%2076%2068%2067%2098%2040%20123%2044%20145%2056%20184%2048%20202%2058%20211%2082%20195%2099%20166%20100%20130%20115%2076%20130%2018%20144%208%20132%2050%20120%2088%20103%20117%2091%20149%2080%20176%2069%20188%2078%20170%2091%20129%20105%2088%20120%2048%20132%208%20145Z%22%2F%3E%3Cpath%20d%3D%22M97%2040%20116%2022%20151%2028%20166%2042%20138%2055%20111%2052Z%22%2F%3E%3Cpath%20d%3D%22M186%2047%20199%208%20211%2018%20208%2054Z%22%2F%3E%3Cpath%20d%3D%22M205%2061%20225%2083%20218%20100%20200%2078Z%22%2F%3E%3Cpath%20d%3D%22M13%20105%202%2091%203%20119%2018%20130Z%22%2F%3E%3Cpath%20d%3D%22M68%2067%2052%2057%2040%2061%2054%2075Z%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M141%2073l8-14%208%2014%2015%202-12%209%204%2015-15-9-14%208%204-15-11-10z%22%20fill%3D%22%23b90036%22%20stroke%3D%22%23ff6a88%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E';
  aviatorPlaneImage.onload=()=>aviatorPlaneImage.classList.add('loaded');
  aviatorPlaneImage.onerror=()=>{const msg=$('aviatorMessage');if(msg)msg.textContent='Aircraft artwork failed to load.';};
 }
