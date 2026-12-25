@@ -1227,12 +1227,12 @@ textarea {
   <button type="button" onclick="toggleSportsPlacedBets()">MY PLACED BETS <span id="sportsPlacedCount">0</span></button>
  </div>
  <div class="sports-dock-controls">
-  <label for="sportsDockStake">Practice stake (GH₵)</label>
+  <label for="sportsDockStake">Stake (GH₵)</label>
   <input id="sportsDockStake" type="number" min="5" max="10000" step="1" value="5" oninput="syncDockStake()">
   <button type="button" class="sports-dock-confirm" onclick="confirmSportsSelection()">CONFIRM</button>
  </div>
  <div class="sports-placed-panel hidden" id="sportsPlacedPanel">
-  <strong>MY PLACED PRACTICE BETS</strong>
+  <strong>MY PLACED BETS</strong>
   <div id="sportsDockPlacedList" class="muted">No placed bets yet.</div>
  </div>
 </div>
@@ -1241,7 +1241,7 @@ textarea {
 <!-- OPEN BETS -->
 <section id="openbets" class="hidden">
  <h2>OPEN BETS</h2>
- <p class="muted">Your saved sports practice selections appear here.</p>
+ <p class="muted">Your confirmed bets appear here.</p>
  <div class="card">
   <h3>MY PLACED BETS</h3>
   <div id="openBetsList" class="muted">No placed bets yet.</div>
@@ -1367,15 +1367,15 @@ textarea {
           <span>Top</span>
         </div>
         <div class="aviator-feed-row">
-          <span>Practice game</span>
+          <span>Demo game</span>
           <strong>GH₵0.00</strong>
         </div>
         <small>Demo display · no real players or cash prizes</small>
       </div>
 
-      <p id="aviatorMessage">Choose your practice stake and start.</p>
+      <p id="aviatorMessage">Choose your stake and start.</p>
       <p class="aviator-disclaimer">
-        Practice game only. No real-money betting or cash prizes.
+        Demo game only. No real-money betting or cash prizes.
       </p>
 
     </div>
@@ -2622,7 +2622,7 @@ function renderSportsSlip(){
   </div>
  `).join('');
 
- $('sportsSlipMessage').textContent='Your practice selection is ready.';
+ $('sportsSlipMessage').textContent='Your selection is ready.';
  updateSportsDockCount();
 }
 
@@ -2671,14 +2671,14 @@ function renderSportsDockPlacedBets(){
  const count=$('sportsPlacedCount');
  if(count)count.textContent=String(selectedPracticePicks.length);
  if(!selectedPracticePicks.length){
-  list.textContent='No placed practice bets yet.';
+  list.textContent='No placed bets yet.';
   return;
  }
  list.innerHTML=selectedPracticePicks.slice().reverse().map(item=>`
   <div class="selection-item">
    <div><strong>${escapeHtml(item.team)}</strong><br>
    <small>${escapeHtml(item.choice||'')} · Odds: ${escapeHtml(item.odd||'—')}</small><br>
-   <small>Practice stake: ${fmt(item.stake)}</small><br>
+   <small>Stake: ${fmt(item.stake)}</small><br>
    <small>${escapeHtml(item.date||'')}</small></div>
   </div>`
  ).join('');
@@ -2695,7 +2695,7 @@ async function confirmSportsSelection(){
   return;
  }
  if(!playxCurrentUser){
-  $('sportsSlipMessage').textContent='Please log in to place a practice bet.';
+  $('sportsSlipMessage').textContent='Please log in to place your bet.';
   return;
  }
  const picks=pendingSportsSelections.map(item=>({
@@ -2704,17 +2704,17 @@ async function confirmSportsSelection(){
   choice:String(item.choice||''),
   odd:String(item.odd||'')
  }));
- if(!confirm('Confirm '+picks.length+' practice selection(s)?\\nTotal stake: '+fmt(stake)+'\\nPractice credits have no cash value.'))return;
+ if(!confirm('Confirm '+picks.length+' selection(s)?\\nTotal stake: '+fmt(stake)+'\\nDemo credits have no cash value.'))return;
 
  const betRef='PX-'+Date.now().toString(36).toUpperCase();
- $('sportsSlipMessage').textContent='Saving your practice bet...';
+ $('sportsSlipMessage').textContent='Saving your bet...';
  const {data,error}=await playxAuth.rpc('playx_place_practice_sports_bet',{
   p_bet_ref:betRef,
   p_stake:stake,
   p_selections:picks
  });
  if(error){
-  console.error('Practice sports bet failed:',error.message||error);
+  console.error('Sports bet failed:',error.message||error);
   $('sportsSlipMessage').textContent=error.message?.includes('Insufficient')?'Insufficient practice balance.':'Could not save your bet. Please try again.';
   return;
  }
@@ -2731,7 +2731,7 @@ async function confirmSportsSelection(){
  renderSportsSlip();
  renderSportsResults();
  await loadUserSportsBets();
- $('sportsSlipMessage').textContent='Practice bet placed. '+fmt(stake)+' deducted from your practice balance.';
+ $('sportsSlipMessage').textContent='Bet placed. '+fmt(stake)+' deducted from your demo balance.';
 }
 
 async function loadUserSportsBets(){
@@ -2775,7 +2775,7 @@ function renderSavedSportsSelections(){
  const placed=[...groups.entries()].reverse();
  boxes.forEach(box=>{
   if(!placed.length){
-   box.textContent='No placed practice bets yet.';
+   box.textContent='No placed bets yet.';
    return;
   }
   box.innerHTML=placed.map(([ref,items])=>{
@@ -2785,9 +2785,9 @@ function renderSavedSportsSelections(){
     <div class="selection-item">
      <div>
       <strong>${escapeHtml(ref)}</strong><br>
-      <small>${items.length} selection(s) · Total practice stake: ${fmt(total)}</small><br>
+      <small>${items.length} selection(s) · Total stake: ${fmt(total)}</small><br>
       ${items.map(item=>`<div><strong>${escapeHtml(item.team||'Match selection')}</strong><br><small>${escapeHtml(item.choice||'')} · Odds: ${escapeHtml(item.odd||'—')}</small></div>`).join('')}
-      <small>${escapeHtml(first.status||'Open · Practice')}</small><br>
+      <small>${escapeHtml(first.status||'Open')}</small><br>
       <small>${escapeHtml(first.date||'')}</small>
      </div>
     </div>`;
@@ -3311,7 +3311,7 @@ function startAviator(){
   }
 
   if(stake > credits){
-    $('aviatorMessage').textContent = 'Not enough practice credits.';
+    $('aviatorMessage').textContent = 'Not enough demo credits.';
     return;
   }
 
@@ -3364,7 +3364,7 @@ async function cashoutAviator(){
 
   $('aviatorStatus').textContent = 'CASHED OUT!';
   $('aviatorMessage').textContent =
-    'Practice win: GH₵' + winnings.toFixed(2) +
+    'Demo win: GH₵' + winnings.toFixed(2) +
     ' at ' + aviatorMultiplier.toFixed(2) + 'x';
 
   $('aviatorCashoutButton').disabled = true;
@@ -3381,7 +3381,7 @@ function finishAviatorCrash(){
   $('aviatorStatus').textContent = 'FLEW AWAY!';
   $('aviatorMessage').textContent =
     'Plane flew away at ' + aviatorMultiplier.toFixed(2) +
-    'x. Practice stake lost.';
+    'x. Stake lost.';
 
   $('aviatorCashoutButton').disabled = true;
   $('aviatorBetButton').disabled = false;
