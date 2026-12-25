@@ -117,6 +117,35 @@ body.openbets-active .bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:
 .sports-stake-options button{background:#111a26;color:#f4f6f8;border:1px solid #8d1b37;border-radius:9px;padding:12px 4px;font-weight:800;font-size:13px}
 .sports-stake-options button.active{background:#ffca16;color:#160b0d;border-color:#ffe36a;box-shadow:0 0 0 2px rgba(255,202,22,.18)}
 .sports-stake-summary{color:#cbd5df;font-size:14px;margin:8px 0 14px}
+.match-detail-view{background:#191d27;color:#f5f6fa;margin:0 -8px 180px;min-height:65vh;padding-bottom:18px}
+.match-detail-header{height:58px;background:#e7192b;display:flex;align-items:center;gap:18px;padding:0 16px;color:#fff}
+.match-detail-header button{border:0;background:none;color:#fff;font-size:34px;padding:0 8px}
+.match-detail-header strong{font-size:21px;font-weight:500;flex:1}
+.match-detail-hero{padding:18px 14px 22px;text-align:center;background:linear-gradient(180deg,#202531,#191d27)}
+.match-detail-league{color:#39d879;text-decoration:underline;margin-bottom:22px;font-size:14px}
+.match-detail-teams{display:grid;grid-template-columns:1fr 90px 1fr;align-items:center;gap:5px}
+.match-detail-teams>div:not(.match-detail-time){display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+.match-detail-teams img{width:42px;height:42px;object-fit:contain}
+.match-detail-teams strong{font-size:14px}
+.match-detail-time{display:flex;flex-direction:column;gap:4px;font-size:13px}
+.match-detail-time strong{background:#343b49;padding:4px 10px}
+.match-detail-time small{color:#aeb4c1}
+#detailGameId{display:block;margin-top:22px;color:#aeb4c1;font-size:12px}
+.match-detail-main-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:0 12px 14px;background:#191d27}
+.match-detail-main-tabs button{padding:12px 4px;background:#343b49;color:#fff;border:0;font-size:15px}
+.match-detail-main-tabs button.active{background:#fff;color:#171923}
+.match-detail-categories{display:flex;gap:22px;overflow-x:auto;white-space:nowrap;padding:14px 18px;border-bottom:1px solid #414653}
+.match-detail-categories button{background:none;border:0;color:#f3f4f7;font-weight:700;padding:8px 2px}
+.match-detail-categories button.active{color:#42d77a;border-bottom:3px solid #42d77a}
+.match-detail-market{border-bottom:1px solid #3a404c;padding:14px 12px}
+.match-detail-market h4{font-size:16px;font-weight:500;margin:0 0 16px}
+.match-detail-outcomes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.match-detail-outcomes button{background:#343b49;color:#3cda7a;border:0;padding:14px 3px;min-height:54px;font-weight:800;font-size:15px}
+.match-detail-outcomes button.selected{background:#ffd51a;color:#171923;outline:2px solid #fff}
+.match-detail-outcomes button:disabled{color:#8e95a3}
+.match-detail-empty{padding:28px 18px;text-align:center;color:#aeb4c1}
+body.match-detail-active #sportsResults,body.match-detail-active .sports-title,body.match-detail-active .sport-navigation,body.match-detail-active .sport-subnavigation,body.match-detail-active .odds-navigation,body.match-detail-active #refreshSports{display:none!important}
+body.match-detail-active #matchDetailView{display:block!important}
 .sports-bet-dock{position:fixed;left:10px;right:10px;bottom:calc(68px + env(safe-area-inset-bottom));z-index:29;background:#16090e;border:1px solid #b51f43;border-radius:14px;padding:10px;box-shadow:0 -5px 24px rgba(0,0,0,.42)}
 .sports-dock-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .sports-dock-top strong{display:block;color:#ffd21a;font-size:13px}
@@ -1190,6 +1219,39 @@ textarea {
 
 
 <div id="sportsResults"></div>
+<div id="matchDetailView" class="match-detail-view hidden">
+ <div class="match-detail-header">
+  <button type="button" onclick="closeMatchDetails()">‹</button>
+  <strong>Details</strong>
+  <span>⚽</span>
+ </div>
+ <div class="match-detail-hero">
+  <div class="match-detail-league" id="detailLeague">Football</div>
+  <div class="match-detail-teams">
+   <div><img id="detailHomeLogo" alt=""><strong id="detailHomeName">Home</strong></div>
+   <div class="match-detail-time"><span id="detailDate"></span><strong id="detailTime"></strong><small id="detailStatus"></small></div>
+   <div><img id="detailAwayLogo" alt=""><strong id="detailAwayName">Away</strong></div>
+  </div>
+  <small id="detailGameId"></small>
+ </div>
+ <div class="match-detail-main-tabs">
+  <button class="active" onclick="setMatchDetailTab('markets',this)">Markets</button>
+  <button onclick="setMatchDetailTab('stats',this)">Stats</button>
+  <button onclick="setMatchDetailTab('codes',this)">Codes</button>
+ </div>
+ <div id="matchDetailMarkets">
+  <div class="match-detail-categories">
+   <button class="active" onclick="setMatchMarketCategory('All',this)">All</button>
+   <button onclick="setMatchMarketCategory('Main',this)">Main</button>
+   <button onclick="setMatchMarketCategory('Goals',this)">Goals</button>
+   <button onclick="setMatchMarketCategory('Corners',this)">Corners</button>
+   <button onclick="setMatchMarketCategory('Half',this)">Half</button>
+   <button onclick="setMatchMarketCategory('Players',this)">Players</button>
+  </div>
+  <div id="matchDetailMarketList"></div>
+ </div>
+ <div id="matchDetailOther" class="match-detail-empty hidden">No additional match information is available yet.</div>
+</div>
 
 
 
@@ -2487,7 +2549,7 @@ function renderSportGroup(group){
   const best=Boolean(event.best_odds||event.is_best_odds||event.boosted||event.featured_odds);
 
   html+='<div class="event">';
-  html+='<div class="match-info">';
+  html+='<div class="match-info" role="button" tabindex="0" onclick="openMatchDetails(\''+escapeHtml(matchId)+'\')" onkeydown="if(event.key===\'Enter\')openMatchDetails(\''+escapeHtml(matchId)+'\')">';
   html+='<div class="match-team">'+
  (safeLogo(home.logo)?'<img class="team-logo" src="'+escapeHtml(safeLogo(home.logo))+'" alt="" onerror="this.style.display=\'none\'">':'')+
  escapeHtml(home.name)+'</div>';
@@ -2530,6 +2592,82 @@ html+='<div class="match-team">'+
 
  html+='</div>';
  return html;
+}
+
+let activeMatchDetail=null;
+let activeMatchMarketCategory='All';
+
+function findSportsEvent(matchId){
+ for(const group of sportsGroups){
+  const found=(group.events||[]).find((event,index)=>String(event.id||event.event_id||String(group.sport||'SPORT').toUpperCase()+'-'+index)===String(matchId));
+  if(found)return {event:found,group};
+ }
+ return null;
+}
+
+function openMatchDetails(matchId){
+ const found=findSportsEvent(matchId);
+ if(!found)return;
+ activeMatchDetail=found;
+ const event=found.event,group=found.group;
+ const home=getTeamInfo(event,'home'),away=getTeamInfo(event,'away');
+ const date=firstValue(event,['start_time','startTime','commence_time','date','match_time','time']);
+ $('detailLeague').textContent=group.competition||group.league||group.sport||'Football';
+ $('detailHomeName').textContent=home.name;
+ $('detailAwayName').textContent=away.name;
+ $('detailHomeLogo').src=safeLogo(home.logo)||'';
+ $('detailAwayLogo').src=safeLogo(away.logo)||'';
+ $('detailDate').textContent=formatMatchDate(date);
+ $('detailTime').textContent=formatMatchTime(date,eventStatus(event));
+ $('detailStatus').textContent=eventStatus(event);
+ $('detailGameId').textContent='Game ID '+String(event.id||event.event_id||matchId);
+ activeMatchMarketCategory='All';
+ document.body.classList.add('match-detail-active');
+ $('matchDetailMarkets').classList.remove('hidden');
+ $('matchDetailOther').classList.add('hidden');
+ renderMatchDetailMarkets();
+}
+
+function closeMatchDetails(){
+ document.body.classList.remove('match-detail-active');
+ activeMatchDetail=null;
+}
+
+function setMatchDetailTab(tab,button){
+ document.querySelectorAll('.match-detail-main-tabs button').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ const markets=tab==='markets';
+ $('matchDetailMarkets').classList.toggle('hidden',!markets);
+ $('matchDetailOther').classList.toggle('hidden',markets);
+ $('matchDetailOther').textContent=tab==='stats'?'Match statistics are not available from the current feed yet.':'Match codes are not available.';
+}
+
+function setMatchMarketCategory(category,button){
+ activeMatchMarketCategory=category;
+ document.querySelectorAll('.match-detail-categories button').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ renderMatchDetailMarkets();
+}
+
+function renderMatchDetailMarkets(){
+ if(!activeMatchDetail)return;
+ const event=activeMatchDetail.event;
+ const home=getTeamInfo(event,'home'),away=getTeamInfo(event,'away');
+ const odds=getMatchOdds(event);
+ const market=$('matchDetailMarketList');
+ if(activeMatchMarketCategory!=='All'&&activeMatchMarketCategory!=='Main'){
+  market.innerHTML='<div class="match-detail-empty">No '+escapeHtml(activeMatchMarketCategory.toLowerCase())+' markets are supplied by the current odds feed.</div>';
+  return;
+ }
+ const options=[
+  {label:'Home',name:home.name,odd:odds.home,choice:'1'},
+  {label:'Draw',name:'DRAW',odd:odds.draw,choice:'X'},
+  {label:'Away',name:away.name,odd:odds.away,choice:'2'}
+ ];
+ market.innerHTML='<div class="match-detail-market"><h4>▾ 1X2</h4><div class="match-detail-outcomes">'+options.map(option=>{
+  const selected=pendingSportsSelections.some(p=>p.matchId===String(event.id||event.event_id)&&p.choice===option.choice);
+  return '<button '+(!option.odd?'disabled':'')+' class="'+(selected?'selected':'')+'" data-match="'+escapeHtml(event.id||event.event_id)+'" data-team="'+escapeHtml(option.name)+'" data-odd="'+escapeHtml(option.odd||'')+'" data-choice="'+option.choice+'" onclick="selectMatchFromButton(this);renderMatchDetailMarkets()">'+escapeHtml(option.label)+'<br>'+(option.odd?escapeHtml(option.odd):'—')+'</button>';
+ }).join('')+'</div></div>';
 }
 
 /* SPORTS FILTERS */
