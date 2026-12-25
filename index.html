@@ -1574,26 +1574,44 @@ body.spin-active .spin-screen{
       <div class="aviator-rays"></div>
       <div id="aviatorMultiplier">1.00x</div>
       <div id="aviatorPlane" aria-hidden="true">
-<svg class="aviator-aircraft" viewBox="0 0 240 140" focusable="false">
+<svg class="aviator-aircraft" viewBox="0 0 740 420" focusable="false">
 <defs>
- <linearGradient id="avRed" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffb2b8"/><stop offset=".28" stop-color="#ff4054"/><stop offset=".72" stop-color="#d9002b"/><stop offset="1" stop-color="#780018"/></linearGradient>
- <linearGradient id="avWing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff7c88"/><stop offset="1" stop-color="#a80024"/></linearGradient>
- <linearGradient id="avGlass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e8fbff"/><stop offset="1" stop-color="#3b9bc3"/></linearGradient>
+ <linearGradient id="redWing" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#ff9b9f"/><stop offset=".3" stop-color="#ff283d"/><stop offset=".72" stop-color="#c90025"/><stop offset="1" stop-color="#710016"/></linearGradient>
+ <linearGradient id="redBody" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffb3b4"/><stop offset=".35" stop-color="#f12a40"/><stop offset="1" stop-color="#99001c"/></linearGradient>
+ <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#9caab4"/><stop offset="1" stop-color="#303944"/></linearGradient>
+ <radialGradient id="wheel"><stop stop-color="#ee3446"/><stop offset=".45" stop-color="#a80020"/><stop offset=".48" stop-color="#20252b"/><stop offset="1" stop-color="#080a0d"/></radialGradient>
 </defs>
-<ellipse cx="118" cy="119" rx="94" ry="10" fill="#000" opacity=".28"/>
-<!-- swept wings -->
-<path d="M94 67 L28 28 Q20 24 24 42 L71 88 L177 93 L218 48 Q225 35 212 38 L145 68Z" fill="url(#avWing)" stroke="#ffd0d5" stroke-width="2.4"/>
-<path d="M100 82 L45 112 Q37 119 52 119 L105 104 L168 105 L193 120 Q206 124 202 111 L151 80Z" fill="#b60027" stroke="#ff9aa4" stroke-width="2"/>
+<!-- upper wing -->
+<path d="M170 158 Q270 85 425 58 Q560 25 675 68 Q696 79 681 104 Q550 139 430 177 L240 226Z" fill="url(#redWing)" stroke="#ffb9bd" stroke-width="7"/>
+<path d="M185 164 Q370 106 660 77" fill="none" stroke="#ff9ba2" stroke-width="5" opacity=".7"/>
+<!-- lower wing -->
+<path d="M210 248 Q360 230 490 282 L655 348 Q681 362 658 373 L525 374 Q390 333 250 310Z" fill="url(#redWing)" stroke="#ffb4ba" stroke-width="7"/>
 <!-- fuselage -->
-<path d="M18 77 Q28 65 54 65 L194 69 Q222 70 232 78 Q224 91 194 93 L53 96 Q26 96 18 84Z" fill="url(#avRed)" stroke="#ffd5d9" stroke-width="2.5"/>
-<path d="M177 71 Q202 72 218 79 Q202 86 177 90Z" fill="url(#avGlass)" stroke="#fff" stroke-width="1.6"/>
-<path d="M43 70 L52 70 L52 91 L43 91Z M62 70 L69 70 L69 92 L62 92Z" fill="#ffd7dc" opacity=".85"/>
-<!-- engines and tail -->
-<path d="M100 51 L126 51 L135 69 L102 68Z" fill="#7d1024" stroke="#ffc0c7" stroke-width="2"/>
-<path d="M88 95 L119 95 L130 116 L112 116Z" fill="#9d0824" stroke="#ffc0c7" stroke-width="1.8"/>
-<path d="M18 77 L3 57 L8 98 L23 88Z" fill="#e51b3c" stroke="#ffd0d5" stroke-width="2"/>
-<circle cx="20" cy="82" r="4" fill="#fff2bd"/>
-<path d="M216 77 L234 77" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M72 213 Q130 177 225 184 L575 290 Q624 310 653 329 Q635 350 588 345 L218 285 Q112 269 72 238Z" fill="url(#redBody)" stroke="#ffb7bc" stroke-width="7"/>
+<path d="M275 232 L330 244 L350 268 L292 258Z M365 259 L420 274 L442 296 L381 283Z" fill="#24465b" stroke="#ffc6c9" stroke-width="6"/>
+<path d="M292 232 L322 240 L339 260 L306 253Z M378 261 L409 269 L427 288 L394 281Z" fill="#8ad4e7" opacity=".85"/>
+<!-- wing struts -->
+<path d="M255 183 L305 294 M420 154 L445 305" stroke="#a40020" stroke-width="16" stroke-linecap="round"/>
+<path d="M255 183 L305 294 M420 154 L445 305" stroke="#ff9ca4" stroke-width="5" stroke-linecap="round"/>
+<!-- tail fin -->
+<path d="M550 301 L590 188 Q602 172 613 195 L627 319Z" fill="url(#redWing)" stroke="#ffc0c4" stroke-width="6"/>
+<path d="M560 326 L682 335 Q710 345 691 360 L577 365Z" fill="#c90028" stroke="#ffadb4" stroke-width="6"/>
+<!-- engine cowling -->
+<ellipse cx="150" cy="218" rx="86" ry="82" fill="url(#redWing)" stroke="#ffc5c9" stroke-width="8"/>
+<ellipse cx="95" cy="218" rx="55" ry="60" fill="#171b21" stroke="#9ba7af" stroke-width="9"/>
+<ellipse cx="95" cy="218" rx="37" ry="42" fill="#05080b" stroke="#4e5961" stroke-width="5"/>
+<!-- propeller -->
+<path d="M92 218 Q62 166 70 109 Q74 84 88 99 Q106 151 103 210Z" fill="url(#silver)" stroke="#20262c" stroke-width="6"/>
+<path d="M95 218 Q129 266 124 321 Q120 346 105 331 Q86 282 85 224Z" fill="url(#silver)" stroke="#20262c" stroke-width="6"/>
+<circle cx="95" cy="218" r="17" fill="#dce4e9" stroke="#1b2229" stroke-width="6"/>
+<!-- landing gear -->
+<path d="M265 275 L228 351 M290 284 L307 350" stroke="#b90025" stroke-width="15" stroke-linecap="round"/>
+<circle cx="217" cy="365" r="40" fill="url(#wheel)" stroke="#11161b" stroke-width="9"/>
+<circle cx="312" cy="365" r="39" fill="url(#wheel)" stroke="#11161b" stroke-width="9"/>
+<circle cx="217" cy="365" r="14" fill="#ee263c"/><circle cx="312" cy="365" r="14" fill="#ee263c"/>
+<path d="M570 338 L600 372" stroke="#a40020" stroke-width="10"/>
+<circle cx="604" cy="378" r="15" fill="#171b20" stroke="#8c969d" stroke-width="5"/>
+<path d="M175 185 Q190 190 202 203" stroke="#fff" stroke-width="6" opacity=".65" fill="none"/>
 </svg>
 </div>
       <div id="aviatorStatus">READY FOR TAKEOFF</div>
