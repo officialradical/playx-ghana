@@ -103,6 +103,13 @@ label{display:block;margin-top:10px}
 .selection-item{background:#111a26;border-radius:8px;padding:12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .selection-item button{background:#a83232;color:white;padding:8px;border-radius:6px}
 .selection-empty{color:#abb2c0;padding:12px 0}
+.sports-stake-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.sports-stake-options button{background:#111a26;color:#f4f6f8;border:1px solid #8d1b37;border-radius:9px;padding:12px 4px;font-weight:800;font-size:13px}
+.sports-stake-options button.active{background:#ffca16;color:#160b0d;border-color:#ffe36a;box-shadow:0 0 0 2px rgba(255,202,22,.18)}
+.sports-stake-summary{color:#cbd5df;font-size:14px;margin:8px 0 14px}
+.sports-stake-summary strong{color:#ffcf19;font-size:18px}
+#sportsStake{width:100%;box-sizing:border-box;background:#10070a;color:white;border:1px solid #8d1b37;border-radius:9px;padding:13px;font-size:18px;font-weight:800}
+@media(min-width:520px){.sports-stake-options{grid-template-columns:repeat(4,minmax(0,1fr))}}
  
 /* PLAYX GHANA MATCHES PAGE REDESIGN */
 #sports{
@@ -1165,8 +1172,22 @@ textarea {
 <div class="selection-slip" id="selectionSlip">
 <h3>🟢 MY SELECTIONS</h3>
 <div id="selectionList" class="selection-empty">No selections yet.</div>
-<label>Practice Stake (GH₵)</label>
-<input id="sportsStake" type="number" min="5" max="10000" value="5">
+<label>Choose Your Stake (GH₵)</label>
+<input id="sportsStake" type="number" min="5" max="10000" step="1" value="5" oninput="syncSportsStakeButtons()">
+<div class="sports-stake-options" id="sportsStakeOptions">
+ <button type="button" class="active" data-stake="5" onclick="setSportsStake(5)">GH₵5</button>
+ <button type="button" data-stake="10" onclick="setSportsStake(10)">GH₵10</button>
+ <button type="button" data-stake="20" onclick="setSportsStake(20)">GH₵20</button>
+ <button type="button" data-stake="50" onclick="setSportsStake(50)">GH₵50</button>
+ <button type="button" data-stake="100" onclick="setSportsStake(100)">GH₵100</button>
+ <button type="button" data-stake="200" onclick="setSportsStake(200)">GH₵200</button>
+ <button type="button" data-stake="500" onclick="setSportsStake(500)">GH₵500</button>
+ <button type="button" data-stake="1000" onclick="setSportsStake(1000)">GH₵1,000</button>
+ <button type="button" data-stake="2000" onclick="setSportsStake(2000)">GH₵2,000</button>
+ <button type="button" data-stake="5000" onclick="setSportsStake(5000)">GH₵5,000</button>
+ <button type="button" data-stake="10000" onclick="setSportsStake(10000)">GH₵10,000</button>
+</div>
+<div class="sports-stake-summary">Selected stake: <strong id="sportsStakeDisplay">GH₵5.00</strong></div>
 <button class="primary" onclick="confirmSportsSelection()">CONFIRM SELECTION</button>
 <p id="sportsSlipMessage" class="green"></p>
 </div>
@@ -2533,6 +2554,24 @@ function removeSportsSelection(index){
  pendingSportsSelections.splice(index,1);
  renderSportsResults();
  renderSportsSlip();
+}
+
+function setSportsStake(amount){
+ const input=$('sportsStake');
+ if(!input)return;
+ input.value=String(amount);
+ syncSportsStakeButtons();
+}
+
+function syncSportsStakeButtons(){
+ const input=$('sportsStake');
+ if(!input)return;
+ const amount=Number(input.value);
+ const display=$('sportsStakeDisplay');
+ if(display)display.textContent=Number.isFinite(amount)?fmt(amount):'GH₵0.00';
+ document.querySelectorAll('#sportsStakeOptions button').forEach(button=>{
+  button.classList.toggle('active',Number(button.dataset.stake)===amount);
+ });
 }
 
 function confirmSportsSelection(){
