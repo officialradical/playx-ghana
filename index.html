@@ -69,6 +69,15 @@ label{display:block;margin-top:10px}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#050608;display:flex;justify-content:space-around;padding:9px 3px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #303542}
 .bottom-nav button{flex:1;min-width:0;background:none;color:#aeb3bf;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 1px;white-space:nowrap}
 .bottom-nav button span{font-size:21px}
+/* Open Bets is a focused screen: hide the home header, banners and top tabs. */
+body.openbets-active>header,
+body.openbets-active>.promo-slider,
+body.openbets-active>nav.tabs{display:none!important}
+body.openbets-active main.container{padding-top:14px;min-height:calc(100vh - 90px)}
+body.openbets-active #openbets{display:block!important}
+body.openbets-active #openbets h2{margin-top:4px}
+body.openbets-active #openbets .card{min-height:55vh}
+body.openbets-active .bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:50}
 .bottom-nav span{font-size:22px}
 .bottom-nav button.active{color:#27df7c}
 .footer{text-align:center;color:#9ca6b5;font-size:12px;padding:25px 15px;line-height:1.7}
@@ -1856,6 +1865,9 @@ function showPage(id){
 
   const page = $(id);
   if(!page) return;
+
+  // Open Bets uses a clean, dedicated view without the home header, banners or top tabs.
+  document.body.classList.toggle('openbets-active', id === 'openbets');
 
   // Hide every main section first
   document.querySelectorAll('main.container > section').forEach(section=>{
