@@ -67,7 +67,8 @@ h2{margin-top:8px}
 input{width:100%;padding:12px;background:#111722;border:1px solid #485266;color:white;border-radius:8px;margin:7px 0;font-size:16px}
 label{display:block;margin-top:10px}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#050608;display:flex;justify-content:space-around;padding:9px 3px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #303542}
-.bottom-nav button{background:none;color:#aeb3bf;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px}
+.bottom-nav button{flex:1;min-width:0;background:none;color:#aeb3bf;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 1px;white-space:nowrap}
+.bottom-nav button span{font-size:21px}
 .bottom-nav span{font-size:22px}
 .bottom-nav button.active{color:#27df7c}
 .footer{text-align:center;color:#9ca6b5;font-size:12px;padding:25px 15px;line-height:1.7}
@@ -1228,6 +1229,16 @@ textarea {
 </div>
 </section>
 
+<!-- OPEN BETS -->
+<section id="openbets" class="hidden">
+ <h2>OPEN BETS</h2>
+ <p class="muted">Your saved sports practice selections appear here.</p>
+ <div class="card">
+  <h3>MY PLACED BETS</h3>
+  <div id="openBetsList" class="muted">No placed bets yet.</div>
+ </div>
+</section>
+
 <!-- GAMES -->
 <section id="games" class="hidden">
 <h2>Games</h2>
@@ -1643,6 +1654,7 @@ Play, Explore and Enjoy!
 <button class="active" data-bottom="home" onclick="showPage('home')"><span>⌂</span>Home</button>
 <button data-bottom="sports" onclick="showPage('sports')"><span>☰</span>Menu</button>
 <button data-bottom="games" onclick="showPage('games')"><span>🎮</span>Games</button>
+<button data-bottom="openbets" onclick="showPage('openbets')"><span>💱</span>Open Bets</button>
 <button data-bottom="wallet" onclick="showPage('wallet')"><span>◉</span>Wallet</button>
 <button data-bottom="account" onclick="showPage('account')"><span>♙</span>Me</button>
 </div>
@@ -2688,24 +2700,25 @@ function confirmSportsSelection(){
 }
 
 function renderSavedSportsSelections(){
- const box=$('savedSportsSelections');
- if(!box)return;
-
- if(!selectedPracticePicks.length){
-  box.textContent='No saved selections yet.';
-  return;
- }
-
- box.innerHTML=selectedPracticePicks.slice().reverse().map(item=>`
-  <div class="selection-item">
-   <div>
-    <strong>${escapeHtml(item.team)}</strong><br>
-    <small>${escapeHtml(item.status)}</small><br>
-    <small>Stake: ${fmt(item.stake)}</small><br>
-    <small>${escapeHtml(item.date||'')}</small>
+ const boxes=[$('savedSportsSelections'),$('openBetsList')].filter(Boolean);
+ const placed=selectedPracticePicks.slice().reverse();
+ boxes.forEach(box=>{
+  if(!placed.length){
+   box.textContent='No placed practice bets yet.';
+   return;
+  }
+  box.innerHTML=placed.map(item=>`
+   <div class="selection-item">
+    <div>
+     <strong>${escapeHtml(item.team||'Match selection')}</strong><br>
+     <small>${escapeHtml(item.choice||'')} · Odds: ${escapeHtml(item.odd||'—')}</small><br>
+     <small>${escapeHtml(item.status||'Practice selection recorded')}</small><br>
+     <small>Stake: ${fmt(item.stake)}</small><br>
+     <small>${escapeHtml(item.date||'')}</small>
+    </div>
    </div>
-  </div>
- `).join('');
+  `).join('');
+ });
 }
 
 /* LOAD SPORTS FROM EXISTING SUPABASE FUNCTION */
