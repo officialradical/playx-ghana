@@ -3693,8 +3693,15 @@ async function loginWithPhone(){
   showPage('home');
 
  }catch(error){
-  $('loginMessage').textContent =
-   error.message || 'Unable to log in. Try again.';
+  let message = error.message || 'Unable to log in. Try again.';
+  try{
+   if(error?.context && typeof error.context.clone === 'function'){
+    const response = error.context.clone();
+    const payload = await response.json();
+    if(payload?.error) message = payload.error;
+   }
+  }catch(_){}
+  $('loginMessage').textContent = message;
  }
 }
 
