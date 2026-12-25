@@ -75,6 +75,8 @@ h2{margin-top:5px}
 <div class="card">Registered users: <strong id="userCount">—</strong></div>
 <div class="card">Practice wallets: <strong id="walletCount">—</strong></div>
 <div class="card">Pending practice requests: <strong id="pendingCount">—</strong></div>
+<div class="card">Customer real wallets: <strong id="realWalletCount">—</strong></div>
+<div class="card">Total customer balance: <strong id="realWalletTotal">—</strong></div>
 <button class="full" onclick="refreshAll()">Refresh Dashboard</button>
 </section>
 
@@ -306,6 +308,8 @@ async function loadCustomerAccounts(){
   $('userCount').textContent=users.length;
   $('walletCount').textContent=(practiceResult.wallets||[]).length;
   const realTotal=(realResult.wallets||[]).reduce((sum,w)=>sum+Number(w.balance||0),0);
+  $('realWalletCount').textContent=(realResult.wallets||[]).length;
+  $('realWalletTotal').textContent=money(realTotal);
   $('customerAccountSummary').textContent=
    customerAccountRows.length+' registered customer(s) · '+
    (practiceResult.wallets||[]).length+' practice wallet(s) · '+
@@ -392,6 +396,8 @@ async function loadRealWallets(){
   const realWallets=result.wallets||[];
   const total=realWallets.reduce((sum,w)=>sum+Number(w.balance||0),0);
   $('realWalletSummary').textContent='Total customer wallet balance: '+money(total)+' · '+realWallets.length+' wallet(s)';
+  $('realWalletCount').textContent=realWallets.length;
+  $('realWalletTotal').textContent=money(total);
   $('realWalletList').innerHTML=realWallets.map(w=>{
    const user=users.find(u=>u.id===w.user_id);
    return `<div class="card">
@@ -468,7 +474,11 @@ async function refreshAll(){
   await loadUsers();
   await loadWallets();
   await loadWithdrawals();
-  message('Dashboard information refreshed.');
+  // Load the main customer wallets during admin login/dashboard refresh,
+  // not only when the admin manually opens the wallet tab.
+  await loadRealWallets();
+  await loadCustomerAccounts();
+  message('Dashboard and customer wallet balances refreshed.');
  }catch(e){message(e.message)}
 }
 
