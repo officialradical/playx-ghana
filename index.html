@@ -3795,15 +3795,15 @@ function updateAviatorFlight(now){
 }
 async function cashoutAviator(auto=false){
  if(!aviatorRunning||aviatorHasCashedOut)return;
- aviatorHasCashedOut=true;aviatorRunning=false;aviatorRoundPhase='ended';
- if(aviatorFrame!==null)cancelAnimationFrame(aviatorFrame);
+ // Settle this player's stake, but keep the shared flight running until its crash.
+ aviatorHasCashedOut=true;
  const multiplier=aviatorMultiplier;
  const winnings=Number((aviatorStakeAmount*multiplier).toFixed(2));
  credits=Number((credits+winnings).toFixed(2));await persist();
  $('aviatorStatus').textContent=auto?'AUTO CASHED OUT':'CASHED OUT';
- $('aviatorMessage').textContent=(auto?'Auto cash out':'Cash out successful')+' · '+multiplier.toFixed(2)+'x · GH₵'+winnings.toFixed(2)+' returned.';
- $('aviatorCashoutButton').disabled=true;$('aviatorBetButton').disabled=false;
- $('aviatorStage').classList.remove('aviator-flying');
+ $('aviatorMessage').textContent=(auto?'Auto cash out':'Cash out successful')+' · '+multiplier.toFixed(2)+'x · GH₵'+winnings.toFixed(2)+' returned. Flight continues…';
+ $('aviatorCashoutButton').disabled=true;
+ $('aviatorBetButton').disabled=true;
  $('aviatorMultiplier').textContent=multiplier.toFixed(2)+'x';
  addAviatorHistory(multiplier.toFixed(2)+'x',true);updateAviatorDisplay();
 }
@@ -3811,12 +3811,14 @@ function finishAviatorCrash(){
  if(aviatorFrame!==null)cancelAnimationFrame(aviatorFrame);
  aviatorRunning=false;aviatorRoundPhase='ended';
  $('aviatorStatus').textContent='CRASHED AT '+aviatorMultiplier.toFixed(2)+'x';
- $('aviatorMessage').textContent='Flight ended at '+aviatorMultiplier.toFixed(2)+'x. GH₵'+aviatorStakeAmount.toFixed(2)+' practice stake lost.';
+ $('aviatorMessage').textContent=aviatorHasCashedOut
+  ? 'Flight ended at '+aviatorMultiplier.toFixed(2)+'x. Your cashout was already secured.'
+  : 'Flight ended at '+aviatorMultiplier.toFixed(2)+'x. GH₵'+aviatorStakeAmount.toFixed(2)+' practice stake lost.';
  $('aviatorCashoutButton').disabled=true;$('aviatorBetButton').disabled=false;
  $('aviatorStage').classList.remove('aviator-flying');$('aviatorStage').classList.add('aviator-crashed');
  $('aviatorMultiplier').textContent=aviatorMultiplier.toFixed(2)+'x';
  $('aviatorPlane').style.transform='translate3d(235px,-145px,0) rotate(24deg)';
- addAviatorHistory(aviatorMultiplier.toFixed(2)+'x',false);updateAviatorDisplay();
+ if(!aviatorHasCashedOut)addAviatorHistory(aviatorMultiplier.toFixed(2)+'x',false);updateAviatorDisplay();
 }
 function addAviatorHistory(result,won){
  const history=$('aviatorHistory'),list=$('aviatorHistoryList');
