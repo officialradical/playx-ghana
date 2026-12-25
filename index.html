@@ -1345,6 +1345,22 @@ body.spin-active .spin-screen{
 .aviator-quick button:active,.aviator-stake-row button:active{transform:scale(.97);filter:brightness(1.2)}
 .aviator-history span{flex:0 0 auto}
 .aviator-bets-feed{margin-bottom:16px}
+
+/* Strong, unmistakable custom red aircraft — override legacy emoji styling */
+#aviatorStage{position:relative;isolation:isolate}
+#aviatorPlane{
+ position:absolute!important;display:block!important;
+ left:4%!important;bottom:9%!important;top:auto!important;right:auto!important;
+ width:clamp(145px,42vw,215px)!important;height:auto!important;
+ z-index:6!important;font-size:0!important;line-height:0!important;
+ opacity:1!important;visibility:visible!important;
+ transform:translate3d(0,0,0) rotate(-5deg);
+ transform-origin:50% 50%;
+ filter:drop-shadow(0 8px 8px #000b) drop-shadow(0 0 16px #ff304f99);
+ transition:transform .08s linear!important;
+}
+#aviatorPlane .aviator-aircraft{display:block!important;width:100%!important;height:auto!important;overflow:visible}
+#aviatorStage.aviator-flying #aviatorPlane{filter:drop-shadow(0 8px 9px #000b) drop-shadow(0 0 20px #ff304f)}
 </style>
 </head>
 <body>
@@ -1558,24 +1574,28 @@ body.spin-active .spin-screen{
       <div class="aviator-rays"></div>
       <div id="aviatorMultiplier">1.00x</div>
       <div id="aviatorPlane" aria-hidden="true">
-        <svg class="aviator-aircraft" viewBox="0 0 180 110" role="img" aria-label="Red aircraft">
-          <defs>
-            <linearGradient id="planeBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9b9b"/><stop offset=".42" stop-color="#ed263b"/><stop offset="1" stop-color="#851020"/></linearGradient>
-            <linearGradient id="planeWing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6470"/><stop offset="1" stop-color="#a50e26"/></linearGradient>
-            <linearGradient id="planeGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9f5ff"/><stop offset="1" stop-color="#247fa7"/></linearGradient>
-          </defs>
-          <ellipse cx="89" cy="91" rx="61" ry="8" fill="#000" opacity=".24"/>
-          <path d="M17 61 L68 52 L82 29 L96 28 L103 51 L157 58 Q168 61 160 68 L103 70 L89 87 L77 87 L78 69 L23 70 Q11 69 17 61Z" fill="url(#planeBody)" stroke="#ffd2d4" stroke-width="2"/>
-          <path d="M48 43 L119 43 L139 51 L119 57 L47 56 L31 50Z" fill="url(#planeWing)" stroke="#ffc4c8" stroke-width="2"/>
-          <path d="M73 73 L116 73 L128 81 L115 87 L68 87 L58 81Z" fill="url(#planeWing)" stroke="#ffc4c8" stroke-width="2"/>
-          <path d="M83 48 L100 48 L111 57 L105 63 L82 62 L73 56Z" fill="url(#planeGlass)" stroke="#fff" stroke-width="1.5"/>
-          <path d="M20 58 L9 50 L10 76 L22 69Z" fill="#d71932" stroke="#ffd2d4" stroke-width="1.5"/>
-          <path d="M165 48 L171 35 M165 48 L174 61" stroke="#ffe6a6" stroke-width="3" stroke-linecap="round"/>
-          <path d="M4 62 H17" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="165" cy="58" r="4" fill="#ffe9b0"/>
-          <path d="M57 55 H69 M117 59 H132" stroke="#fff" stroke-width="2" opacity=".7"/>
-        </svg>
-      </div>
+<svg class="aviator-aircraft" viewBox="0 0 240 140" focusable="false">
+<defs>
+ <linearGradient id="avRed" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffb2b8"/><stop offset=".28" stop-color="#ff4054"/><stop offset=".72" stop-color="#d9002b"/><stop offset="1" stop-color="#780018"/></linearGradient>
+ <linearGradient id="avWing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff7c88"/><stop offset="1" stop-color="#a80024"/></linearGradient>
+ <linearGradient id="avGlass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e8fbff"/><stop offset="1" stop-color="#3b9bc3"/></linearGradient>
+</defs>
+<ellipse cx="118" cy="119" rx="94" ry="10" fill="#000" opacity=".28"/>
+<!-- swept wings -->
+<path d="M94 67 L28 28 Q20 24 24 42 L71 88 L177 93 L218 48 Q225 35 212 38 L145 68Z" fill="url(#avWing)" stroke="#ffd0d5" stroke-width="2.4"/>
+<path d="M100 82 L45 112 Q37 119 52 119 L105 104 L168 105 L193 120 Q206 124 202 111 L151 80Z" fill="#b60027" stroke="#ff9aa4" stroke-width="2"/>
+<!-- fuselage -->
+<path d="M18 77 Q28 65 54 65 L194 69 Q222 70 232 78 Q224 91 194 93 L53 96 Q26 96 18 84Z" fill="url(#avRed)" stroke="#ffd5d9" stroke-width="2.5"/>
+<path d="M177 71 Q202 72 218 79 Q202 86 177 90Z" fill="url(#avGlass)" stroke="#fff" stroke-width="1.6"/>
+<path d="M43 70 L52 70 L52 91 L43 91Z M62 70 L69 70 L69 92 L62 92Z" fill="#ffd7dc" opacity=".85"/>
+<!-- engines and tail -->
+<path d="M100 51 L126 51 L135 69 L102 68Z" fill="#7d1024" stroke="#ffc0c7" stroke-width="2"/>
+<path d="M88 95 L119 95 L130 116 L112 116Z" fill="#9d0824" stroke="#ffc0c7" stroke-width="1.8"/>
+<path d="M18 77 L3 57 L8 98 L23 88Z" fill="#e51b3c" stroke="#ffd0d5" stroke-width="2"/>
+<circle cx="20" cy="82" r="4" fill="#fff2bd"/>
+<path d="M216 77 L234 77" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
+</div>
       <div id="aviatorStatus">READY FOR TAKEOFF</div>
     </div>
 
@@ -3719,7 +3739,7 @@ function startAviator(){
   $('aviatorBetButton').disabled=true;
   $('aviatorCashoutButton').disabled=false;
   $('aviatorCashoutButton').textContent='CASH OUT · GH₵'+stake.toFixed(2);
-  $('aviatorPlane').style.transform='translate(0,0)';
+  $('aviatorPlane').style.transform='translate3d(0,0,0) rotate(-5deg)';
   $('aviatorStage').classList.add('aviator-flying');
   updateAviatorDisplay();
   aviatorFrame=requestAnimationFrame(updateAviatorFlight);
@@ -3741,7 +3761,7 @@ function updateAviatorFlight(now){
   }
   $('aviatorMultiplier').textContent=aviatorMultiplier.toFixed(2)+'x';
   const progress=Math.min(1,elapsed/14000);
-  $('aviatorPlane').style.transform='translate('+Math.round(progress*210)+'px,'+(-Math.round(progress*115))+'px) rotate(-12deg)';
+  $('aviatorPlane').style.transform='translate3d('+Math.round(progress*190)+'px,'+(-Math.round(progress*105))+'px,0) rotate(-10deg)';
   $('aviatorCashoutButton').textContent='CASH OUT · GH₵'+(aviatorStakeAmount*aviatorMultiplier).toFixed(2);
   aviatorFrame=requestAnimationFrame(updateAviatorFlight);
 }
@@ -3772,7 +3792,7 @@ function finishAviatorCrash(){
   $('aviatorBetButton').disabled=false;
   $('aviatorStage').classList.remove('aviator-flying');
   $('aviatorMultiplier').textContent=aviatorMultiplier.toFixed(2)+'x';
-  $('aviatorPlane').style.transform='translate(220px,-115px) rotate(25deg)';
+  $('aviatorPlane').style.transform='translate3d(190px,-105px,0) rotate(18deg)';
   addAviatorHistory(aviatorMultiplier.toFixed(2)+'x',false);
   updateAviatorDisplay();
 }
