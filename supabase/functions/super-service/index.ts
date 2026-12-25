@@ -32,7 +32,7 @@ async function getFootballFixtures(token: string) {
   const params = new URLSearchParams({
     api_token: token,
     include: "participants;scores;state;league;odds",
-    filters: "markets:1",
+    filters: "markets:1,80",
   });
   const end = new Date(new Date(date + "T00:00:00Z").getTime() + 6 * 86400000)
     .toISOString().slice(0, 10);
@@ -90,10 +90,22 @@ async function getFootballFixtures(token: string) {
           });
           return row?.value == null ? null : String(row.value);
         };
+        const totalOdds = rows.filter((odd: any) => {
+          const marketId = Number(odd?.market_id ?? odd?.market?.id ?? 0);
+          return marketId === 80 && !odd?.stopped && Number(odd?.value) > 1 &&
+            Number.isFinite(Number(odd?.total)) &&
+            ["over", "under"].includes(String(odd?.label || "").trim().toLowerCase());
+        }).map((odd: any) => ({
+          label: String(odd.label).trim(),
+          total: Number(odd.total),
+          value: String(odd.value),
+          bookmaker_id: odd.bookmaker_id ?? null,
+        }));
         return {
           one: price(["home", "1"]),
           draw: price(["draw", "x", "tie"]),
           two: price(["away", "2"]),
+          totals: totalOdds,
           market: "1X2",
           provider: "Sportmonks",
           suspended: false,
