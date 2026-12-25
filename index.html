@@ -2250,8 +2250,14 @@ async function playRealWalletGame(game, choice, stake){
  }
  const result=await response.json().catch(()=>({}));
  if(!response.ok) throw new Error(result.error||'Game could not be settled.');
- realWalletBalance=Number(result.balance);
- renderWallet();
+ // Always display the authoritative customer wallet balance from Supabase.
+ // The game API's returned balance may be stale after a winning payout.
+ if(!result || typeof result.won !== 'boolean' || !Number.isFinite(Number(result.payout))){
+  throw new Error('The game result could not be verified. Please refresh your wallet.');
+ }
+ if(playxCurrentUser?.id){
+  await loadRealWalletBalance(playxCurrentUser);
+ }
  return result;
 }
 
