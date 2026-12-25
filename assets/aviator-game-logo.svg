@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+<defs><radialGradient id="bg"><stop stop-color="#514b49"/><stop offset="1" stop-color="#171719"/></radialGradient><radialGradient id="glow"><stop stop-color="#ef123d" stop-opacity=".22"/><stop offset="1" stop-color="#ef123d" stop-opacity="0"/></radialGradient><filter id="blur"><feGaussianBlur stdDeviation="18"/></filter></defs>
+<rect width="640" height="640" rx="38" fill="url(#bg)"/><circle cx="320" cy="300" r="270" fill="url(#glow)" filter="url(#blur)"/>
+<g stroke="#a7a09a" stroke-opacity=".12" stroke-width="3"><path d="M0 0L640 640M640 0L0 640M320 0V640M0 320H640M90 0L550 640M550 0L90 640"/></g>
+<g transform="translate(95 100) rotate(-12 225 130)" fill="none" stroke="#fa1645" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M25 155L135 112L315 105L400 64L420 77L350 135L185 162L100 204L65 196L125 166L25 176Z"/><path d="M305 105L370 20L386 28L360 112M380 120L440 220L425 228L350 150M120 112L165 78L210 82L180 110M75 163L34 130L18 145L52 177"/></g>
+<text x="320" y="465" fill="#f31343" font-family="Arial,sans-serif" font-size="112" font-style="italic" font-weight="900" text-anchor="middle" letter-spacing="-5">Aviator</text>
+<path d="M235 510H405M260 540H380" stroke="#f31343" stroke-width="10" stroke-linecap="round"/>
+<path d="M535 60c-20-27-58-6-38 22l38 40 38-40c20-28-18-49-38-22Z" fill="none" stroke="#fff" stroke-width="7"/>
+</svg>
