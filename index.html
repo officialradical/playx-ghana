@@ -2661,72 +2661,88 @@ function renderSportsDockPlacedBets(){
  ).join('');
 }
 
-function confirmSportsSelection(){
+async function confirmSportsSelection(){
  const stake=Number($('sportsStake').value);
-
  if(!pendingSportsSelections.length){
   $('sportsSlipMessage').textContent='Please select a match first.';
   return;
  }
-
  if(!Number.isFinite(stake)||stake<5||stake>10000){
   $('sportsSlipMessage').textContent='Enter a stake between GH₵5 and GH₵10,000.';
   return;
  }
-
  if(stake>credits){
   $('sportsSlipMessage').textContent='Insufficient practice balance.';
   return;
  }
+ if(!playxCurrentUser){
+  $('sportsSlipMessage').textContent='Please log in to save your practice bet.';
+  return;
+ }
+ const picks=pendingSportsSelections.map(item=>({...item}));
+ const betRef='PX-'+Date.now().toString(36).toUpperCase();
+ const nextBalance=Number((credits-stake).toFixed(2));
+ if(!confirm('Confirm '+picks.length+' practice selection(s)?\\nTotal stake: '+fmt(stake)+'\\nThis will be deducted from your practice balance. Practice credits have no cash value.'))return;
 
- if(!confirm('Confirm '+pendingSportsSelections.length+' practice selection(s)?\nStake: '+fmt(stake)+'\nThese credits have no cash value.'))return;
+ const previousBalance=credits;
+ credits=nextBalance;
+ $('sportsSlipMessage').textContent='Saving your practice stake...';
+ await persist();
+ if(Math.abs(credits-nextBalance)>0.001){
+  $('sportsSlipMessage').textContent='The practice stake could not be saved. Your selections are still in the slip.';
+  return;
+ }
 
- credits-=stake;
-
- const saved=pendingSportsSelections.map(item=>({
+ const date=new Date().toLocaleString();
+ const saved=picks.map(item=>({
   ...item,
+  betRef,
+  totalStake:stake,
   stake,
-  status:'Practice selection recorded',
-  date:new Date().toLocaleString()
+  status:'Open · Practice',
+  date
  }));
-
  selectedPracticePicks.push(...saved);
  localStorage.setItem('playxSportsPracticePicks',JSON.stringify(selectedPracticePicks));
-
- persist();
  pendingSportsSelections=[];
-
  renderSportsResults();
  renderSportsSlip();
  renderSavedSportsSelections();
-
- $('sportsSlipMessage').textContent='Practice selection saved successfully.';
+ renderSportsDockPlacedBets();
+ updateSportsDockCount();
+ $('sportsSlipMessage').textContent='Practice bet saved. '+fmt(stake)+' deducted from your practice balance.';
  const dock=$('sportsDockStake');
  if(dock)dock.value=$('sportsStake').value;
- renderSportsDockPlacedBets();
- const dockCount=$('sportsDockCount');
- if(dockCount)dockCount.textContent=pendingSportsSelections.length+' selections';
 }
 
 function renderSavedSportsSelections(){
  const boxes=[$('savedSportsSelections'),$('openBetsList')].filter(Boolean);
- const placed=selectedPracticePicks.slice().reverse();
+ const groups=new Map();
+ selectedPracticePicks.forEach(item=>{
+  const key=item.betRef||('legacy-'+item.date+'-'+item.stake);
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push(item);
+ });
+ const placed=[...groups.entries()].reverse();
  boxes.forEach(box=>{
   if(!placed.length){
    box.textContent='No placed practice bets yet.';
    return;
   }
-  box.innerHTML=placed.map(item=>`
-   <div class="selection-item">
-    <div>
-     <strong>${escapeHtml(item.team||'Match selection')}</strong><br>
-     <small>${escapeHtml(item.choice||'')} · Odds: ${escapeHtml(item.odd||'—')}</small><br>
-     <small>${escapeHtml(item.status||'Practice selection recorded')}</small><br>
-     <small>Stake: ${fmt(item.stake)}</small><br>
-     <small>${escapeHtml(item.date||'')}</small>
-    </div>
-   </div>
-  `).join('');
+  box.innerHTML=placed.map(([ref,items])=>{
+   const first=items[0];
+   const total=Number(first.totalStake??first.stake??0);
+   return `
+    <div class="selection-item">
+     <div>
+      <strong>${escapeHtml(ref)}</strong><br>
+      <small>${items.length} selection(s) · Total practice stake: ${fmt(total)}</small><br>
+      ${items.map(item=>`<div><strong>${escapeHtml(item.team||'Match selection')}</strong><br><small>${escapeHtml(item.choice||'')} · Odds: ${escapeHtml(item.odd||'—')}</small></div>`).join('')}
+      <small>${escapeHtml(first.status||'Open · Practice')}</small><br>
+      <small>${escapeHtml(first.date||'')}</small>
+     </div>
+    </div>`;
+  }).join('');
  });
 }
 
