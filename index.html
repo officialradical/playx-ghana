@@ -397,6 +397,8 @@ body.match-detail-active #matchDetailView{display:block!important}
 .spin-screen{margin:0;padding:24px 14px calc(110px + env(safe-area-inset-bottom));background-color:#513321;background-image:url('./playx-wood-background.svg');background-size:cover;background-position:center;background-repeat:no-repeat;background-attachment:scroll;min-height:100%;box-sizing:border-box;overflow:visible}
 .spin-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .spin-head h2{margin:0;flex:1;text-align:center}
+.spin-sound-toggle{background:#25170f;color:#fff;border:1px solid #d6a77b;border-radius:7px;padding:9px 10px;font-size:12px;white-space:nowrap;min-width:76px}
+.spin-sound-toggle:active{transform:scale(.97)}
 .spin-back{background:#25170f;color:#fff;border:1px solid #d6a77b;border-radius:7px;padding:9px 12px;font-size:13px;white-space:nowrap}
 .spin-balance{font-size:19px;font-weight:bold;margin:12px 0 3px}
 .spin-add{background:none;color:#4afa35;font-size:17px;padding:5px 0}
@@ -1637,6 +1639,7 @@ body.spin-active .spin-screen{
 <div class="spin-head">
 <button class="spin-back" onclick="showPage('games')">← BACK</button>
 <h2>Spin da' Bottle</h2>
+<button class="spin-sound-toggle" id="spinSoundToggle" type="button" onclick="toggleSpinSound()" aria-pressed="false">🔊 Sound</button>
 </div>
 <div class="spin-balance">▱ <span id="spinBalance">GH₵100.00</span></div>
 <button class="spin-add" onclick="showPage('deposit')">
@@ -2323,7 +2326,23 @@ document.querySelectorAll('.chip').forEach(b=>{
 let spinAudio = null;
 let musicTimer = null;
 
+let spinSoundMuted = false;
+
+function updateSpinSoundButton(){
+  const button = document.getElementById('spinSoundToggle');
+  if(!button) return;
+  button.textContent = spinSoundMuted ? '🔇 Muted' : '🔊 Sound';
+  button.setAttribute('aria-pressed', String(spinSoundMuted));
+}
+
+function toggleSpinSound(){
+  spinSoundMuted = !spinSoundMuted;
+  if(spinSoundMuted) stopSpinMusic();
+  updateSpinSoundButton();
+}
+
 function startSpinMusic(){
+  if(spinSoundMuted) return;
   const AudioCtx = window.AudioContext || window.webkitAudioContext;
   if(!AudioCtx) return;
 
@@ -2347,7 +2366,7 @@ function startSpinMusic(){
     osc.type = 'sine';
     osc.frequency.value = notes[noteIndex % notes.length];
 
-    gain.gain.setValueAtTime(0.035, spinAudio.currentTime);
+    gain.gain.setValueAtTime(0.012, spinAudio.currentTime);
     gain.gain.exponentialRampToValueAtTime(
       0.001,
       spinAudio.currentTime + 0.35
@@ -2364,7 +2383,7 @@ function startSpinMusic(){
 }
 
 function playBottleSound(){
-  if(!spinAudio) return;
+  if(spinSoundMuted || !spinAudio) return;
 
   const osc = spinAudio.createOscillator();
   const gain = spinAudio.createGain();
@@ -2376,7 +2395,7 @@ function playBottleSound(){
     spinAudio.currentTime + 1.2
   );
 
-  gain.gain.setValueAtTime(0.08, spinAudio.currentTime);
+  gain.gain.setValueAtTime(0.035, spinAudio.currentTime);
   gain.gain.exponentialRampToValueAtTime(
     0.001,
     spinAudio.currentTime + 1.2
@@ -2403,7 +2422,7 @@ function stopSpinMusic(){
 
 
 function playBottleSound(){
-  if(!spinAudio)return;
+  if(spinSoundMuted || !spinAudio)return;
 
   const osc = spinAudio.createOscillator();
   const gain = spinAudio.createGain();
