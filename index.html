@@ -342,7 +342,7 @@ top:39%;
  background-size:contain;
  transform-origin:50% 50%;
  transform:rotate(0deg);
- transition:transform 3s cubic-bezier(.12,.7,.15,1);
+ transition:transform 1.2s cubic-bezier(.12,.7,.15,1);
  filter:drop-shadow(0 5px 4px #251407);
 }
 .spin-caption{text-align:center;color:#e1c7b2;font-size:11px;font-weight:bold}
@@ -2218,20 +2218,20 @@ function playBottleSound(){
   osc.frequency.setValueAtTime(180, spinAudio.currentTime);
   osc.frequency.exponentialRampToValueAtTime(
     60,
-    spinAudio.currentTime + 2.8
+    spinAudio.currentTime + 1.2
   );
 
   gain.gain.setValueAtTime(0.08, spinAudio.currentTime);
   gain.gain.exponentialRampToValueAtTime(
     0.001,
-    spinAudio.currentTime + 2.8
+    spinAudio.currentTime + 1.2
   );
 
   osc.connect(gain);
   gain.connect(spinAudio.destination);
 
   osc.start();
-  osc.stop(spinAudio.currentTime + 2.8);
+  osc.stop(spinAudio.currentTime + 1.2);
 }
 
 function stopSpinMusic(){
@@ -2256,18 +2256,18 @@ function playBottleSound(){
   osc.type = 'sawtooth';
   osc.frequency.setValueAtTime(180, spinAudio.currentTime);
   osc.frequency.exponentialRampToValueAtTime(
-    60, spinAudio.currentTime + 2.8
+    60, spinAudio.currentTime + 1.2
   );
 
   gain.gain.setValueAtTime(0.08, spinAudio.currentTime);
   gain.gain.exponentialRampToValueAtTime(
-    0.001, spinAudio.currentTime + 2.8
+    0.001, spinAudio.currentTime + 1.2
   );
 
   osc.connect(gain);
   gain.connect(spinAudio.destination);
   osc.start();
-  osc.stop(spinAudio.currentTime + 2.8);
+  osc.stop(spinAudio.currentTime + 1.2);
 }
 
 function stopSpinMusic(){
@@ -2326,7 +2326,7 @@ function stopSpinMusic(){
   // Three extra turns give the bottle a lively roll without dragging out landing.
   const liveAngle=((liveRotation%360)+360)%360;
   const adjustment=((angle-liveAngle+360)%360);
-  const next=liveRotation+(3*360)+adjustment;
+  const next=liveRotation+(1*360)+adjustment;
 
   let finished=false;
   const finishSpin=()=>{
@@ -2347,9 +2347,9 @@ function stopSpinMusic(){
    if(e.target===bottle&&e.propertyName==='transform')finishSpin();
   };
   bottle.addEventListener('transitionend',onEnd);
-  bottle.style.transition='transform 2.2s cubic-bezier(.12,.68,.18,1)';
+  bottle.style.transition='transform 1s cubic-bezier(.12,.68,.18,1)';
   bottle.style.transform='rotate('+next+'deg)';
-  finishTimer=setTimeout(finishSpin,2400);
+  finishTimer=setTimeout(finishSpin,1300);
  }catch(error){
   if(liveSpin)liveSpin.cancel();
   stopSpinMusic();
