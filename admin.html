@@ -89,7 +89,8 @@ h2{margin-top:5px}
 <h2>Customer Accounts</h2>
 <p class="small">Load registered customers and view their current wallet balances.</p>
 <label>Choose customer account</label>
-<select id="customerWalletUser"><option value="">Load customers first</option></select>
+<select id="customerWalletUser" onchange="showSelectedCustomerBalance()"><option value="">Load customers first</option></select>
+<p id="selectedCustomerBalance" class="small">Select a customer to see their current main-wallet balance.</p>
 <label>Amount (GH₵ customer wallet)</label>
 <input id="customerWalletAmount" type="number" min="0.01" max="100000" step="0.01" placeholder="Enter amount">
 <label>Reason</label>
@@ -316,6 +317,14 @@ async function loadCustomerAccounts(){
  }
 }
 
+function showSelectedCustomerBalance(){
+ const userId=$('customerWalletUser').value;
+ const selected=customerAccountRows.find(u=>u.id===userId);
+ $('selectedCustomerBalance').textContent=selected
+  ? 'Current main-wallet balance: '+money(selected.real?.balance||0)
+  : 'Select a customer to see their current main-wallet balance.';
+}
+
 async function adjustCustomerWallet(operation){
  const userId=$('customerWalletUser').value;
  const amount=Number($('customerWalletAmount').value);
@@ -332,6 +341,7 @@ async function adjustCustomerWallet(operation){
   $('customerWalletAmount').value='';
   await loadCustomerAccounts();
   $('customerWalletUser').value=userId;
+  showSelectedCustomerBalance();
  }catch(e){
   $('customerWalletMessage').textContent=e.message;
  }
