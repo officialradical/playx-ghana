@@ -1387,7 +1387,7 @@ body.spin-active .spin-screen{
 .aviator-bets-feed{border:1px solid #30343d;border-radius:15px;padding:12px;background:#14171d}
 @media(min-width:600px){.aviator-betting-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:420px){.aviator-stage{height:270px!important}.aviator-screen{padding:8px!important}.aviator-header strong{font-size:18px!important}}
-</style>
+#aviatorPlane{position:absolute!important;display:block!important;left:4%!important;bottom:9%!important;width:clamp(170px,46vw,285px)!important;height:auto!important;z-index:7!important;font-size:0!important;line-height:0!important;filter:drop-shadow(0 5px 15px #ed164b99);transition:transform .08s linear!important}#aviatorPlaneImage{display:block!important;width:100%!important;height:auto!important;object-fit:contain!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}</style>
 </head>
 <body>
 <div class="xmas-snow" aria-hidden="true"><i>❄</i><i>✦</i><i>❄</i><i>✧</i><i>❄</i><i>✦</i><i>❄</i><i>✧</i></div>
@@ -1601,47 +1601,7 @@ body.spin-active .spin-screen{
       <svg class="aviator-flight-graph" viewBox="0 0 700 300" preserveAspectRatio="none" aria-hidden="true"><path id="aviatorFlightPath" d="M0 295 C150 292 230 260 330 220 S520 95 700 10" fill="none" stroke="#ff4356" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 10" opacity=".72"/></svg>
       <div id="aviatorRoundCountdown" aria-live="polite"></div>
       <div id="aviatorMultiplier">1.00x</div>
-      <div id="aviatorPlane" aria-hidden="true">
-<svg class="aviator-aircraft" viewBox="0 0 740 420" focusable="false">
-<defs>
- <linearGradient id="redWing" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#ff9b9f"/><stop offset=".3" stop-color="#ff283d"/><stop offset=".72" stop-color="#c90025"/><stop offset="1" stop-color="#710016"/></linearGradient>
- <linearGradient id="redBody" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffb3b4"/><stop offset=".35" stop-color="#f12a40"/><stop offset="1" stop-color="#99001c"/></linearGradient>
- <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#9caab4"/><stop offset="1" stop-color="#303944"/></linearGradient>
- <radialGradient id="wheel"><stop stop-color="#ee3446"/><stop offset=".45" stop-color="#a80020"/><stop offset=".48" stop-color="#20252b"/><stop offset="1" stop-color="#080a0d"/></radialGradient>
-</defs>
-<!-- upper wing -->
-<path d="M170 158 Q270 85 425 58 Q560 25 675 68 Q696 79 681 104 Q550 139 430 177 L240 226Z" fill="url(#redWing)" stroke="#ffb9bd" stroke-width="7"/>
-<path d="M185 164 Q370 106 660 77" fill="none" stroke="#ff9ba2" stroke-width="5" opacity=".7"/>
-<!-- lower wing -->
-<path d="M210 248 Q360 230 490 282 L655 348 Q681 362 658 373 L525 374 Q390 333 250 310Z" fill="url(#redWing)" stroke="#ffb4ba" stroke-width="7"/>
-<!-- fuselage -->
-<path d="M72 213 Q130 177 225 184 L575 290 Q624 310 653 329 Q635 350 588 345 L218 285 Q112 269 72 238Z" fill="url(#redBody)" stroke="#ffb7bc" stroke-width="7"/>
-<path d="M275 232 L330 244 L350 268 L292 258Z M365 259 L420 274 L442 296 L381 283Z" fill="#24465b" stroke="#ffc6c9" stroke-width="6"/>
-<path d="M292 232 L322 240 L339 260 L306 253Z M378 261 L409 269 L427 288 L394 281Z" fill="#8ad4e7" opacity=".85"/>
-<!-- wing struts -->
-<path d="M255 183 L305 294 M420 154 L445 305" stroke="#a40020" stroke-width="16" stroke-linecap="round"/>
-<path d="M255 183 L305 294 M420 154 L445 305" stroke="#ff9ca4" stroke-width="5" stroke-linecap="round"/>
-<!-- tail fin -->
-<path d="M550 301 L590 188 Q602 172 613 195 L627 319Z" fill="url(#redWing)" stroke="#ffc0c4" stroke-width="6"/>
-<path d="M560 326 L682 335 Q710 345 691 360 L577 365Z" fill="#c90028" stroke="#ffadb4" stroke-width="6"/>
-<!-- engine cowling -->
-<ellipse cx="150" cy="218" rx="86" ry="82" fill="url(#redWing)" stroke="#ffc5c9" stroke-width="8"/>
-<ellipse cx="95" cy="218" rx="55" ry="60" fill="#171b21" stroke="#9ba7af" stroke-width="9"/>
-<ellipse cx="95" cy="218" rx="37" ry="42" fill="#05080b" stroke="#4e5961" stroke-width="5"/>
-<!-- propeller -->
-<path d="M92 218 Q62 166 70 109 Q74 84 88 99 Q106 151 103 210Z" fill="url(#silver)" stroke="#20262c" stroke-width="6"/>
-<path d="M95 218 Q129 266 124 321 Q120 346 105 331 Q86 282 85 224Z" fill="url(#silver)" stroke="#20262c" stroke-width="6"/>
-<circle cx="95" cy="218" r="17" fill="#dce4e9" stroke="#1b2229" stroke-width="6"/>
-<!-- landing gear -->
-<path d="M265 275 L228 351 M290 284 L307 350" stroke="#b90025" stroke-width="15" stroke-linecap="round"/>
-<circle cx="217" cy="365" r="40" fill="url(#wheel)" stroke="#11161b" stroke-width="9"/>
-<circle cx="312" cy="365" r="39" fill="url(#wheel)" stroke="#11161b" stroke-width="9"/>
-<circle cx="217" cy="365" r="14" fill="#ee263c"/><circle cx="312" cy="365" r="14" fill="#ee263c"/>
-<path d="M570 338 L600 372" stroke="#a40020" stroke-width="10"/>
-<circle cx="604" cy="378" r="15" fill="#171b20" stroke="#8c969d" stroke-width="5"/>
-<path d="M175 185 Q190 190 202 203" stroke="#fff" stroke-width="6" opacity=".65" fill="none"/>
-</svg>
-</div>
+      <div id="aviatorPlane" aria-hidden="true"><img id="aviatorPlaneImage" alt="PLAYX Aviator red aircraft" /></div>
       <div id="aviatorStatus">READY FOR TAKEOFF</div>
     </div>
 
@@ -3853,6 +3813,11 @@ function addAviatorHistory(result,won){
 }
 updateAviatorDisplay();
 
+// Load the aircraft image supplied by the user from this repository asset.
+fetch('https://raw.githubusercontent.com/officialradical/playx-ghana/main/assets/aviator-plane-reference.jpg.b64',{cache:'no-store'})
+ .then(response=>{if(!response.ok)throw new Error('Aircraft image unavailable');return response.text();})
+ .then(base64=>{const planeImage=$('aviatorPlaneImage');if(planeImage)planeImage.src='data:image/jpeg;base64,'+base64.trim();})
+ .catch(()=>{const status=$('aviatorMessage');if(status)status.textContent='Aircraft image could not load. Please refresh the game.';});
 /* LOGOUT */
 async function logoutUser(){
  const {error}=await playxAuth.auth.signOut();
