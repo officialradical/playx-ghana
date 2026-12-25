@@ -1181,6 +1181,36 @@ header:after{content:"✨  🎄  ✨";position:absolute;left:50%;bottom:-13px;tr
 @keyframes xmas-fall{to{transform:translate3d(18px,110vh,0) rotate(220deg)}}
 @media(prefers-reduced-motion:reduce){.xmas-snow i{animation:none;display:none}}
 
+
+/* Full-bleed wooden background for Spin Da Bottle */
+body.spin-active,
+body.spin-active main.container,
+body.spin-active #spin,
+body.spin-active .spin-screen{
+  background-color:#4b2e1d!important;
+  background-image:url('./playx-wood-background.svg')!important;
+  background-size:100% auto!important;
+  background-position:center top!important;
+  background-repeat:repeat-y!important;
+  background-attachment:scroll!important;
+}
+body.spin-active main.container,
+body.spin-active #spin{
+  min-height:100dvh!important;
+  height:100dvh!important;
+  width:100vw!important;
+  max-width:none!important;
+  margin:0!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+body.spin-active .spin-screen{
+  min-height:100dvh!important;
+  height:100dvh!important;
+  width:100%!important;
+  margin:0!important;
+  background-color:transparent!important;
+}
 </style>
 </head>
 <body>
@@ -2304,7 +2334,7 @@ function stopSpinMusic(){
    {transform:'rotate('+startRotation+'deg)'},
    {transform:'rotate('+(startRotation+360)+'deg)'}
   ],
-  {duration:220,easing:'linear',iterations:Infinity}
+  {duration:1500,easing:'linear',iterations:Infinity}
  );
 
  try{
@@ -2316,7 +2346,7 @@ function stopSpinMusic(){
 
   // Preserve the exact forward rotation already made while the result loaded.
   const elapsed=Date.now()-spinStarted;
-  const liveRotation=startRotation+(elapsed/220)*360;
+  const liveRotation=startRotation+(elapsed/1500)*360;
   liveSpin.cancel();
   bottle.style.transition='none';
   bottle.style.transform='rotate('+liveRotation+'deg)';
@@ -2347,14 +2377,14 @@ function stopSpinMusic(){
    if(e.target===bottle&&e.propertyName==='transform')finishSpin();
   };
   bottle.addEventListener('transitionend',onEnd);
-  bottle.style.transition='transform 1s cubic-bezier(.12,.68,.18,1)';
+  bottle.style.transition='transform 1.4s cubic-bezier(.18,.72,.22,1)';
   bottle.style.transform='rotate('+next+'deg)';
-  finishTimer=setTimeout(finishSpin,1300);
+  finishTimer=setTimeout(finishSpin,1750);
  }catch(error){
   if(liveSpin)liveSpin.cancel();
   stopSpinMusic();
   $('spinResult').textContent=error.message;
-  if(document.body.classList.contains('spin-active'))alert(error.message);
+  // Keep errors inline; avoid a blocking browser alert while the game is open.
   spinning=false;
   buttons.forEach(b=>b.disabled=false);
  }
@@ -3873,42 +3903,3 @@ async function submitZenpayPayment() {
 </script>
  
 </body>
-</html>
-
-
-/* FULL WOOD SURFACE FOR THE ENTIRE SPIN SCREEN */
-body.spin-active,
-body.spin-active main.container,
-body.spin-active #spin,
-body.spin-active .spin-screen{
-  background-color:#4a2b18!important;
-  background-image:url('./playx-wood-background.svg')!important;
-  background-size:cover!important;
-  background-position:center center!important;
-  background-repeat:no-repeat!important;
-  background-attachment:fixed!important;
-}
-body.spin-active main.container{
-  min-height:100dvh!important;
-}
-body.spin-active #spin{
-  min-height:100dvh!important;
-  height:100dvh!important;
-  width:100%!important;
-  border:0!important;
-  box-shadow:none!important;
-}
-
-
-/* Match the warm brown wooden planks in the supplied reference */
-body.spin-active,
-body.spin-active main.container,
-body.spin-active #spin,
-body.spin-active .spin-screen{
-  background-color:#67432e!important;
-  background-image:url('./playx-wood-background.svg')!important;
-  background-size:100% 260px!important;
-  background-position:top center!important;
-  background-repeat:repeat-y!important;
-  background-attachment:fixed!important;
-}
