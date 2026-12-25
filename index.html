@@ -2469,6 +2469,11 @@ function stopSpinMusic(){
  const stake=realStakeFor('spinStake');
  if(stake===null)return;
  closeWinPopup();
+ // Show the stake leaving the main wallet immediately on tap. Supabase remains
+ // authoritative and the confirmed settlement refreshes this preview balance.
+ const balanceBeforeSpin=realWalletBalance;
+ realWalletBalance=Math.max(0,Number((balanceBeforeSpin-stake).toFixed(2)));
+ renderWallet();
  spinning=true;
  startSpinMusic();
  playBottleSound();
@@ -2536,6 +2541,9 @@ function stopSpinMusic(){
   bottle.style.transform='rotate('+next+'deg)';
   finishTimer=setTimeout(finishSpin,2450);
  }catch(error){
+  // Reconcile the immediate stake preview with the authoritative wallet if
+  // the request fails or its network response is uncertain.
+  if(playxCurrentUser?.id) await loadRealWalletBalance(playxCurrentUser);
   // Keep the bottle visibly rolling briefly even if the game service errors.
   // Do not invent or display a game result when the service has failed.
   const elapsed=Date.now()-spinStarted;
