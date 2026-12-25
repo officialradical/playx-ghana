@@ -2496,13 +2496,14 @@ function stopSpinMusic(){
  let liveSpin=null;
  let finishTimer=null;
 
- // Start the bottle moving on the same tap, without waiting for the server.
+ // Start at full speed immediately; keep the motion continuous while the result is requested.
+ const spinCycleMs=420;
  liveSpin=bottle.animate(
   [
    {transform:'rotate('+startRotation+'deg)'},
    {transform:'rotate('+(startRotation+360)+'deg)'}
   ],
-  {duration:1500,easing:'linear',iterations:Infinity}
+  {duration:spinCycleMs,easing:'linear',iterations:Infinity}
  );
 
  try{
@@ -2514,7 +2515,7 @@ function stopSpinMusic(){
 
   // Preserve the exact forward rotation already made while the result loaded.
   const elapsed=Date.now()-spinStarted;
-  const liveRotation=startRotation+(elapsed/1500)*360;
+  const liveRotation=startRotation+(elapsed/spinCycleMs)*360;
   liveSpin.cancel();
   bottle.style.transition='none';
   bottle.style.transform='rotate('+liveRotation+'deg)';
@@ -2524,7 +2525,7 @@ function stopSpinMusic(){
   // Three extra turns give the bottle a lively roll without dragging out landing.
   const liveAngle=((liveRotation%360)+360)%360;
   const adjustment=((angle-liveAngle+360)%360);
-  const next=liveRotation+(1*360)+adjustment;
+  const next=liveRotation+(2*360)+adjustment;
 
   let finished=false;
   const finishSpin=()=>{
@@ -2545,13 +2546,13 @@ function stopSpinMusic(){
    if(e.target===bottle&&e.propertyName==='transform')finishSpin();
   };
   bottle.addEventListener('transitionend',onEnd);
-  bottle.style.transition='transform 1.4s cubic-bezier(.18,.72,.22,1)';
+  bottle.style.transition='transform 2.1s cubic-bezier(.08,.82,.17,1)';
   bottle.style.transform='rotate('+next+'deg)';
-  finishTimer=setTimeout(finishSpin,1750);
+  finishTimer=setTimeout(finishSpin,2450);
  }catch(error){
   if(liveSpin){
    const elapsed=Date.now()-spinStarted;
-   const stoppedRotation=startRotation+(elapsed/1500)*360;
+   const stoppedRotation=startRotation+(elapsed/spinCycleMs)*360;
    liveSpin.cancel();
    bottle.style.transition='none';
    bottle.style.transform='rotate('+stoppedRotation+'deg)';
