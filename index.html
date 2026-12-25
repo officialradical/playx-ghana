@@ -1284,6 +1284,8 @@ body.spin-active .spin-screen{
   margin:0!important;
   background-color:transparent!important;
 }
+
+.header-balance{cursor:pointer;}
 </style>
 </head>
 <body>
@@ -1298,7 +1300,7 @@ body.spin-active .spin-screen{
 <button class="join" id="joinButton" onclick="showPage('account')">Join Now</button>
 <button class="login" id="loginButton" onclick="showPage('account')">Log in</button>
 <span class="header-user hidden" id="headerUsername"></span>
-<span class="header-balance hidden" id="headerBalance">GH₵0.00</span>
+<button type="button" class="header-balance hidden" id="headerBalance" onclick="showPage('deposit')" aria-label="Open deposit page" title="Deposit funds">GH₵0.00</button>
 </div>
 </header>
 <div class="xmas-greeting">🎄 <span>MERRY CHRISTMAS</span> · Wishing you joy from PLAYX GHANA 🎁</div>
