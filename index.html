@@ -2528,6 +2528,7 @@ function sortSportsCountries(){
 let sportsGroups=[];
 
 function renderSportsResults(){
+ updateSportsDockCount();
  $('sportsResults').innerHTML=sportsGroups.map(renderSportGroup).join('');
 
  if(!$('sportsResults').innerHTML){
@@ -2567,7 +2568,16 @@ function selectMatchFromButton(button){
  $('selectionSlip').scrollIntoView({behavior:'smooth',block:'center'});
 }
 
+function updateSportsDockCount(){
+ const count=pendingSportsSelections.length;
+ const dockCount=$('sportsDockCount');
+ if(dockCount)dockCount.textContent=count+' '+(count===1?'selection':'selections');
+ const placedCount=$('sportsPlacedCount');
+ if(placedCount)placedCount.textContent=String(selectedPracticePicks.length);
+}
+
 function renderSportsSlip(){
+ updateSportsDockCount();
  const list=$('selectionList');
  if(!list)return;
 
@@ -2590,8 +2600,7 @@ function renderSportsSlip(){
  `).join('');
 
  $('sportsSlipMessage').textContent='Your practice selection is ready.';
- const dockCount=$('sportsDockCount');
- if(dockCount)dockCount.textContent=pendingSportsSelections.length+' selections';
+ updateSportsDockCount();
 }
 
 function removeSportsSelection(index){
