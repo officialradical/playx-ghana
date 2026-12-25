@@ -2726,7 +2726,9 @@ function selectMatchFromButton(button){
  renderSportsResults();
  renderSportsSlip();
 
- $('selectionSlip').scrollIntoView({behavior:'smooth',block:'center'});
+ if(!document.body.classList.contains('match-detail-active')){
+  $('selectionSlip').scrollIntoView({behavior:'smooth',block:'center'});
+ }
 }
 
 function updateSportsDockCount(){
