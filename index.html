@@ -1624,16 +1624,19 @@ body.spin-active .spin-screen{
       <div id="aviatorRoundCountdown" aria-live="polite"></div>
       <div id="aviatorMultiplier">1.00x</div>
       <div id="aviatorPlane" aria-hidden="true"><svg class="aviator-aircraft" viewBox="0 0 320 170" xmlns="http://www.w3.org/2000/svg">
- <g fill="none" stroke="#f01849" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M18 100 C32 82 47 76 62 80 L82 93 L108 92 L132 68 L166 49 L205 50 L250 63 L270 82 L264 101 L238 112 L195 119 L142 132 L77 139 L35 132 L18 118" fill="#ed1747" stroke-width="5"/>
-  <path d="M111 90 L151 43 L181 37 L216 48 L191 69 L163 91 Z" fill="#ed1747" stroke-width="4"/>
-  <path d="M178 90 L211 112 L170 122 L130 113 Z" fill="#ed1747" stroke-width="3"/>
-  <path d="M40 91 L20 72 L8 76 L24 101 L42 111" fill="#ed1747" stroke-width="4"/>
-  <path d="M250 65 L268 10 L278 5 L286 69 M267 82 L300 91 L303 102 L270 104 M270 105 L282 153 L274 161 L257 112" fill="#ed1747" stroke-width="5"/>
-  <path d="M219 77 L229 92 L244 76 M216 109 L231 94" stroke="#0b0b0d" stroke-width="5"/>
-  <path d="M208 77 L219 97 M219 77 L208 97" stroke="#0b0b0d" stroke-width="4"/>
-  <path d="M25 132 L3 157 L14 163 L46 137" fill="#ed1747" stroke-width="4"/>
+ <defs><linearGradient id="aviatorRed" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff315c"/><stop offset="1" stop-color="#d90035"/></linearGradient></defs>
+ <g fill="url(#aviatorRed)" stroke="#f51b4b" stroke-width="3" stroke-linejoin="round">
+  <path d="M13 101 35 78 63 76 83 92 109 89 132 66 167 47 207 49 248 61 268 79 260 99 238 111 196 119 144 132 82 139 42 132 17 117Z"/>
+  <path d="M112 88 151 43 181 36 216 48 192 69 163 91Z"/>
+  <path d="M143 109 183 119 151 133 91 139Z"/>
+  <path d="M42 91 21 72 9 77 25 103 45 112Z"/>
+  <path d="M249 64 266 9 276 5 284 68 270 83Z"/>
+  <path d="M269 84 299 92 303 102 270 105Z"/>
+  <path d="M269 106 281 153 274 161 257 112Z"/>
+  <path d="M26 132 3 157 14 163 48 136Z"/>
  </g>
+ <path d="m207 77 11-16 10 16 17 2-13 11 5 17-17-10-16 10 5-17-13-11z" fill="#a9002b" stroke="#ff6c8b" stroke-width="2"/>
+ <path d="m209 80 9 9m0-9-9 9" stroke="#160912" stroke-width="4" stroke-linecap="round"/>
 </svg></div>
       <div id="aviatorStatus">READY FOR TAKEOFF</div>
     </div>
