@@ -57,7 +57,7 @@ async function getFootballFixtures(token: string) {
     const oddsParams = new URLSearchParams({
       api_token: token,
       include: "market;bookmaker",
-      "filters[markets]": "1",
+      filters: "markets:1",
       per_page: "100",
     });
     const oddsResponse = await fetch(
