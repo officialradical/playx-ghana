@@ -87,9 +87,21 @@ h2{margin-top:5px}
 
 <section id="page-accounts" class="panel hidden">
 <h2>Customer Accounts</h2>
-<p class="small">View registered customer accounts and their practice and real-wallet balances. Balances shown here are read-only.</p>
+<p class="small">Load registered customers and view their current wallet balances.</p>
+<label>Choose customer account</label>
+<select id="customerWalletUser"><option value="">Load customers first</option></select>
+<label>Amount (GH₵ customer wallet)</label>
+<input id="customerWalletAmount" type="number" min="0.01" max="100000" step="0.01" placeholder="Enter amount">
+<label>Reason</label>
+<input id="customerWalletReason" maxlength="250" placeholder="Reason for adjustment">
+<div class="row">
+<button onclick="adjustCustomerWallet('add')">+ Add Balance</button>
+<button class="red" onclick="adjustCustomerWallet('remove')">− Remove Balance</button>
+</div>
+<p id="customerWalletMessage" class="status"></p>
+<p class="small">These controls update the selected customer's main wallet balance. Practice credits remain separate.</p>
 <input id="accountSearch" type="search" placeholder="Search customer email or user ID" oninput="renderCustomerAccounts()">
-<button onclick="loadCustomerAccounts()">Refresh Customer Accounts</button>
+<button class="blue" onclick="loadCustomerAccounts()">Refresh Customer Accounts</button>
 <div id="customerAccountSummary" class="card">Customer account information has not loaded yet.</div>
 <div id="customerAccountsList"></div>
 </section>
@@ -288,6 +300,8 @@ async function loadCustomerAccounts(){
    practice:practiceByUser.get(u.id),
    real:realByUser.get(u.id)
   }));
+  $('customerWalletUser').innerHTML='<option value="">Choose a user</option>'+
+   users.map(u=>'<option value="'+escapeHTML(u.id)+'">'+escapeHTML(u.email||u.id)+'</option>').join('');
   $('userCount').textContent=users.length;
   $('walletCount').textContent=(practiceResult.wallets||[]).length;
   const realTotal=(realResult.wallets||[]).reduce((sum,w)=>sum+Number(w.balance||0),0);
@@ -299,6 +313,27 @@ async function loadCustomerAccounts(){
  }catch(e){
   $('customerAccountSummary').textContent='Could not load customer accounts.';
   $('customerAccountsList').textContent=e.message;
+ }
+}
+
+async function adjustCustomerWallet(operation){
+ const userId=$('customerWalletUser').value;
+ const amount=Number($('customerWalletAmount').value);
+ const reason=$('customerWalletReason').value.trim();
+ if(!userId){$('customerWalletMessage').textContent='Please choose a customer account.';return}
+ if(!Number.isFinite(amount)||amount<=0||amount>100000){$('customerWalletMessage').textContent='Enter a valid amount up to GH₵100,000.';return}
+ const selected=users.find(u=>u.id===userId);
+ const verb=operation==='add'?'add to':'remove from';
+ if(!confirm('Confirm '+verb+' '+money(amount)+' '+(operation==='add'?'to':'from')+' '+(selected?.email||'this customer')+' main wallet?'))return;
+ $('customerWalletMessage').textContent='Updating customer wallet...';
+ try{
+  const result=await callAdmin('adjust_real_wallet',{user_id:userId,amount,operation,reason});
+  $('customerWalletMessage').textContent='Customer wallet updated. New balance: '+money(result.new_balance);
+  $('customerWalletAmount').value='';
+  await loadCustomerAccounts();
+  $('customerWalletUser').value=userId;
+ }catch(e){
+  $('customerWalletMessage').textContent=e.message;
  }
 }
 
