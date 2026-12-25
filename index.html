@@ -70,6 +70,30 @@ label{display:block;margin-top:10px}
 .bottom-nav button{flex:1;min-width:0;background:none;color:#aeb3bf;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 1px;white-space:nowrap}
 .bottom-nav button span{font-size:21px}
 
+
+/* Dedicated Games view: show game choices only, keep bottom navigation */
+body.games-active>header,
+body.games-active>.promo-slider,
+body.games-active>.banner-row,
+body.games-active>.category-row,
+body.games-active>nav.tabs,
+body.games-active>footer{
+  display:none!important;
+}
+body.games-active main.container{
+  padding-top:calc(env(safe-area-inset-top) + 16px)!important;
+  padding-bottom:calc(88px + env(safe-area-inset-bottom))!important;
+  min-height:100dvh!important;
+}
+body.games-active #games{
+  display:block!important;
+  width:100%!important;
+  margin:0!important;
+}
+body.games-active .bottom-nav{
+  display:flex!important;
+}
+
 /* Dedicated Wallet view: show the wallet section only, keep bottom navigation */
 body.wallet-active>header,
 body.wallet-active>.promo-slider,
@@ -2034,6 +2058,7 @@ function showPage(id){
   // Open Bets uses a clean, dedicated view without the home header, banners or top tabs.
   document.body.classList.toggle('openbets-active', id === 'openbets');
   document.body.classList.toggle('wallet-active', id === 'wallet');
+  document.body.classList.toggle('games-active', id === 'games');
 
   // Hide every main section first
   document.querySelectorAll('main.container > section').forEach(section=>{
