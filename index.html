@@ -144,6 +144,13 @@ body.openbets-active .bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:
 .match-detail-outcomes button.selected{background:#ffd51a;color:#171923;outline:2px solid #fff}
 .match-detail-outcomes button:disabled{color:#8e95a3}
 .match-detail-empty{padding:28px 18px;text-align:center;color:#aeb4c1}
+.match-detail-total-head,.match-detail-total-row{display:grid;grid-template-columns:24% 1fr 1fr;gap:6px;align-items:center}
+.match-detail-total-head{background:#343b49;color:#e8ebf0;padding:10px 8px;text-align:center}
+.match-detail-total-row{padding:6px 0}
+.match-detail-total-row>span{background:#343b49;color:#fff;text-align:center;padding:16px 3px;font-size:14px}
+.match-detail-total-row button{background:#343b49;color:#39d879;border:0;padding:15px 3px;min-height:52px;font-weight:800;font-size:15px}
+.match-detail-total-row button.selected{background:#ffd51a;color:#171923;outline:2px solid #fff}
+.match-detail-total-row button:disabled{color:#8e95a3}
 body.match-detail-active #sportsResults,body.match-detail-active .sports-title,body.match-detail-active .sport-navigation,body.match-detail-active .sport-subnavigation,body.match-detail-active .odds-navigation,body.match-detail-active #refreshSports{display:none!important}
 body.match-detail-active #matchDetailView{display:block!important}
 .sports-bet-dock{position:fixed;left:10px;right:10px;bottom:calc(68px + env(safe-area-inset-bottom));z-index:29;background:#16090e;border:1px solid #b51f43;border-radius:14px;padding:10px;box-shadow:0 -5px 24px rgba(0,0,0,.42)}
@@ -2659,15 +2666,46 @@ function renderMatchDetailMarkets(){
   market.innerHTML='<div class="match-detail-empty">No '+escapeHtml(activeMatchMarketCategory.toLowerCase())+' markets are supplied by the current odds feed.</div>';
   return;
  }
+ const matchId=String(event.id||event.event_id);
  const options=[
   {label:'Home',name:home.name,odd:odds.home,choice:'1'},
   {label:'Draw',name:'DRAW',odd:odds.draw,choice:'X'},
   {label:'Away',name:away.name,odd:odds.away,choice:'2'}
  ];
- market.innerHTML='<div class="match-detail-market"><h4>▾ 1X2</h4><div class="match-detail-outcomes">'+options.map(option=>{
-  const selected=pendingSportsSelections.some(p=>p.matchId===String(event.id||event.event_id)&&p.choice===option.choice);
-  return '<button '+(!option.odd?'disabled':'')+' class="'+(selected?'selected':'')+'" data-match="'+escapeHtml(event.id||event.event_id)+'" data-team="'+escapeHtml(option.name)+'" data-odd="'+escapeHtml(option.odd||'')+'" data-choice="'+option.choice+'" onclick="selectMatchFromButton(this);renderMatchDetailMarkets()">'+escapeHtml(option.label)+'<br>'+(option.odd?escapeHtml(option.odd):'—')+'</button>';
+ let html='<div class="match-detail-market"><h4>▾ 1X2</h4><div class="match-detail-outcomes">'+options.map(option=>{
+  const selected=pendingSportsSelections.some(p=>p.matchId===matchId&&(p.market||'1X2')==='1X2'&&p.choice===option.choice);
+  return '<button '+(!option.odd?'disabled':'')+' class="'+(selected?'selected':'')+'" data-match="'+escapeHtml(matchId)+'" data-team="'+escapeHtml(option.name)+'" data-odd="'+escapeHtml(option.odd||'')+'" data-choice="'+option.choice+'" data-market="1X2" onclick="selectMatchFromButton(this);renderMatchDetailMarkets()">'+escapeHtml(option.label)+'<br>'+(option.odd?escapeHtml(option.odd):'—')+'</button>';
  }).join('')+'</div></div>';
+
+ const totals=Array.isArray(event.odds?.totals)?event.odds.totals:[];
+ const grouped=new Map();
+ totals.forEach(item=>{
+  const line=Number(item.total),label=String(item.label||'').toLowerCase(),price=String(item.value||'');
+  if(!Number.isFinite(line)||!['over','under'].includes(label)||!(Number(price)>1))return;
+  if(!grouped.has(line))grouped.set(line,{over:null,under:null});
+  grouped.get(line)[label]=price;
+ });
+ const lines=[...grouped.entries()].sort((a,b)=>a[0]-b[0]);
+ const standard=lines.filter(([line])=>Math.abs(line*2-Math.round(line*2))<0.00001&&Math.round(line*2)%2===1);
+ const asian=lines.filter(([line])=>!standard.some(([standardLine])=>standardLine===line));
+ const renderTotals=(title,rows,marketType)=> {
+  if(!rows.length)return '';
+  let block='<div class="match-detail-market"><h4>▾ '+title+'</h4><div class="match-detail-total-head"><span>Line</span><span>Over</span><span>Under</span></div>';
+  rows.forEach(([line,prices])=>{
+   block+='<div class="match-detail-total-row"><span>'+line.toFixed(2).replace(/0$/,'')+'</span>';
+   ['over','under'].forEach(side=>{
+    const price=prices[side],choice=side.toUpperCase();
+    const selected=pendingSportsSelections.some(p=>p.matchId===matchId&&p.market===marketType&&p.line===String(line)&&p.choice===choice);
+    block+='<button '+(!price?'disabled':'')+' class="'+(selected?'selected':'')+'" data-match="'+escapeHtml(matchId)+'" data-team="'+escapeHtml(choice+' '+line)+'" data-odd="'+escapeHtml(price||'')+'" data-choice="'+choice+'" data-market="'+marketType+'" data-line="'+line+'" onclick="selectMatchFromButton(this);renderMatchDetailMarkets()">'+(price?escapeHtml(price):'—')+'</button>';
+   });
+   block+='</div>';
+  });
+  return block+'</div>';
+ };
+ html+=renderTotals('Over/Under',standard,'OVER_UNDER');
+ html+=renderTotals('Asian Over/Under',asian,'ASIAN_OVER_UNDER');
+ if(!totals.length)html+='<div class="match-detail-empty">Additional goal-total odds are not available for this match.</div>';
+ market.innerHTML=html;
 }
 
 /* SPORTS FILTERS */
@@ -2710,17 +2748,20 @@ function selectMatchFromButton(button){
  const team=button.dataset.team;
  const odd=button.dataset.odd;
  const choice=button.dataset.choice;
+ const market=button.dataset.market||'1X2';
+ const line=button.dataset.line||'';
+ const marketKey=market+'|'+line;
 
- const existing=pendingSportsSelections.findIndex(x=>x.matchId===matchId);
+ const existing=pendingSportsSelections.findIndex(x=>x.matchId===matchId&&(x.marketKey||'1X2|')===marketKey);
 
  if(existing!==-1){
   if(pendingSportsSelections[existing].choice===choice){
    pendingSportsSelections.splice(existing,1);
   }else{
-   pendingSportsSelections[existing]={matchId,team,odd,choice};
+   pendingSportsSelections[existing]={matchId,team,odd,choice,market,line,marketKey};
   }
  }else{
-  pendingSportsSelections.push({matchId,team,odd,choice});
+  pendingSportsSelections.push({matchId,team,odd,choice,market,line,marketKey});
  }
 
  renderSportsResults();
@@ -2842,7 +2883,9 @@ async function confirmSportsSelection(){
   matchId:String(item.matchId||''),
   team:String(item.team||''),
   choice:String(item.choice||''),
-  odd:String(item.odd||'')
+  odd:String(item.odd||''),
+  market:String(item.market||'1X2'),
+  line:String(item.line||'')
  }));
  if(!confirm('Confirm '+picks.length+' selection(s)?\\nTotal stake: '+fmt(stake)+'\\nDemo credits have no cash value.'))return;
 
