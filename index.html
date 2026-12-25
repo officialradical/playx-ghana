@@ -1286,6 +1286,27 @@ body.spin-active .spin-screen{
 }
 
 .header-balance{cursor:pointer;}
+
+/* Original PLAYX crash-game controls */
+.aviator-main-panel{margin-top:12px!important;padding:15px!important}
+.aviator-bet-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.aviator-practice-tag{font-size:10px;letter-spacing:1px;color:#ffe45c;border:1px solid #a98525;border-radius:20px;padding:5px 9px}
+.aviator-main-panel label{display:block;color:#d7dbe2;font-size:13px;margin:10px 0 6px}
+.aviator-stake-row{display:grid;grid-template-columns:42px 1fr 42px;gap:7px}
+.aviator-stake-row button{background:#30343d;color:#fff;border-radius:9px;font-size:23px}
+.aviator-stake-row input,.aviator-main-panel>input{width:100%;min-width:0;background:#101319;color:#fff;border:1px solid #414650;border-radius:9px;padding:12px;text-align:center;font-size:18px;font-weight:700}
+.aviator-quick{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0}
+.aviator-quick button{background:#292c32;color:#fff;border:1px solid #3d424c;border-radius:9px;padding:10px 3px;font-weight:700}
+.aviator-action-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.aviator-action-row button{margin:0;min-height:58px}
+.aviator-bet:disabled{opacity:.45}
+.aviator-stage.aviator-flying{background:radial-gradient(ellipse at 35% 85%,#164e7a,#081322 70%)}
+.aviator-history-list{display:grid;gap:6px;margin-top:10px}
+.aviator-history-item{display:flex;justify-content:space-between;padding:8px 10px;background:#12151b;border-radius:8px}
+.aviator-win-result{color:#35d58a!important}
+.aviator-loss-result{color:#ff6874!important}
+#aviatorPlane{transition:transform .08s linear}
+@media(max-width:380px){.aviator-action-row{grid-template-columns:1fr}.aviator-action-row button{min-height:50px}}
 </style>
 </head>
 <body>
@@ -1470,7 +1491,7 @@ body.spin-active .spin-screen{
 <div class="grid">
  <div class="tile aviator-tile" onclick="showPage('aviator')">
   <div class="aviator-tile-plane">✈</div>
-  <span class="aviator-new">MAINTENANCE</span>
+  <span class="aviator-new">LIVE DEMO</span>
   <b>Aviator</b>
   <span class="aviator-arrow">›</span>
 </div>
@@ -1483,116 +1504,55 @@ body.spin-active .spin-screen{
 </section>
 
 <!-- AVIATOR -->
-<section id="aviator" class="hidden aviator-maintenance">
-  <div class="card aviator-maintenance-card">
-    <h2>✈ Aviator</h2>
-    <h3>Temporarily Unavailable</h3>
-    <p>Aviator is currently under maintenance. Please check back later.</p>
-    <button class="primary" onclick="showPage('games')">
-      ← Back to Games
-    </button>
-  </div>
+<section id="aviator" class="hidden">
   <div class="aviator-screen">
-
     <div class="aviator-header">
       <button class="secondary" onclick="showPage('games')">← BACK</button>
       <strong>✈ AVIATOR</strong>
       <span id="aviatorBalance">GH₵0.00</span>
     </div>
 
-    <div class="aviator-history" id="aviatorHistory">
-      <span>1.20x</span>
-      <span>1.05x</span>
-      <span>2.40x</span>
-      <span>1.17x</span>
-      <span>5.79x</span>
+    <div class="aviator-history" id="aviatorHistory" aria-label="Recent round results">
+      <span>—</span>
     </div>
 
-    <div class="aviator-stage">
+    <div class="aviator-stage" id="aviatorStage">
       <div class="aviator-rays"></div>
       <div id="aviatorMultiplier">1.00x</div>
-      <div id="aviatorPlane">✈</div>
-      <div id="aviatorStatus">READY TO FLY</div>
+      <div id="aviatorPlane" aria-hidden="true">✈</div>
+      <div id="aviatorStatus">READY FOR TAKEOFF</div>
     </div>
 
-    <div class="aviator-betting-grid">
-
-      <div class="aviator-bet-panel">
-        <div class="aviator-mode">
-          <button class="active" type="button">Bet</button>
-          <button type="button" disabled>Auto</button>
-        </div>
-
-        <div class="aviator-panel-controls">
-          <div class="aviator-stake-area">
-            <div class="aviator-stepper">
-              <button type="button" onclick="setAviatorStake(Math.max(0.5,Number(document.getElementById('aviatorStake').value)-0.5))">−</button>
-              <strong id="aviatorStakeLabel">0.50</strong>
-              <button type="button" onclick="setAviatorStake(Number(document.getElementById('aviatorStake').value)+0.5)">+</button>
-            </div>
-
-            <div class="aviator-quick">
-              <button type="button" onclick="setAviatorStake(0.5)">0.50</button>
-              <button type="button" onclick="setAviatorStake(1)">1</button>
-              <button type="button" onclick="setAviatorStake(5)">5</button>
-              <button type="button" onclick="setAviatorStake(10)">10</button>
-            </div>
-          </div>
-
-          <button id="aviatorBetButton" class="aviator-bet"
-            onclick="startAviator()">BET GH₵0.50</button>
-        </div>
-
-        <button id="aviatorCashoutButton" class="aviator-cashout"
-          onclick="cashoutAviator()" disabled>CASH OUT</button>
+    <div class="aviator-bet-panel aviator-main-panel">
+      <div class="aviator-bet-heading">
+        <strong>PLACE YOUR BET</strong>
+        <span class="aviator-practice-tag">PRACTICE</span>
       </div>
-
-      <div class="aviator-bet-panel">
-        <div class="aviator-mode">
-          <button class="active" type="button">Bet</button>
-          <button type="button" disabled>Auto</button>
-        </div>
-
-        <div class="aviator-panel-controls">
-          <div class="aviator-stake-area">
-            <div class="aviator-stepper">
-              <button type="button" onclick="setAviatorStake(Math.max(0.5,Number(document.getElementById('aviatorStake').value)-0.5))">−</button>
-              <strong id="aviatorStakeLabel2">0.50</strong>
-              <button type="button" onclick="setAviatorStake(Number(document.getElementById('aviatorStake').value)+0.5)">+</button>
-            </div>
-
-            <div class="aviator-quick">
-              <button type="button" onclick="setAviatorStake(0.5)">0.50</button>
-              <button type="button" onclick="setAviatorStake(1)">1</button>
-              <button type="button" onclick="setAviatorStake(5)">5</button>
-              <button type="button" onclick="setAviatorStake(10)">10</button>
-            </div>
-          </div>
-
-          <button class="aviator-bet" onclick="startAviator()">BET</button>
-        </div>
-
-        <button class="aviator-cashout" onclick="cashoutAviator()" disabled>CASH OUT</button>
+      <label for="aviatorStake">Stake (GH₵)</label>
+      <div class="aviator-stake-row">
+        <button type="button" aria-label="Decrease stake" onclick="setAviatorStake(Number(document.getElementById('aviatorStake').value)-1)">−</button>
+        <input id="aviatorStake" type="number" inputmode="decimal" min="0.50" max="10000" step="0.50" value="5.00">
+        <button type="button" aria-label="Increase stake" onclick="setAviatorStake(Number(document.getElementById('aviatorStake').value)+1)">+</button>
       </div>
-
-      <div class="aviator-bets-feed">
-        <div class="aviator-feed-tabs">
-          <span>All Bets</span>
-          <span>Previous</span>
-          <span>Top</span>
-        </div>
-        <div class="aviator-feed-row">
-          <span>Demo game</span>
-          <strong>GH₵0.00</strong>
-        </div>
-        <small>Demo display · no real players or cash prizes</small>
+      <div class="aviator-quick">
+        <button type="button" onclick="setAviatorStake(5)">GH₵5</button>
+        <button type="button" onclick="setAviatorStake(10)">GH₵10</button>
+        <button type="button" onclick="setAviatorStake(20)">GH₵20</button>
+        <button type="button" onclick="setAviatorStake(50)">GH₵50</button>
       </div>
+      <label for="aviatorAutoCashout">Auto cash out (optional)</label>
+      <input id="aviatorAutoCashout" type="number" inputmode="decimal" min="1.01" max="30" step="0.01" placeholder="e.g. 2.00x">
+      <div class="aviator-action-row">
+        <button id="aviatorBetButton" class="aviator-bet" onclick="startAviator()">BET GH₵5.00</button>
+        <button id="aviatorCashoutButton" class="aviator-cashout" onclick="cashoutAviator()" disabled>CASH OUT</button>
+      </div>
+      <p id="aviatorMessage">Choose your stake and start a practice round.</p>
+      <p class="aviator-disclaimer">Practice mode only · Demo credits have no cash value · No deposits or withdrawals</p>
+    </div>
 
-      <p id="aviatorMessage">Choose your stake and start.</p>
-      <p class="aviator-disclaimer">
-        Demo game only. No real-money betting or cash prizes.
-      </p>
-
+    <div class="aviator-bets-feed">
+      <div class="aviator-feed-tabs"><strong>ROUND HISTORY</strong><span>Latest results</span></div>
+      <div id="aviatorHistoryList" class="aviator-history-list"><span>Play a round to see results here.</span></div>
     </div>
   </div>
 </section>
@@ -3645,136 +3605,147 @@ async function loginWithPhone(){
 }
 
 
-/* AVIATOR PRACTICE GAME */
+/* AVIATOR PRACTICE CRASH GAME */
 let aviatorRunning = false;
-let aviatorTimer = null;
+let aviatorFrame = null;
+let aviatorRoundStartedAt = 0;
 let aviatorStakeAmount = 0;
 let aviatorMultiplier = 1;
 let aviatorCrashPoint = 1;
 let aviatorHasCashedOut = false;
+let aviatorRoundNumber = 0;
 
 function updateAviatorDisplay(){
-  $('aviatorBalance').textContent = fmt(credits);
-  $('aviatorMultiplier').textContent = aviatorMultiplier.toFixed(2) + 'x';
-  $('aviatorBetButton').textContent =
-    'BET GH₵' + Number($('aviatorStake').value || 0.5).toFixed(2);
+  const balance=$('aviatorBalance');
+  const bet=$('aviatorBetButton');
+  const stakeInput=$('aviatorStake');
+  if(balance) balance.textContent=fmt(credits);
+  if(bet && stakeInput) bet.textContent='BET GH₵'+Number(stakeInput.value||5).toFixed(2);
 }
-
 function setAviatorStake(amount){
-  if(aviatorRunning) return;
-
-  amount = Math.max(0.5, Math.min(10000, Number(amount) || 0.5));
-  $('aviatorStake').value = amount.toFixed(2);
+  if(aviatorRunning)return;
+  const n=Math.max(0.5,Math.min(10000,Number(amount)||5));
+  $('aviatorStake').value=n.toFixed(2);
   updateAviatorDisplay();
 }
-
-$('aviatorStake').addEventListener('input', updateAviatorDisplay);
+$('aviatorStake').addEventListener('input',updateAviatorDisplay);
 
 function startAviator(){
-  if(aviatorRunning) return;
-
-  const stake = Number($('aviatorStake').value);
-
-  if(!Number.isFinite(stake) || stake < 0.5 || stake > 10000){
-    $('aviatorMessage').textContent = 'Enter a stake from GH₵0.50 to GH₵10,000.';
+  if(aviatorRunning)return;
+  const stake=Number($('aviatorStake').value);
+  if(!Number.isFinite(stake)||stake<0.5||stake>10000){
+    $('aviatorMessage').textContent='Enter a stake between GH₵0.50 and GH₵10,000.';
+    return;
+  }
+  if(stake>credits){
+    $('aviatorMessage').textContent='Not enough practice credits. Top up your practice balance first.';
+    return;
+  }
+  const autoValue=Number($('aviatorAutoCashout').value);
+  if($('aviatorAutoCashout').value && (!Number.isFinite(autoValue)||autoValue<1.01||autoValue>30)){
+    $('aviatorMessage').textContent='Auto cash out must be between 1.01x and 30.00x.';
     return;
   }
 
-  if(stake > credits){
-    $('aviatorMessage').textContent = 'Not enough demo credits.';
-    return;
-  }
-
-  aviatorStakeAmount = stake;
-  aviatorMultiplier = 1;
-  aviatorHasCashedOut = false;
-
-  // Practice-only random flight result
-  aviatorCrashPoint = 1 + Math.random() * 9;
-
-  credits -= stake;
+  aviatorStakeAmount=stake;
+  aviatorMultiplier=1;
+  aviatorHasCashedOut=false;
+  // Client-side practice-only round. This is not a real-money or provably-fair engine.
+  const random=Math.random();
+  aviatorCrashPoint=Math.min(30,Math.max(1,Math.floor((100/(1-random))/100*100)/100));
+  credits-=stake;
   persist();
-
-  aviatorRunning = true;
-  $('aviatorStatus').textContent = 'FLYING...';
-  $('aviatorMessage').textContent = 'Flight started. Cash out before the plane flies away.';
-  $('aviatorBetButton').disabled = true;
-  $('aviatorCashoutButton').disabled = false;
-
-  aviatorTimer = setInterval(()=>{
-    aviatorMultiplier += 0.01 + aviatorMultiplier * 0.008;
-
-    if(aviatorMultiplier >= aviatorCrashPoint){
-      aviatorMultiplier = aviatorCrashPoint;
-      finishAviatorCrash();
-      return;
-    }
-
-    $('aviatorMultiplier').textContent = aviatorMultiplier.toFixed(2) + 'x';
-
-    const plane = $('aviatorPlane');
-    if(plane){
-      plane.style.transform =
-        'translate(' + Math.min(220, aviatorMultiplier * 18) +
-        'px,' + (-Math.min(100, aviatorMultiplier * 8)) + 'px)';
-    }
-  }, 100);
+  aviatorRunning=true;
+  aviatorRoundStartedAt=performance.now();
+  aviatorRoundNumber++;
+  $('aviatorStatus').textContent='FLYING';
+  $('aviatorMessage').textContent='Plane is climbing. Cash out before the flight ends.';
+  $('aviatorBetButton').disabled=true;
+  $('aviatorCashoutButton').disabled=false;
+  $('aviatorCashoutButton').textContent='CASH OUT · GH₵'+stake.toFixed(2);
+  $('aviatorPlane').style.transform='translate(0,0)';
+  $('aviatorStage').classList.add('aviator-flying');
+  updateAviatorDisplay();
+  aviatorFrame=requestAnimationFrame(updateAviatorFlight);
 }
-
-async function cashoutAviator(){
-  if(!aviatorRunning || aviatorHasCashedOut) return;
-
-  aviatorHasCashedOut = true;
-  clearInterval(aviatorTimer);
-  aviatorRunning = false;
-
-  const winnings = aviatorStakeAmount * aviatorMultiplier;
-  credits += winnings;
+function updateAviatorFlight(now){
+  if(!aviatorRunning)return;
+  const elapsed=Math.max(0,now-aviatorRoundStartedAt);
+  aviatorMultiplier=Math.exp(elapsed/5200);
+  const autoValue=Number($('aviatorAutoCashout').value);
+  if($('aviatorAutoCashout').value && aviatorMultiplier>=autoValue){
+    aviatorMultiplier=autoValue;
+    cashoutAviator(true);
+    return;
+  }
+  if(aviatorMultiplier>=aviatorCrashPoint){
+    aviatorMultiplier=aviatorCrashPoint;
+    finishAviatorCrash();
+    return;
+  }
+  $('aviatorMultiplier').textContent=aviatorMultiplier.toFixed(2)+'x';
+  const progress=Math.min(1,elapsed/14000);
+  $('aviatorPlane').style.transform='translate('+Math.round(progress*210)+'px,'+(-Math.round(progress*115))+'px) rotate(-12deg)';
+  $('aviatorCashoutButton').textContent='CASH OUT · GH₵'+(aviatorStakeAmount*aviatorMultiplier).toFixed(2);
+  aviatorFrame=requestAnimationFrame(updateAviatorFlight);
+}
+async function cashoutAviator(auto=false){
+  if(!aviatorRunning||aviatorHasCashedOut)return;
+  aviatorHasCashedOut=true;
+  aviatorRunning=false;
+  if(aviatorFrame!==null)cancelAnimationFrame(aviatorFrame);
+  const multiplier=aviatorMultiplier;
+  const winnings=Number((aviatorStakeAmount*multiplier).toFixed(2));
+  credits+=winnings;
   await persist();
-
-  $('aviatorStatus').textContent = 'CASHED OUT!';
-  $('aviatorMessage').textContent =
-    'Demo win: GH₵' + winnings.toFixed(2) +
-    ' at ' + aviatorMultiplier.toFixed(2) + 'x';
-
-  $('aviatorCashoutButton').disabled = true;
-  $('aviatorBetButton').disabled = false;
-
-  addAviatorHistory(aviatorMultiplier.toFixed(2) + 'x');
+  $('aviatorStatus').textContent=auto?'AUTO CASHED OUT':'CASHED OUT';
+  $('aviatorMessage').textContent=(auto?'Auto cash out':'You cashed out')+' at '+multiplier.toFixed(2)+'x · Return GH₵'+winnings.toFixed(2)+'.';
+  $('aviatorCashoutButton').disabled=true;
+  $('aviatorBetButton').disabled=false;
+  $('aviatorStage').classList.remove('aviator-flying');
+  addAviatorHistory(multiplier.toFixed(2)+'x',true);
+  $('aviatorMultiplier').textContent=multiplier.toFixed(2)+'x';
   updateAviatorDisplay();
 }
-
 function finishAviatorCrash(){
-  clearInterval(aviatorTimer);
-  aviatorRunning = false;
-
-  $('aviatorStatus').textContent = 'FLEW AWAY!';
-  $('aviatorMessage').textContent =
-    'Plane flew away at ' + aviatorMultiplier.toFixed(2) +
-    'x. Stake lost.';
-
-  $('aviatorCashoutButton').disabled = true;
-  $('aviatorBetButton').disabled = false;
-
-  addAviatorHistory(aviatorMultiplier.toFixed(2) + 'x');
+  if(aviatorFrame!==null)cancelAnimationFrame(aviatorFrame);
+  aviatorRunning=false;
+  $('aviatorStatus').textContent='FLIGHT ENDED';
+  $('aviatorMessage').textContent='Crashed at '+aviatorMultiplier.toFixed(2)+'x · GH₵'+aviatorStakeAmount.toFixed(2)+' practice stake lost.';
+  $('aviatorCashoutButton').disabled=true;
+  $('aviatorBetButton').disabled=false;
+  $('aviatorStage').classList.remove('aviator-flying');
+  $('aviatorMultiplier').textContent=aviatorMultiplier.toFixed(2)+'x';
+  $('aviatorPlane').style.transform='translate(220px,-115px) rotate(25deg)';
+  addAviatorHistory(aviatorMultiplier.toFixed(2)+'x',false);
   updateAviatorDisplay();
 }
-
-function addAviatorHistory(result){
-  const history = $('aviatorHistory');
-  if(!history) return;
-
-  const item = document.createElement('span');
-  item.textContent = result;
-  history.prepend(item);
-
-  while(history.children.length > 10){
-    history.lastElementChild.remove();
+function addAviatorHistory(result,won){
+  const history=$('aviatorHistory');
+  const list=$('aviatorHistoryList');
+  if(history){
+    const item=document.createElement('span');
+    item.textContent=result;
+    item.className=won?'aviator-win-result':'aviator-loss-result';
+    history.prepend(item);
+    while(history.children.length>12)history.lastElementChild.remove();
+  }
+  if(list){
+    if(list.querySelector('span')?.textContent==='Play a round to see results here.')list.innerHTML='';
+    const row=document.createElement('div');
+    row.className='aviator-history-item';
+    const label=document.createElement('span');
+    label.textContent='Round '+aviatorRoundNumber;
+    const value=document.createElement('strong');
+    value.textContent=result;
+    value.className=won?'aviator-win-result':'aviator-loss-result';
+    row.append(label,value);
+    list.prepend(row);
+    while(list.children.length>12)list.lastElementChild.remove();
   }
 }
-
 updateAviatorDisplay();
- 
+
 /* LOGOUT */
 async function logoutUser(){
  const {error}=await playxAuth.auth.signOut();
