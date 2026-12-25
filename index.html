@@ -855,7 +855,7 @@ body.spin-active .spin-head h2{font-size:clamp(19px,5vw,27px)}
 body.spin-active .spin-back,body.spin-active .spin-sound-toggle{padding:7px 9px;font-size:11px}
 body.spin-active .spin-balance{font-size:clamp(16px,4.5vw,21px);margin:2px auto}
 body.spin-active .spin-add{font-size:15px;padding:1px 0}
-body.spin-active .spin-board{width:min(43vw,25dvh,215px);margin:2px auto;border-width:7px}
+body.spin-active .spin-board{width:min(58vw,31dvh,265px);margin:4px auto;border-width:8px}
 body.spin-active .orb-label{font-size:clamp(19px,5vw,27px)}
 body.spin-active .spin-caption{font-size:9px;line-height:1.1}
 body.spin-active .bet-box{margin:2px auto}
@@ -869,7 +869,7 @@ body.spin-active .spin-actions button{min-height:46px;padding:6px 2px;font-size:
 body.spin-active .spin-result{margin:3px 0;padding:8px 10px;font-size:clamp(12px,3.4vw,15px);line-height:1.25}
 body.spin-active .spin-note{font-size:10px;padding:0;text-align:center;line-height:1.1}
 @media(max-height:740px){
- body.spin-active .spin-board{width:min(38vw,21dvh,175px)}
+ body.spin-active .spin-board{width:min(52vw,27dvh,225px)}
  body.spin-active .spin-head h2{font-size:19px}
  body.spin-active .spin-balance{font-size:16px}
  body.spin-active .spin-actions button{min-height:40px;font-size:15px}
@@ -2371,7 +2371,9 @@ function startSpinMusic(){
     spinAudio = new AudioCtx();
   }
 
-  spinAudio.resume();
+  if(spinAudio.state !== 'running'){
+    spinAudio.resume().catch(err=>console.warn('Spin audio could not start:',err));
+  }
 
   if(musicTimer) return;
 
@@ -2405,6 +2407,9 @@ function startSpinMusic(){
 
 function playBottleSound(){
   if(spinSoundMuted || !spinAudio) return;
+  if(spinAudio.state !== 'running'){
+    spinAudio.resume().catch(err=>console.warn('Spin sound could not start:',err));
+  }
 
   const osc = spinAudio.createOscillator();
   const gain = spinAudio.createGain();
@@ -2441,29 +2446,6 @@ function stopSpinMusic(){
 }
 
 
-
-function playBottleSound(){
-  if(spinSoundMuted || !spinAudio)return;
-
-  const osc = spinAudio.createOscillator();
-  const gain = spinAudio.createGain();
-
-  osc.type = 'sawtooth';
-  osc.frequency.setValueAtTime(180, spinAudio.currentTime);
-  osc.frequency.exponentialRampToValueAtTime(
-    60, spinAudio.currentTime + 1.2
-  );
-
-  gain.gain.setValueAtTime(0.08, spinAudio.currentTime);
-  gain.gain.exponentialRampToValueAtTime(
-    0.001, spinAudio.currentTime + 1.2
-  );
-
-  osc.connect(gain);
-  gain.connect(spinAudio.destination);
-  osc.start();
-  osc.stop(spinAudio.currentTime + 1.2);
-}
 
 function stopSpinMusic(){
   if(musicTimer){
