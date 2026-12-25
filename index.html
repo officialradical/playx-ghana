@@ -3776,7 +3776,11 @@ function updateAviatorFlight(now){
  const elapsed=Math.max(0,now-aviatorRoundStartedAt);
  aviatorMultiplier=Math.exp(elapsed/5200);
  const autoText=$('aviatorAutoCashout').value, autoValue=Number(autoText);
- if(autoText&&aviatorMultiplier>=autoValue){aviatorMultiplier=autoValue;cashoutAviator(true);return;}
+ // Auto cash-out settles the player's payout only; it must never stop the shared flight animation.
+ if(autoText&&!aviatorHasCashedOut&&Number.isFinite(autoValue)&&autoValue>=1.01&&aviatorMultiplier>=autoValue){
+  aviatorMultiplier=autoValue;
+  cashoutAviator(true);
+ }
  if(aviatorMultiplier>=aviatorCrashPoint){aviatorMultiplier=aviatorCrashPoint;finishAviatorCrash();return;}
  $('aviatorMultiplier').textContent=aviatorMultiplier.toFixed(2)+'x';
  const progress=Math.min(1,elapsed/18000);
