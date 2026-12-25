@@ -1405,6 +1405,10 @@ body.spin-active .spin-screen{
 /* Plane is positioned at the live point on the same SVG curve as its trail. */
 #aviatorPlane{position:absolute!important;left:0;top:0;bottom:auto!important;width:clamp(78px,20vw,120px)!important;height:auto!important;z-index:7!important;transform-origin:50% 50%!important;pointer-events:none!important}
 #aviatorPlaneImage{display:block!important;width:100%!important;height:auto!important;max-height:72px!important;object-fit:contain!important}
+/* Neat aircraft placement: center on path, preserve proportions, no clipping. */
+#aviatorStage{overflow:hidden!important}
+#aviatorPlane{width:clamp(66px,16vw,96px)!important;max-width:96px!important;line-height:0!important;will-change:left,top,transform!important}
+#aviatorPlaneImage{width:100%!important;height:auto!important;max-height:60px!important;object-fit:contain!important;object-position:center!important;display:block!important}
 </style>
 </head>
 <body>
@@ -3799,7 +3803,11 @@ function updateAviatorFlight(now){
  plane.style.left=(point.x/700*stageW)+'px';
  plane.style.top=(point.y/300*stageH)+'px';
  plane.style.bottom='auto';
- plane.style.transform='translate(-42%,-52%) rotate(-12deg)';
+ // Keep the nose pointing along the curve and center the aircraft exactly on its tip.
+ const tangentX=3*(1-progress)*(1-progress)*(p1.x-p0.x)+6*(1-progress)*progress*(p2.x-p1.x)+3*progress*progress*(p3.x-p2.x);
+ const tangentY=3*(1-progress)*(1-progress)*(p1.y-p0.y)+6*(1-progress)*progress*(p2.y-p1.y)+3*progress*progress*(p3.y-p2.y);
+ const angle=Math.atan2(tangentY,tangentX)*180/Math.PI;
+ plane.style.transform='translate(-50%,-50%) rotate('+angle+'deg)';
  $('aviatorCashoutButton').textContent='CASH OUT · GH₵'+(aviatorStakeAmount*aviatorMultiplier).toFixed(2);
  aviatorFrame=requestAnimationFrame(updateAviatorFlight);
 }
