@@ -1835,7 +1835,9 @@ function showPage(id){
 
   window.scrollTo({top:0, behavior:'smooth'});
 
-  if(id === 'sports' && !$('sportsResults').innerHTML){
+  // Always request the latest match feed whenever Sports is opened.
+  // Previously, a stale "unable to load" message prevented automatic retries.
+  if(id === 'sports'){
     loadSports();
   }
 }
