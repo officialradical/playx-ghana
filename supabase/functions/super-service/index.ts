@@ -33,7 +33,9 @@ async function getFootballFixtures(token: string) {
     api_token: token,
     include: "participants;scores;state;league",
   });
-  const url = `https://api.sportmonks.com/v3/football/fixtures/date/${date}?${params}`;
+  const end = new Date(new Date(date + "T00:00:00Z").getTime() + 6 * 86400000)
+    .toISOString().slice(0, 10);
+  const url = `https://api.sportmonks.com/v3/football/fixtures/between/${date}/${end}?${params}`;
   const response = await fetch(url, { headers: { Accept: "application/json" } });
   const body = await response.text();
   let payload: any;
