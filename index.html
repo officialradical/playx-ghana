@@ -1889,6 +1889,12 @@ function showPage(id){
     loadRealWalletBalance(playxCurrentUser);
   }
 
+  // Refresh placed practice bets whenever Open Bets is opened.
+  // The records are loaded from localStorage at startup and rendered here.
+  if(id === 'openbets'){
+    renderSavedSportsSelections();
+  }
+
   // Stop spin music immediately whenever the customer leaves the game.
   if(id !== 'spin') stopSpinMusic();
 
