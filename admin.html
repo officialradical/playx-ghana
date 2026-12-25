@@ -60,6 +60,7 @@ h2{margin-top:5px}
 <div class="nav">
 <button data-page="home" class="active">📊 Dashboard</button>
 <button data-page="users">👥 Registered Users</button>
+<button data-page="accounts">🧾 Customer Accounts</button>
 <button data-page="wallets">💳 Practice Wallets</button>
 <button data-page="realwallets">💰 Customer Real Wallets</button>
 <button data-page="withdrawals">📥 Withdrawal Requests</button>
@@ -82,6 +83,15 @@ h2{margin-top:5px}
 <p class="small">Showing up to 100 accounts.</p>
 <button onclick="loadUsers()">Refresh Users</button>
 <div id="usersList"></div>
+</section>
+
+<section id="page-accounts" class="panel hidden">
+<h2>Customer Accounts</h2>
+<p class="small">View registered customer accounts and their practice and real-wallet balances. Balances shown here are read-only.</p>
+<input id="accountSearch" type="search" placeholder="Search customer email or user ID" oninput="renderCustomerAccounts()">
+<button onclick="loadCustomerAccounts()">Refresh Customer Accounts</button>
+<div id="customerAccountSummary" class="card">Customer account information has not loaded yet.</div>
+<div id="customerAccountsList"></div>
 </section>
 
 <section id="page-wallets" class="panel hidden">
@@ -233,6 +243,7 @@ document.querySelectorAll('[data-page]').forEach(button=>{
   document.querySelectorAll('[id^="page-"]').forEach(p=>p.classList.add('hidden'));
   $('page-'+button.dataset.page).classList.remove('hidden');
   if(button.dataset.page==='users')loadUsers();
+  if(button.dataset.page==='accounts')loadCustomerAccounts();
   if(button.dataset.page==='wallets')loadWallets();
   if(button.dataset.page==='realwallets')loadRealWallets();
   if(button.dataset.page==='withdrawals')loadWithdrawals();
@@ -256,6 +267,57 @@ async function loadUsers(){
   select.innerHTML='<option value="">Choose a user</option>'+
    users.map(u=>`<option value="${escapeHTML(u.id)}">${escapeHTML(u.email||u.id)}</option>`).join('');
  }catch(e){$('usersList').textContent=e.message}
+}
+
+let customerAccountRows=[];
+
+async function loadCustomerAccounts(){
+ $('customerAccountsList').textContent='Loading customer accounts...';
+ $('customerAccountSummary').textContent='Loading account balances...';
+ try{
+  const [userResult,practiceResult,realResult]=await Promise.all([
+   callAdmin('users'),
+   callAdmin('wallets'),
+   callAdmin('real_wallets')
+  ]);
+  users=userResult.users||[];
+  const practiceByUser=new Map((practiceResult.wallets||[]).map(w=>[w.user_id,w]));
+  const realByUser=new Map((realResult.wallets||[]).map(w=>[w.user_id,w]));
+  customerAccountRows=users.map(u=>({
+   ...u,
+   practice:practiceByUser.get(u.id),
+   real:realByUser.get(u.id)
+  }));
+  $('userCount').textContent=users.length;
+  $('walletCount').textContent=(practiceResult.wallets||[]).length;
+  const realTotal=(realResult.wallets||[]).reduce((sum,w)=>sum+Number(w.balance||0),0);
+  $('customerAccountSummary').textContent=
+   customerAccountRows.length+' registered customer(s) · '+
+   (practiceResult.wallets||[]).length+' practice wallet(s) · '+
+   (realResult.wallets||[]).length+' real wallet(s) · Total real-wallet balance: '+money(realTotal);
+  renderCustomerAccounts();
+ }catch(e){
+  $('customerAccountSummary').textContent='Could not load customer accounts.';
+  $('customerAccountsList').textContent=e.message;
+ }
+}
+
+function renderCustomerAccounts(){
+ const query=($('accountSearch')?.value||'').trim().toLowerCase();
+ const rows=customerAccountRows.filter(u=>
+  String(u.email||'').toLowerCase().includes(query)||
+  String(u.id||'').toLowerCase().includes(query)
+ );
+ $('customerAccountsList').innerHTML=rows.map(u=>`
+  <div class="card">
+   <strong>${escapeHTML(u.email||'Customer account')}</strong>
+   <p>Practice balance: <strong>${money(u.practice?.balance||0)}</strong></p>
+   <p>Customer wallet balance: <strong class="badge">${money(u.real?.balance||0)}</strong></p>
+   <p class="small">User ID: ${escapeHTML(u.id)}</p>
+   <p class="small">Joined: ${escapeHTML(u.created_at||'—')}</p>
+   <p class="small">Practice wallet updated: ${escapeHTML(u.practice?.updated_at||'No practice wallet')}</p>
+   <p class="small">Customer wallet updated: ${escapeHTML(u.real?.updated_at||'No customer wallet')}</p>
+  </div>`).join('')||'No matching customer accounts found.';
 }
 
 async function loadWallets(){
