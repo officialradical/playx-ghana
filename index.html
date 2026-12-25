@@ -394,7 +394,7 @@ body.match-detail-active #matchDetailView{display:block!important}
 .account-wallet p{color:#abb2c0;margin:0}
 
 /* SPIN DA BOTTLE */
-.spin-screen{margin:-14px;padding:12px 14px;background-color:#513321;background-image:url('./playx-wood-background.svg');background-size:cover;background-position:center;background-repeat:no-repeat;background-attachment:fixed}
+.spin-screen{margin:0;padding:24px 14px calc(110px + env(safe-area-inset-bottom));background-color:#513321;background-image:url('./playx-wood-background.svg');background-size:cover;background-position:center;background-repeat:no-repeat;background-attachment:scroll;min-height:100%;box-sizing:border-box;overflow:visible}
 .spin-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .spin-head h2{margin:0;flex:1;text-align:center}
 .spin-back{background:#25170f;color:#fff;border:1px solid #d6a77b;border-radius:7px;padding:9px 12px;font-size:13px;white-space:nowrap}
@@ -435,7 +435,7 @@ top:39%;
 .spin-actions button{padding:15px 3px;background:#388d17;color:white;font-size:20px;min-height:76px;border-radius:5px}
 .spin-actions button:nth-child(2){background:#d98524}
 .spin-actions button:disabled{opacity:.55;cursor:not-allowed}
-.spin-result{font-size:14px;margin:8px 0;min-height:24px;text-align:center;font-weight:bold}
+.spin-result{display:block;position:relative;z-index:2;box-sizing:border-box;width:100%;font-size:15px;line-height:1.5;margin:16px 0 12px;padding:14px 12px;min-height:52px;text-align:center;font-weight:800;white-space:normal;overflow:visible;overflow-wrap:anywhere;word-break:normal;border:1px solid #d6a77b;border-radius:10px;background:rgba(35,19,11,.78);scroll-margin-top:100px}
 .spin-note{text-align:center;color:#f0d3bd;font-size:10px;padding:5px}
 
  /* FULL SCREEN AVIATOR MODE */
