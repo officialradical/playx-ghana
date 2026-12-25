@@ -1361,6 +1361,32 @@ body.spin-active .spin-screen{
 }
 #aviatorPlane .aviator-aircraft{display:block!important;width:100%!important;height:auto!important;overflow:visible}
 #aviatorStage.aviator-flying #aviatorPlane{filter:drop-shadow(0 8px 9px #000b) drop-shadow(0 0 20px #ff304f)}
+
+/* PLAYX original crash-game full-screen polish */
+.aviator-screen{max-width:760px!important;background:#101116!important;padding:12px!important}
+.aviator-header{min-height:66px!important;background:linear-gradient(110deg,#17191f,#241019)!important;border:1px solid #30323a}
+.aviator-header strong{letter-spacing:1px;text-shadow:0 2px 12px #ff304855}
+.aviator-history{min-height:42px;overflow:hidden;align-items:center;white-space:nowrap}
+.aviator-stage{height:clamp(260px,48vh,410px)!important;border-radius:22px!important;background:radial-gradient(ellipse at 50% 58%,#173c54 0%,#0a1c2a 42%,#03070d 100%)!important}
+.aviator-rays{opacity:.52!important}
+.aviator-flight-graph{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+#aviatorMultiplier{font-size:clamp(48px,12vw,88px)!important;font-weight:800!important;letter-spacing:-2px;text-shadow:0 4px 25px #000,0 0 22px #69c9ff66;z-index:5}
+#aviatorStatus{position:absolute!important;bottom:18px!important;left:0;right:0;text-align:center;z-index:6;font-weight:800;letter-spacing:1px}
+#aviatorRoundCountdown{position:absolute;z-index:8;inset:0;display:grid;place-items:center;font-size:clamp(70px,18vw,120px);font-weight:900;color:#fff;text-shadow:0 5px 30px #000}
+#aviatorPlane{width:clamp(160px,43vw,260px)!important;left:3%!important;bottom:10%!important;z-index:7!important}
+.aviator-stage.aviator-crashed{background:radial-gradient(ellipse at 50% 50%,#531b27,#160b12 70%)!important}
+.aviator-stage.aviator-crashed .aviator-flight-graph path{stroke:#ff5267}
+.aviator-main-panel{border:1px solid #393d47!important;background:linear-gradient(150deg,#1c2028,#111319)!important;border-radius:17px!important}
+.aviator-bet-heading strong{font-size:18px;letter-spacing:.4px}
+.aviator-quick button{min-height:42px;border-radius:10px!important}
+.aviator-action-row button{min-height:58px!important;border-radius:12px!important;font-size:16px;font-weight:900;letter-spacing:.3px}
+.aviator-bet{background:linear-gradient(135deg,#19c94b,#087b31)!important;color:#fff!important}
+.aviator-cashout{background:linear-gradient(135deg,#f5a623,#d45b12)!important;color:#fff!important}
+.aviator-action-row button:disabled{opacity:.45;filter:grayscale(.5)}
+.aviator-disclaimer{font-size:11px!important;line-height:1.45;color:#aeb4bf!important}
+.aviator-bets-feed{border:1px solid #30343d;border-radius:15px;padding:12px;background:#14171d}
+@media(min-width:600px){.aviator-betting-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.aviator-stage{height:270px!important}.aviator-screen{padding:8px!important}.aviator-header strong{font-size:18px!important}}
 </style>
 </head>
 <body>
@@ -1572,6 +1598,8 @@ body.spin-active .spin-screen{
 
     <div class="aviator-stage" id="aviatorStage">
       <div class="aviator-rays"></div>
+      <svg class="aviator-flight-graph" viewBox="0 0 700 300" preserveAspectRatio="none" aria-hidden="true"><path id="aviatorFlightPath" d="M0 295 C150 292 230 260 330 220 S520 95 700 10" fill="none" stroke="#ff4356" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 10" opacity=".72"/></svg>
+      <div id="aviatorRoundCountdown" aria-live="polite"></div>
       <div id="aviatorMultiplier">1.00x</div>
       <div id="aviatorPlane" aria-hidden="true">
 <svg class="aviator-aircraft" viewBox="0 0 740 420" focusable="false">
@@ -3699,144 +3727,129 @@ async function loginWithPhone(){
 }
 
 
-/* AVIATOR PRACTICE CRASH GAME */
-let aviatorRunning = false;
-let aviatorFrame = null;
-let aviatorRoundStartedAt = 0;
-let aviatorStakeAmount = 0;
-let aviatorMultiplier = 1;
-let aviatorCrashPoint = 1;
-let aviatorHasCashedOut = false;
-let aviatorRoundNumber = 0;
+/* PLAYX AVIATOR — original practice crash game */
+let aviatorRunning=false, aviatorFrame=null, aviatorRoundStartedAt=0;
+let aviatorStakeAmount=0, aviatorMultiplier=1, aviatorCrashPoint=1;
+let aviatorHasCashedOut=false, aviatorRoundNumber=0, aviatorCountdownTimer=null;
+let aviatorRoundPhase='ready';
 
 function updateAviatorDisplay(){
-  const balance=$('aviatorBalance');
-  const bet=$('aviatorBetButton');
-  const stakeInput=$('aviatorStake');
-  if(balance) balance.textContent=fmt(credits);
-  if(bet && stakeInput) bet.textContent='BET GH₵'+Number(stakeInput.value||5).toFixed(2);
+ const balance=$('aviatorBalance'), bet=$('aviatorBetButton'), input=$('aviatorStake');
+ if(balance)balance.textContent=fmt(credits);
+ if(bet&&input)bet.textContent='BET · GH₵'+Number(input.value||5).toFixed(2);
 }
 function setAviatorStake(amount){
-  if(aviatorRunning)return;
-  const n=Math.max(0.5,Math.min(10000,Number(amount)||5));
-  $('aviatorStake').value=n.toFixed(2);
-  updateAviatorDisplay();
+ if(aviatorRunning||aviatorRoundPhase==='countdown')return;
+ const n=Math.max(.5,Math.min(10000,Number(amount)||5));
+ $('aviatorStake').value=n.toFixed(2);updateAviatorDisplay();
 }
 $('aviatorStake').addEventListener('input',updateAviatorDisplay);
 
 function startAviator(){
-  if(aviatorRunning)return;
-  const stake=Number($('aviatorStake').value);
-  if(!Number.isFinite(stake)||stake<0.5||stake>10000){
-    $('aviatorMessage').textContent='Enter a stake between GH₵0.50 and GH₵10,000.';
-    return;
-  }
-  if(stake>credits){
-    $('aviatorMessage').textContent='Not enough practice credits. Top up your practice balance first.';
-    return;
-  }
-  const autoValue=Number($('aviatorAutoCashout').value);
-  if($('aviatorAutoCashout').value && (!Number.isFinite(autoValue)||autoValue<1.01||autoValue>30)){
-    $('aviatorMessage').textContent='Auto cash out must be between 1.01x and 30.00x.';
-    return;
-  }
-
-  aviatorStakeAmount=stake;
-  aviatorMultiplier=1;
-  aviatorHasCashedOut=false;
-  // Client-side practice-only round. This is not a real-money or provably-fair engine.
-  const random=Math.random();
-  aviatorCrashPoint=Math.min(30,Math.max(1,Math.floor((100/(1-random))/100*100)/100));
-  credits-=stake;
-  persist();
-  aviatorRunning=true;
-  aviatorRoundStartedAt=performance.now();
-  aviatorRoundNumber++;
-  $('aviatorStatus').textContent='FLYING';
-  $('aviatorMessage').textContent='Plane is climbing. Cash out before the flight ends.';
-  $('aviatorBetButton').disabled=true;
-  $('aviatorCashoutButton').disabled=false;
-  $('aviatorCashoutButton').textContent='CASH OUT · GH₵'+stake.toFixed(2);
-  $('aviatorPlane').style.transform='translate3d(0,0,0) rotate(-5deg)';
-  $('aviatorStage').classList.add('aviator-flying');
-  updateAviatorDisplay();
-  aviatorFrame=requestAnimationFrame(updateAviatorFlight);
+ if(aviatorRunning||aviatorRoundPhase==='countdown')return;
+ const stake=Number($('aviatorStake').value);
+ if(!Number.isFinite(stake)||stake<.5||stake>10000){
+  $('aviatorMessage').textContent='Enter a stake between GH₵0.50 and GH₵10,000.';return;
+ }
+ if(stake>credits){
+  $('aviatorMessage').textContent='Not enough practice credits for this stake.';return;
+ }
+ const autoText=$('aviatorAutoCashout').value, autoValue=Number(autoText);
+ if(autoText&&(!Number.isFinite(autoValue)||autoValue<1.01||autoValue>30)){
+  $('aviatorMessage').textContent='Auto cash out must be between 1.01x and 30.00x.';return;
+ }
+ aviatorStakeAmount=stake;aviatorMultiplier=1;aviatorHasCashedOut=false;
+ // Practice-only local simulation. No real-money outcome or server seed is represented.
+ const r=Math.random();
+ aviatorCrashPoint=Math.min(30,Math.max(1.01,Number((1+(-Math.log(1-r)*2.4)).toFixed(2))));
+ credits=Number((credits-stake).toFixed(2));persist();
+ aviatorRoundNumber++;aviatorRoundPhase='countdown';
+ $('aviatorStatus').textContent='NEXT FLIGHT';
+ $('aviatorMessage').textContent='Bet placed. Flight begins shortly…';
+ $('aviatorBetButton').disabled=true;
+ $('aviatorCashoutButton').disabled=true;
+ $('aviatorCashoutButton').textContent='WAIT FOR TAKEOFF';
+ $('aviatorStage').classList.remove('aviator-flying','aviator-crashed');
+ $('aviatorPlane').style.transform='translate3d(0,0,0) rotate(-5deg)';
+ $('aviatorMultiplier').textContent='1.00x';
+ let seconds=3;
+ const countdown=$('aviatorRoundCountdown');
+ countdown.textContent=String(seconds);
+ aviatorCountdownTimer=setInterval(()=>{
+  seconds--;
+  if(seconds>0){countdown.textContent=String(seconds);return;}
+  clearInterval(aviatorCountdownTimer);aviatorCountdownTimer=null;
+  countdown.textContent='';
+  launchAviatorFlight();
+ },1000);
+ updateAviatorDisplay();
+}
+function launchAviatorFlight(){
+ if(aviatorRoundPhase!=='countdown')return;
+ aviatorRoundPhase='flying';aviatorRunning=true;
+ aviatorRoundStartedAt=performance.now();
+ $('aviatorStatus').textContent='FLIGHT IN PROGRESS';
+ $('aviatorMessage').textContent='Multiplier is rising. Cash out before the crash.';
+ $('aviatorCashoutButton').disabled=false;
+ $('aviatorCashoutButton').textContent='CASH OUT · GH₵'+aviatorStakeAmount.toFixed(2);
+ $('aviatorStage').classList.add('aviator-flying');
+ aviatorFrame=requestAnimationFrame(updateAviatorFlight);
 }
 function updateAviatorFlight(now){
-  if(!aviatorRunning)return;
-  const elapsed=Math.max(0,now-aviatorRoundStartedAt);
-  aviatorMultiplier=Math.exp(elapsed/5200);
-  const autoValue=Number($('aviatorAutoCashout').value);
-  if($('aviatorAutoCashout').value && aviatorMultiplier>=autoValue){
-    aviatorMultiplier=autoValue;
-    cashoutAviator(true);
-    return;
-  }
-  if(aviatorMultiplier>=aviatorCrashPoint){
-    aviatorMultiplier=aviatorCrashPoint;
-    finishAviatorCrash();
-    return;
-  }
-  $('aviatorMultiplier').textContent=aviatorMultiplier.toFixed(2)+'x';
-  const progress=Math.min(1,elapsed/14000);
-  $('aviatorPlane').style.transform='translate3d('+Math.round(progress*190)+'px,'+(-Math.round(progress*105))+'px,0) rotate(-10deg)';
-  $('aviatorCashoutButton').textContent='CASH OUT · GH₵'+(aviatorStakeAmount*aviatorMultiplier).toFixed(2);
-  aviatorFrame=requestAnimationFrame(updateAviatorFlight);
+ if(!aviatorRunning)return;
+ const elapsed=Math.max(0,now-aviatorRoundStartedAt);
+ aviatorMultiplier=Math.exp(elapsed/5200);
+ const autoText=$('aviatorAutoCashout').value, autoValue=Number(autoText);
+ if(autoText&&aviatorMultiplier>=autoValue){aviatorMultiplier=autoValue;cashoutAviator(true);return;}
+ if(aviatorMultiplier>=aviatorCrashPoint){aviatorMultiplier=aviatorCrashPoint;finishAviatorCrash();return;}
+ $('aviatorMultiplier').textContent=aviatorMultiplier.toFixed(2)+'x';
+ const progress=Math.min(1,elapsed/18000);
+ const x=Math.round(progress*220), y=-Math.round(progress*140);
+ $('aviatorPlane').style.transform='translate3d('+x+'px,'+y+'px,0) rotate(-9deg)';
+ $('aviatorCashoutButton').textContent='CASH OUT · GH₵'+(aviatorStakeAmount*aviatorMultiplier).toFixed(2);
+ aviatorFrame=requestAnimationFrame(updateAviatorFlight);
 }
 async function cashoutAviator(auto=false){
-  if(!aviatorRunning||aviatorHasCashedOut)return;
-  aviatorHasCashedOut=true;
-  aviatorRunning=false;
-  if(aviatorFrame!==null)cancelAnimationFrame(aviatorFrame);
-  const multiplier=aviatorMultiplier;
-  const winnings=Number((aviatorStakeAmount*multiplier).toFixed(2));
-  credits+=winnings;
-  await persist();
-  $('aviatorStatus').textContent=auto?'AUTO CASHED OUT':'CASHED OUT';
-  $('aviatorMessage').textContent=(auto?'Auto cash out':'You cashed out')+' at '+multiplier.toFixed(2)+'x · Return GH₵'+winnings.toFixed(2)+'.';
-  $('aviatorCashoutButton').disabled=true;
-  $('aviatorBetButton').disabled=false;
-  $('aviatorStage').classList.remove('aviator-flying');
-  addAviatorHistory(multiplier.toFixed(2)+'x',true);
-  $('aviatorMultiplier').textContent=multiplier.toFixed(2)+'x';
-  updateAviatorDisplay();
+ if(!aviatorRunning||aviatorHasCashedOut)return;
+ aviatorHasCashedOut=true;aviatorRunning=false;aviatorRoundPhase='ended';
+ if(aviatorFrame!==null)cancelAnimationFrame(aviatorFrame);
+ const multiplier=aviatorMultiplier;
+ const winnings=Number((aviatorStakeAmount*multiplier).toFixed(2));
+ credits=Number((credits+winnings).toFixed(2));await persist();
+ $('aviatorStatus').textContent=auto?'AUTO CASHED OUT':'CASHED OUT';
+ $('aviatorMessage').textContent=(auto?'Auto cash out':'Cash out successful')+' · '+multiplier.toFixed(2)+'x · GH₵'+winnings.toFixed(2)+' returned.';
+ $('aviatorCashoutButton').disabled=true;$('aviatorBetButton').disabled=false;
+ $('aviatorStage').classList.remove('aviator-flying');
+ $('aviatorMultiplier').textContent=multiplier.toFixed(2)+'x';
+ addAviatorHistory(multiplier.toFixed(2)+'x',true);updateAviatorDisplay();
 }
 function finishAviatorCrash(){
-  if(aviatorFrame!==null)cancelAnimationFrame(aviatorFrame);
-  aviatorRunning=false;
-  $('aviatorStatus').textContent='FLIGHT ENDED';
-  $('aviatorMessage').textContent='Crashed at '+aviatorMultiplier.toFixed(2)+'x · GH₵'+aviatorStakeAmount.toFixed(2)+' practice stake lost.';
-  $('aviatorCashoutButton').disabled=true;
-  $('aviatorBetButton').disabled=false;
-  $('aviatorStage').classList.remove('aviator-flying');
-  $('aviatorMultiplier').textContent=aviatorMultiplier.toFixed(2)+'x';
-  $('aviatorPlane').style.transform='translate3d(190px,-105px,0) rotate(18deg)';
-  addAviatorHistory(aviatorMultiplier.toFixed(2)+'x',false);
-  updateAviatorDisplay();
+ if(aviatorFrame!==null)cancelAnimationFrame(aviatorFrame);
+ aviatorRunning=false;aviatorRoundPhase='ended';
+ $('aviatorStatus').textContent='CRASHED AT '+aviatorMultiplier.toFixed(2)+'x';
+ $('aviatorMessage').textContent='Flight ended at '+aviatorMultiplier.toFixed(2)+'x. GH₵'+aviatorStakeAmount.toFixed(2)+' practice stake lost.';
+ $('aviatorCashoutButton').disabled=true;$('aviatorBetButton').disabled=false;
+ $('aviatorStage').classList.remove('aviator-flying');$('aviatorStage').classList.add('aviator-crashed');
+ $('aviatorMultiplier').textContent=aviatorMultiplier.toFixed(2)+'x';
+ $('aviatorPlane').style.transform='translate3d(235px,-145px,0) rotate(24deg)';
+ addAviatorHistory(aviatorMultiplier.toFixed(2)+'x',false);updateAviatorDisplay();
 }
 function addAviatorHistory(result,won){
-  const history=$('aviatorHistory');
-  const list=$('aviatorHistoryList');
-  if(history){
-    const item=document.createElement('span');
-    item.textContent=result;
-    item.className=won?'aviator-win-result':'aviator-loss-result';
-    history.prepend(item);
-    while(history.children.length>12)history.lastElementChild.remove();
-  }
-  if(list){
-    if(list.querySelector('span')?.textContent==='Play a round to see results here.')list.innerHTML='';
-    const row=document.createElement('div');
-    row.className='aviator-history-item';
-    const label=document.createElement('span');
-    label.textContent='Round '+aviatorRoundNumber;
-    const value=document.createElement('strong');
-    value.textContent=result;
-    value.className=won?'aviator-win-result':'aviator-loss-result';
-    row.append(label,value);
-    list.prepend(row);
-    while(list.children.length>12)list.lastElementChild.remove();
-  }
+ const history=$('aviatorHistory'),list=$('aviatorHistoryList');
+ if(history){
+  const item=document.createElement('span');item.textContent=result;
+  item.className=won?'aviator-win-result':'aviator-loss-result';history.prepend(item);
+  while(history.children.length>12)history.lastElementChild.remove();
+ }
+ if(list){
+  if(list.querySelector('span')?.textContent==='Play a round to see results here.')list.innerHTML='';
+  const row=document.createElement('div');row.className='aviator-history-item';
+  const label=document.createElement('span');label.textContent='Round '+aviatorRoundNumber;
+  const value=document.createElement('strong');value.textContent=result;
+  value.className=won?'aviator-win-result':'aviator-loss-result';
+  row.append(label,value);list.prepend(row);
+  while(list.children.length>12)list.lastElementChild.remove();
+ }
 }
 updateAviatorDisplay();
 
